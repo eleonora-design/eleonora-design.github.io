@@ -214,7 +214,7 @@ x-nw{white-space:nowrap}
 .shots .shot img{max-height:none;width:100%}
 .shotw{display:flex;flex-direction:column;gap:12px;min-width:0}
 /* Пара макетов: заголовок, пояснение и картинка каждого в своей колонке, картинки на одной линии */
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:12px;margin-top:16px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:12px}
 .pair p{font-size:17px;line-height:1.5;color:var(--body);margin-bottom:12px}
 .pair .shot{align-self:end}
 .shotw .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -494,7 +494,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 @media (max-width:1100px){.pal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pal-g.w3{grid-column:1/-1}}
 @media (max-width:760px){.pal{grid-template-columns:minmax(0,1fr)}.pal-g{padding:20px}.sw i{height:56px}}
 /* Макеты в Figma: интерфейс Figma, холсты и компоненты */
-.fui{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#2C2C2C;border:1px solid rgba(255,255,255,.08);border-radius:var(--r-card);overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.fui{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#2C2C2C;border:1px solid rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden;font-family:Inter,system-ui,sans-serif}
 .fui-p{padding:16px 0 18px;min-width:0}
 .fui-p + .fui-p{border-left:1px solid rgba(255,255,255,.08)}
 .fui-h{font-size:12px;font-weight:600;color:#FFFFFF;padding:0 16px 10px}
@@ -509,7 +509,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 .fui-layers li.i{color:#C4A1FF}.fui-layers li.i svg{color:#C4A1FF}
 .fui-layers li.sel,.fui-layers li.sel svg{background:#7B61FF;color:#FFFFFF}
 /* Холст: листается вбок, масштаб общий для секций одной страницы */
-.cv{background:#D6D6DA;border-radius:var(--r-card);overflow:hidden;position:relative}
+.cv{background:#D6D6DA;border-radius:var(--r);overflow:hidden;position:relative}
 .cv-row{display:flex;gap:32px;align-items:flex-start;overflow-x:auto;padding:24px 28px 28px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .cv-row::-webkit-scrollbar{display:none}
 .cv-row.drag{cursor:grabbing;user-select:none}
@@ -690,7 +690,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
   .media.crop::before{padding-top:var(--ar,75%)}
   .shot.wide img{max-height:none;width:100%}
   /* пара макетов: заголовок, текст и макет друг под другом */
-  .pair{grid-template-columns:minmax(0,1fr);row-gap:0;margin-top:16px}
+  .pair{grid-template-columns:minmax(0,1fr);row-gap:0}
   .pair > :nth-child(1){order:1}.pair > :nth-child(3){order:2}.pair > :nth-child(5){order:3}
   .pair > :nth-child(2){order:4;margin-top:40px}.pair > :nth-child(4){order:5}.pair > :nth-child(6){order:6}
   .pair h4{margin-bottom:8px}.pair p{margin-bottom:16px}
@@ -819,6 +819,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .car,.t-comp tbody{scroll-snap-type:x proximity}
 @media (max-width:760px){
   .fnav,.totop{bottom:12px}
+  .blk > .metrics + .cap,.blk > figure + .cap,.sec-body > figure + .cap{margin-top:-12px}
   .stack{aspect-ratio:auto}.stack::before{content:"";display:block;padding-top:75%}
   footer{flex-direction:column-reverse;align-items:flex-start;gap:24px;padding:32px 0 40px}
   footer .fl{gap:20px;font-size:15px}
@@ -833,6 +834,10 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 
 /* Компоненты на телефоне: столбиком, без пустого серого под ними */
 @media (max-width:760px){.cvline{flex-direction:column;gap:28px}}
+/* Холсты с экранами: все секции одной высоты, без пустого серого внизу */
+.cv.scr .cvg img{width:auto;height:400px}
+/* Структура файла: длинные списки обрезаны с растворением, как в панели Figma при прокрутке */
+.fui-p ul{max-height:520px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 /* Списки строк: линии только между строками */
 .rows .row:last-child{border-bottom:0;padding-bottom:0}
 /* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
@@ -976,7 +981,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Flows</h3>
-        <div class="cv scr" style="--k:0.22;--km:0.14"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow 1 · Happy path</span><img class="zoom" srcset="../assets/a56c1304081e79.webp 1x, ../assets/f4a31055b64de8.webp 2x" data-full="../assets/30f44147e6467d.webp" style="--w:3744px;--h:3213px" alt="Figma canvas: Flow 1 · Happy path"></figure><figure class="cvg"><span class="cv-tag">Flow 2 · Flows</span><img class="zoom" srcset="../assets/2618c3434d1654.webp 1x, ../assets/a6dd9b6d42af23.webp 2x" data-full="../assets/e29f8852a9ad93.webp" style="--w:4407px;--h:2720px" alt="Figma canvas: Flow 2 · Flows"></figure><figure class="cvg"><span class="cv-tag">Flow 3 · Corner cases</span><img class="zoom" srcset="../assets/894e5127310c72.webp 1x, ../assets/f100e93e0863a3.webp 2x" data-full="../assets/676e7e41f6b1b3.webp" style="--w:1449px;--h:2593px" alt="Figma canvas: Flow 3 · Corner cases"></figure></div></div>
+        <div class="cv scr" style="--k:0.22;--km:0.14"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow 1 · Happy path</span><img class="zoom" srcset="../assets/226a3d4bb9c6a7.webp 1x, ../assets/46b55b7b278599.webp 2x" data-full="../assets/30f44147e6467d.webp" style="--w:3744px;--h:3213px" alt="Figma canvas: Flow 1 · Happy path"></figure><figure class="cvg"><span class="cv-tag">Flow 2 · Flows</span><img class="zoom" srcset="../assets/20ae5d993dac63.webp 1x, ../assets/defeea0a6bff1e.webp 2x" data-full="../assets/e29f8852a9ad93.webp" style="--w:4407px;--h:2720px" alt="Figma canvas: Flow 2 · Flows"></figure><figure class="cvg"><span class="cv-tag">Flow 3 · Corner cases</span><img class="zoom" srcset="../assets/bc41b01f67cf40.webp 1x, ../assets/34ce95eadf329e.webp 2x" data-full="../assets/676e7e41f6b1b3.webp" style="--w:1449px;--h:2593px" alt="Figma canvas: Flow 3 · Corner cases"></figure></div></div>
       </div>
       <div class="blk">
         <h3>Components</h3>

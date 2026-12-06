@@ -214,7 +214,7 @@ x-nw{white-space:nowrap}
 .shots .shot img{max-height:none;width:100%}
 .shotw{display:flex;flex-direction:column;gap:12px;min-width:0}
 /* Пара макетов: заголовок, пояснение и картинка каждого в своей колонке, картинки на одной линии */
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:12px;margin-top:16px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:12px}
 .pair p{font-size:17px;line-height:1.5;color:var(--body);margin-bottom:12px}
 .pair .shot{align-self:end}
 .shotw .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -439,7 +439,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 
 
 /* Макеты в Figma: интерфейс Figma, холсты и компоненты */
-.fui{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#2C2C2C;border:1px solid rgba(255,255,255,.08);border-radius:var(--r-card);overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.fui{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#2C2C2C;border:1px solid rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden;font-family:Inter,system-ui,sans-serif}
 .fui-p{padding:16px 0 18px;min-width:0}
 .fui-p + .fui-p{border-left:1px solid rgba(255,255,255,.08)}
 .fui-h{font-size:12px;font-weight:600;color:#FFFFFF;padding:0 16px 10px}
@@ -454,7 +454,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 .fui-layers li.i{color:#C4A1FF}.fui-layers li.i svg{color:#C4A1FF}
 .fui-layers li.sel,.fui-layers li.sel svg{background:#7B61FF;color:#FFFFFF}
 /* Холст: листается вбок, масштаб общий для секций одной страницы */
-.cv{background:#D6D6DA;border-radius:var(--r-card);overflow:hidden;position:relative}
+.cv{background:#D6D6DA;border-radius:var(--r);overflow:hidden;position:relative}
 .cv-row{display:flex;gap:32px;align-items:flex-start;overflow-x:auto;padding:24px 28px 28px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .cv-row::-webkit-scrollbar{display:none}
 .cv-row.drag{cursor:grabbing;user-select:none}
@@ -607,7 +607,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
   .media.crop::before{padding-top:var(--ar,75%)}
   .shot.wide img{max-height:none;width:100%}
   /* пара макетов: заголовок, текст и макет друг под другом */
-  .pair{grid-template-columns:minmax(0,1fr);row-gap:0;margin-top:16px}
+  .pair{grid-template-columns:minmax(0,1fr);row-gap:0}
   .pair > :nth-child(1){order:1}.pair > :nth-child(3){order:2}.pair > :nth-child(5){order:3}
   .pair > :nth-child(2){order:4;margin-top:40px}.pair > :nth-child(4){order:5}.pair > :nth-child(6){order:6}
   .pair h4{margin-bottom:8px}.pair p{margin-bottom:16px}
@@ -728,7 +728,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .cvline{display:flex;gap:32px;align-items:flex-start}
 .cvg.cmp img{box-shadow:none;outline:1.5px dashed #9747FF;outline-offset:0;border-radius:4px}
 .cvg.cmp .cv-tag{display:inline-flex;align-items:center;gap:6px;color:#9747FF}
-.toks.wide{margin-top:var(--gap);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+.toks.wide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
 .toks.wide .cap{grid-column:1/-1}
 @media (max-width:760px){.toks.wide{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.toks.wide .tok{grid-template-columns:28px minmax(0,1fr);gap:10px}.toks.wide .tp{width:28px;height:28px;border-radius:8px;font-size:12px}.toks.wide .tok b{font-size:13px}.toks.wide .tok span{font-size:12px}}
 
@@ -744,6 +744,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .car,.t-comp tbody{scroll-snap-type:x proximity}
 @media (max-width:760px){
   .fnav,.totop{bottom:12px}
+  .blk > .metrics + .cap,.blk > figure + .cap,.sec-body > figure + .cap{margin-top:-12px}
   .stack{aspect-ratio:auto}.stack::before{content:"";display:block;padding-top:75%}
   footer{flex-direction:column-reverse;align-items:flex-start;gap:24px;padding:32px 0 40px}
   footer .fl{gap:20px;font-size:15px}
@@ -758,6 +759,10 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 
 /* Компоненты на телефоне: столбиком, без пустого серого под ними */
 @media (max-width:760px){.cvline{flex-direction:column;gap:28px}}
+/* Холсты с экранами: все секции одной высоты, без пустого серого внизу */
+.cv.scr .cvg img{width:auto;height:400px}
+/* Структура файла: длинные списки обрезаны с растворением, как в панели Figma при прокрутке */
+.fui-p ul{max-height:520px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 /* Списки строк: линии только между строками */
 .rows .row:last-child{border-bottom:0;padding-bottom:0}
 /* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
@@ -780,7 +785,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <p class="kicker">Токеон, инвестиционная платформа в экосистеме банка ПСБ</p>
     <h1>Календарь выплат</h1>
     <div class="cover-meta">
-      <p class="lead">Инвесторы считали выплаты вручную по каждому выпуску, эмитенты вели графики в Excel. Собрала все выплаты в один календарь с суммами по портфелю и разделила поступления и обязательства.</p>
+      <p class="lead">Инвесторы считали выплаты вручную по каждому выпуску, эмитенты вели графики в Excel. Собрала все выплаты в один календарь с суммами по каждому выпуску в портфеле и разделила поступления и обязательства.</p>
       <div class="meta-r">
         <dl class="facts">
           <div><dt>Год</dt><dd>2025</dd></div>
@@ -1028,7 +1033,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       <div class="grid3 hyp-grid car">
         <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Гипотеза 1</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 из 3</em></span></div>
           <p><b>Если</b> показать суммы выплат по каждому выпуску за выбранный период, инвестор сможет находить их без переходов в карточки выпусков и ручного расчета по количеству активов.</p>
-          <p><b>Проверяли</b> задачей «Сколько вам придет с 17 по 24 августа?».</p>
+          <p><b>Проверяли</b> задачей «Сколько вам придет с&nbsp;17&nbsp;по&nbsp;24&nbsp;августа?».</p>
           <p><b>Итог.</b> Все 3 инвестора нашли суммы по выпускам в списке под календарем. Расчет общей суммы за период отдельно не проверяли.</p></div>
         <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Гипотеза 2</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 из 3</em></span></div>
           <p><b>Если</b> собрать обязательства по всем выпускам в одном календаре, эмитент сможет найти ближайшие платежи и их суммы без обращения к Excel.</p>
@@ -1159,7 +1164,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Флоу и экраны</h3>
-        <div class="cv scr" style="--k:0.16;--km:0.1"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow · Payments calendar</span><img class="zoom" srcset="assets/d8c16961d7fcc9.webp 1x, assets/77553c3d850ab4.webp 2x" data-full="assets/040981e06d654e.webp" style="--w:4365px;--h:1751px" alt="Холст Figma: секция Flow · Payments calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Entry</span><img class="zoom" srcset="assets/2818a3b521cef5.webp 1x, assets/8152d4e7efbff2.webp 2x" data-full="assets/3e13159d79b95f.webp" style="--w:1020px;--h:2882px" alt="Холст Figma: секция Mobile · Entry"></figure><figure class="cvg"><span class="cv-tag">Mobile · Calendar</span><img class="zoom" srcset="assets/4070145c23cb17.webp 1x, assets/31adc455892962.webp 2x" data-full="assets/f504c61edf6f19.webp" style="--w:3936px;--h:3134px" alt="Холст Figma: секция Mobile · Calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Search &amp; filter</span><img class="zoom" srcset="assets/e487d7214220ed.webp 1x, assets/a4cf5cd874f154.webp 2x" data-full="assets/50eb31705e9aad.webp" style="--w:3936px;--h:2526px" alt="Холст Figma: секция Mobile · Search &amp; filter"></figure><figure class="cvg"><span class="cv-tag">Mobile · States</span><img class="zoom" srcset="assets/e0990304d323d1.webp 1x, assets/85273d430a06f5.webp 2x" data-full="assets/5cb9b982c4cf58.webp" style="--w:4908px;--h:2706px" alt="Холст Figma: секция Mobile · States"></figure><figure class="cvg"><span class="cv-tag">Desktop · Calendar</span><img class="zoom" srcset="assets/19277650f68241.webp 1x, assets/c76e176b964b10.webp 2x" data-full="assets/48d5661c3f0a9b.webp" style="--w:9360px;--h:1890px" alt="Холст Figma: секция Desktop · Calendar"></figure><figure class="cvg"><span class="cv-tag">Desktop · Search &amp; filter</span><img class="zoom" srcset="assets/f84c5b840b75b9.webp 1x, assets/fea61541a789d8.webp 2x" data-full="assets/98f19b2f9a8e71.webp" style="--w:4680px;--h:1794px" alt="Холст Figma: секция Desktop · Search &amp; filter"></figure></div></div>
+        <div class="cv scr" style="--k:0.16;--km:0.1"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow · Payments calendar</span><img class="zoom" srcset="assets/c922d2131bd1ad.webp 1x, assets/2e4e6ccd901801.webp 2x" data-full="assets/040981e06d654e.webp" style="--w:4365px;--h:1751px" alt="Холст Figma: секция Flow · Payments calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Entry</span><img class="zoom" srcset="assets/0e09015c3fc8d3.webp 1x, assets/2c29f0e801d58a.webp 2x" data-full="assets/3e13159d79b95f.webp" style="--w:1020px;--h:2882px" alt="Холст Figma: секция Mobile · Entry"></figure><figure class="cvg"><span class="cv-tag">Mobile · Calendar</span><img class="zoom" srcset="assets/2b4e2c8aefe38a.webp 1x, assets/0a9428aaddc1cc.webp 2x" data-full="assets/f504c61edf6f19.webp" style="--w:3936px;--h:3134px" alt="Холст Figma: секция Mobile · Calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Search &amp; filter</span><img class="zoom" srcset="assets/c0f7105fda812b.webp 1x, assets/5a2e134cfa824d.webp 2x" data-full="assets/50eb31705e9aad.webp" style="--w:3936px;--h:2526px" alt="Холст Figma: секция Mobile · Search &amp; filter"></figure><figure class="cvg"><span class="cv-tag">Mobile · States</span><img class="zoom" srcset="assets/c77a61a78bf88a.webp 1x, assets/a58e8fd7f62165.webp 2x" data-full="assets/5cb9b982c4cf58.webp" style="--w:4908px;--h:2706px" alt="Холст Figma: секция Mobile · States"></figure><figure class="cvg"><span class="cv-tag">Desktop · Calendar</span><img class="zoom" srcset="assets/81e388f359690a.webp 1x, assets/8f2ecb46cc29c0.webp 2x" data-full="assets/48d5661c3f0a9b.webp" style="--w:9360px;--h:1890px" alt="Холст Figma: секция Desktop · Calendar"></figure><figure class="cvg"><span class="cv-tag">Desktop · Search &amp; filter</span><img class="zoom" srcset="assets/492fce6169b23d.webp 1x, assets/564424c806d69b.webp 2x" data-full="assets/98f19b2f9a8e71.webp" style="--w:4680px;--h:1794px" alt="Холст Figma: секция Desktop · Search &amp; filter"></figure></div></div>
         <p class="cap">Флоу, мобильные экраны (вход, календарь для трех ролей, поиск и фильтр, состояния) и десктоп. Холст листается вбок, секции открываются по нажатию.</p>
       </div>
       <div class="blk">

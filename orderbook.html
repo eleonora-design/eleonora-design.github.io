@@ -211,7 +211,7 @@ x-nw{white-space:nowrap}
 .shots .shot img{max-height:none;width:100%}
 .shotw{display:flex;flex-direction:column;gap:12px;min-width:0}
 /* Пара макетов: заголовок, пояснение и картинка каждого в своей колонке, картинки на одной линии */
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:12px;margin-top:16px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:12px}
 .pair p{font-size:17px;line-height:1.5;color:var(--body);margin-bottom:12px}
 .pair .shot{align-self:end}
 .shotw .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -667,7 +667,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
   .media.crop::before{padding-top:var(--ar,75%)}
   .shot.wide img{max-height:none;width:100%}
   /* пара макетов: заголовок, текст и макет друг под другом */
-  .pair{grid-template-columns:minmax(0,1fr);row-gap:0;margin-top:16px}
+  .pair{grid-template-columns:minmax(0,1fr);row-gap:0}
   .pair > :nth-child(1){order:1}.pair > :nth-child(3){order:2}.pair > :nth-child(5){order:3}
   .pair > :nth-child(2){order:4;margin-top:40px}.pair > :nth-child(4){order:5}.pair > :nth-child(6){order:6}
   .pair h4{margin-bottom:8px}.pair p{margin-bottom:16px}
@@ -795,6 +795,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .car,.t-comp tbody{scroll-snap-type:x proximity}
 @media (max-width:760px){
   .fnav,.totop{bottom:12px}
+  .blk > .metrics + .cap,.blk > figure + .cap,.sec-body > figure + .cap{margin-top:-12px}
   .stack{aspect-ratio:auto}.stack::before{content:"";display:block;padding-top:75%}
   footer{flex-direction:column-reverse;align-items:flex-start;gap:24px;padding:32px 0 40px}
   footer .fl{gap:20px;font-size:15px}
@@ -807,6 +808,8 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   .cv.scr .cvg img{width:auto!important;height:220px!important}
 }
 
+/* Холсты с экранами: все секции одной высоты, без пустого серого внизу */
+.cv.scr .cvg img{width:auto;height:400px}
 /* Списки строк: линии только между строками */
 .rows .row:last-child{border-bottom:0;padding-bottom:0}
 /* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
@@ -905,10 +908,10 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <h3>Результат <x-nw>UX-тестов</x-nw> концептов</h3>
         <div class="metrics">
           <div class="metric"><b><s>5 →</s> 8</b><p>из 8 назвали лучшую цену,<br>когда появился индикатор</p></div>
-          <div class="metric"><b><s>3 →</s> 7</b><p>из 8 нашли нужную строку с первой<br>попытки благодаря подсветке</p></div>
+          <div class="metric"><b><s>3 →</s> 7</b><p>из 8 нашли нужную строку с первой<br>попытки с подсветкой</p></div>
           <div class="metric"><b><s>4 →</s> 8</b><p>из 8 отличили свои заявки от чужих,<br>когда их выделили</p></div>
         </div>
-        <p class="cap">Эффект на продуктовые метрики оценим после релиза: сопоставим Action Reversal Rate и Support Rate до и после обновления.</p>
+        <p class="cap">План оценки эффекта: сопоставить Action Reversal Rate и Support Rate до и после обновления.</p>
       </div>
       <figure class="media cmp" style="--ar:82.35%"><img class="zoom" srcset="assets/7aaf61e6ff80f5.webp 420w, assets/ffbda1b5d178c7.webp 580w, assets/f1a94a1f75071c.webp 820w, assets/6f550be87484e7.webp 1150w, assets/740f1dd5cf15d9.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Реализованная рыночная модель и концепты дальнейших улучшений на новой дизайн-системе"></figure>
         <p class="cap">Реализованная рыночная модель и концепты дальнейших улучшений на новой <x-nw>дизайн-системе</x-nw></p>
@@ -963,7 +966,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <div class="prose"><p>Рынок оказался низколиквидным: широкий спред, мало встречных заявок, большие разрывы между ценовыми уровнями. При автоисполнении заявка проходит сразу, без шага подтверждения.</p></div>
         <details class="more">
           <summary><div>Почему ошибку в цене нельзя было бы исправить<span>как исполняется заявка в тонком стакане</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="more-in"><div class="prose"><p>Если пользователь ошибся в цене, например указал 415 ₽ вместо 4 150 ₽, при автоисполнении заявка сразу начинает исполняться по встречным уровням стакана, пока не будет набран весь объем или достигнута указанная пользователем цена. В тонком стакане эти уровни далеко друг от друга, и средняя цена сделки оказывается сильно ниже рынка. Отменить такую сделку уже нельзя. Ошибки в цене случались и раньше: в обращениях пользователь писал, что по ошибке продал актив в десять раз дешевле. С автоисполнением они происходили бы мгновенно.</p></div></div>
+          <div class="more-in"><div class="prose"><p>Если пользователь ошибся в цене, например указал 415 ₽ вместо 4 150 ₽, при автоисполнении заявка сразу начинает исполняться по встречным уровням стакана, пока не будет набран весь объем или достигнута указанная пользователем цена. В тонком стакане эти уровни далеко друг от друга, и сделка может пройти по невыгодной цене. Отменить такую сделку уже нельзя. Ошибки в цене случались и раньше: в обращениях пользователь писал, что по ошибке продал актив в десять раз дешевле. С автоисполнением они происходили бы мгновенно.</p></div></div>
         </details>
         <div class="prose"><p>При ручном подтверждении пользователь откликается на конкретную заявку. Цена берется из нее, а сделка проходит только после явного подтверждения.</p><p>На защите решения выяснился второй барьер, регуляторный. Компания работает как оператор информационной системы, а не как оператор обмена ЦФА, поэтому сделка оформляется через акцепт конкретной оферты, а не автоматическое сведение.</p></div>
       </div>
@@ -1149,7 +1152,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="assets/70c3a15421023e.webp 420w, assets/b94c084630b2c6.webp 580w, assets/ed1a999cd2d59b.webp 820w, assets/4139bd144e7756.webp 1150w, assets/6bc8ac6d09a63e.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Вторая итерация: индикатор лучшей цены и подсветка своих заявок"></figure>
       <div class="blk">
         <h3>Обратная связь после торговых действий</h3>
-        <div class="prose"><p>После перехода на рыночную модель стакана предусмотрели встроенный опрос, чтобы оценить понятность новой логики и собрать обратную связь. Оценку удобства дополню метриками Task Success Rate и Error Rate.</p></div>
+        <div class="prose"><p>После перехода на рыночную модель стакана спроектировала встроенный опрос, чтобы оценить понятность новой логики и собрать обратную связь. Оценку удобства дополню метриками Task Success Rate и Error Rate.</p></div>
         <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="assets/0084d1d6a58010.webp 420w, assets/2ef9f4fc224709.webp 580w, assets/f2011ab2fd445d.webp 820w, assets/929c30453a46b6.webp 1150w, assets/bebf9a15a005d5.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Встроенный опрос об удобстве работы со стаканом"></figure>
       </div>
     </div>
