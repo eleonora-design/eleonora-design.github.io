@@ -706,8 +706,6 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 /* Иконки: одна толщина линии на экране, 1.75 px, независимо от размера иконки.
    Галочки и крестики в кружках 2 px; галочка смещена на полпикселя влево и вниз: у нее тяжелый длинный хвост справа сверху, и по геометрическому центру она выглядит выше и правее */
 :is(.back,.rbtn,.more summary,.next .arr,.fnav-btn,.nda .ic,.lic) svg :is(path,circle,rect,line,polyline){vector-effect:non-scaling-stroke;stroke-width:1.75px}
-:is(.st,.opt .ic) svg :is(path,polyline){vector-effect:non-scaling-stroke;stroke-width:2px}
-.st.ok svg,.opt.yes .ic svg{transform:translate(-.5px,.5px)}
 /* Состав команды: чипы раскладываются ровными рядами, без одного чипа на последней строке (см. скрипт balanceChips) */
 .chips{max-width:100%}
 .chips span{white-space:nowrap}
@@ -767,7 +765,6 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 /* Списки строк: линии только между строками */
 .rows .row:last-child{border-bottom:0;padding-bottom:0}
 /* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
-:is(.st.bad,.opt.no .ic) svg :is(path,polyline){stroke-width:1.75px}
 
 /* ---------- Финальная чистка ---------- */
 /* Линия над первым элементом списка не нужна: список начинается сразу после заголовка. Разделители между элементами остаются */
@@ -775,15 +772,12 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .tok{border-top:0}
 @media (max-width:760px){.fui-p + .fui-p{border-top:0}}
 /* Оптическое выравнивание по замеру центра масс глифа в кружке */
-.st.ok svg,.opt.yes .ic svg{transform:translateX(-.5px)}
-.opt.no .ic svg{transform:translateX(-.5px)}
-.opt .ic{margin-top:-1px}
 
 /* Блоки внутри карточки гипотезы разделены линией, как в интервью */
 .hyp > p + p{padding-top:24px;border-top:1px solid var(--line)}
 /* Пояснение к названию метрики в той же строке */
 .t-met td:first-child small{display:inline;margin:0 0 0 6px}
-@media (max-width:760px){.t-comp td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
+@media (max-width:760px){.t-comp tr td:nth-child(3),.t-comp tr:last-child td:nth-child(3),.t-comp tr td:nth-child(4),.t-comp tr:last-child td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
 
 /* Токены на холсте рядом с компонентами: светлый фрейм, как в Figma */
 .tkf{flex:none;display:flex;flex-direction:column;gap:12px}
@@ -799,8 +793,27 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 /* Хвост ленты: последний элемент не уходит под градиент края */
 .cv-row::after{content:"";flex:none;width:1px}
 
-/* Ровнее правый край абзацев: браузер избегает коротких строк */
-main p,main li,main dd{text-wrap:pretty}
+/* Иконки статуса: круг и знак в одном SVG, центр знака совпадает с центром круга по геометрии, без сдвигов */
+.st,.opt .ic{width:26px;height:26px;display:block;flex:none;background:none!important;border-radius:0;transform:none}
+.si{display:block;width:26px;height:26px}
+.si .g{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st.ok .b,.opt.yes .si .b{fill:var(--case)}.st.ok .g,.opt.yes .si .g{stroke:#1E1A4A}
+.st.bad .b,.opt.no .si .b{fill:#3A3A3A}.st.bad .g,.opt.no .si .g{stroke:#D9D9DF}
+/* Заголовок карточки варианта: строка той же высоты, что иконка, центры совпадают */
+.opt h4{line-height:26px}
+
+/* Итог в мокапе: подпись и сумма всегда в одну строку, без наложения на узких экранах */
+.mui .tot{gap:12px}.mui .tot span,.mui .tot b,.mui .r b{white-space:nowrap}
+
+/* Сетка отступов вокруг медиа: заголовок → картинка/холст 24 (моб. 20), картинка → подпись 20 (моб. 16).
+   Текст → медиа остается 32 (моб. 24), заголовок → текст 16 (моб. 12) */
+.blk > h3 + :is(.cv,.grid2,.grid3,.shot,figure,.car,.media,.scene,.sw2,.concepts,.opts,.fui){margin-top:-8px}
+:is(.blk,.sec-body) > :not(h3,h4,.prose,p) + .cap{margin-top:-12px}
+@media (max-width:760px){
+  .blk > h3 + :is(.cv,.grid2,.grid3,.shot,figure,.car,.media,.scene,.sw2,.concepts,.opts,.fui){margin-top:-4px}
+  :is(.blk,.sec-body) > :not(h3,h4,.prose,p) + .cap{margin-top:-8px}
+}
+@media (max-width:760px){.aside:has(> .media, > .shot, > figure){row-gap:24px}}
 </style>
 <link rel="alternate" hreflang="ru" href="calendar.html">
 <link rel="alternate" hreflang="en" href="en/calendar.html">
@@ -808,7 +821,7 @@ main p,main li,main dd{text-wrap:pretty}
 <body class="short">
 <div class="wrap">
   <header class="top">
-    <a class="back" href="index.html#cases"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Все кейсы</a>
+    <a class="back" href="index.html#cases"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Все кейсы</a>
     <div class="hr">
       <a class="btn-secondary" href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a>
       <div class="lang" role="group" aria-label="Язык"><a class="on" href="calendar.html" aria-current="true" hreflang="ru">RU</a><i aria-hidden="true"></i><a href="en/calendar.html" hreflang="en" lang="en">EN</a></div>
@@ -816,10 +829,10 @@ main p,main li,main dd{text-wrap:pretty}
   </header>
 
   <section class="cover" aria-label="Календарь выплат">
-    <p class="kicker">Токеон, инвестиционная платформа в экосистеме банка ПСБ</p>
+    <p class="kicker">Токеон, инвестиционная платформа в экосистеме банка ПСБ</p>
     <h1>Календарь выплат</h1>
     <div class="cover-meta">
-      <p class="lead">Инвесторы считали выплаты вручную по каждому выпуску, эмитенты вели графики в Excel. Собрала все выплаты в один календарь с суммами по каждому выпуску в портфеле и разделила поступления и обязательства.</p>
+      <p class="lead">Инвесторы считали выплаты вручную по каждому выпуску, эмитенты вели графики в Excel. Собрала все выплаты в один календарь с суммами по каждому выпуску в портфеле и разделила поступления и обязательства.</p>
       <div class="meta-r">
         <dl class="facts">
           <div><dt>Год</dt><dd>2025</dd></div>
@@ -871,16 +884,16 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-body">
       <div class="grid2">
         <div class="card key"><h3>Проблема</h3><p>Данные о выплатах были разбросаны по выпускам. Инвестор вручную рассчитывал поступления по своему портфелю, эмитент сводил обязательства в Excel.</p></div>
-        <div class="card key"><h3>Инсайт</h3><p>Большинство вопросов о выплатах касались будущих поступлений, а не истории начислений. Поэтому задачу решали как планирование денежного потока, а не как отчет о начислениях.</p></div>
-        <div class="card key"><h3>Сложность</h3><p>Календарь объединяет сценарии инвестора, эмитента и пользователя с двумя ролями. Для последнего важно различать поступления и обязательства, поэтому они разделены, а обязательства показаны первыми.</p></div>
-        <div class="card key"><h3>Решение</h3><p>Из рассмотренных концептов календарь лучше всего отвечал задачам планирования выплат. В первом раунде <x-nw>UX-тестов</x-nw> только 1 из 3 пользователей с двумя ролями различил поступления и обязательства. После доработки с этим справились 5 из 5, и в релиз вышел календарь выплат с разделением типов событий, поиском по выпуску и выбором периода.</p></div>
+        <div class="card key"><h3>Инсайт</h3><p>Большинство вопросов о выплатах касались будущих поступлений, а не истории начислений. Поэтому задачу решали как планирование денежного потока, а не как отчет о начислениях.</p></div>
+        <div class="card key"><h3>Сложность</h3><p>Календарь объединяет сценарии инвестора, эмитента и пользователя с двумя ролями. Для последнего важно различать поступления и обязательства, поэтому они разделены, а обязательства показаны первыми.</p></div>
+        <div class="card key"><h3>Решение</h3><p>Из рассмотренных концептов календарь лучше всего отвечал задачам планирования выплат. В первом раунде <x-nw>UX-тестов</x-nw> только 1 из 3 пользователей с двумя ролями различил поступления и обязательства. После доработки с этим справились 5 из 5, и в релиз вышел календарь выплат с разделением типов событий, поиском по выпуску и выбором периода.</p></div>
       </div>
       <div class="blk">
         <h3>Результат</h3>
         <div class="metrics">
-          <div class="metric"><b data-count="-53" data-suf="%">−53%</b><p>доля обращений о выплатах в поддержку<br>за 3 месяца после запуска</p></div>
-          <div class="metric"><b data-count="50" data-pre="≥" data-suf="%">≥50%</b><p>активных пользователей открыли<br>календарь за 3 месяца</p></div>
-          <div class="metric"><b data-count="50" data-pre="≈" data-suf="%">≈50%</b><p>сессий с просмотром будущих месяцев</p></div>
+          <div class="metric"><b data-count="-53" data-suf="%">−53%</b><p>доля обращений о выплатах в поддержку<br>за 3 месяца после запуска</p></div>
+          <div class="metric"><b data-count="50" data-pre="≥" data-suf="%">≥50%</b><p>активных пользователей открыли<br>календарь за 3 месяца</p></div>
+          <div class="metric"><b data-count="50" data-pre="≈" data-suf="%">≈50%</b><p>сессий с просмотром будущих месяцев</p></div>
         </div>
       </div>
     </div>
@@ -892,31 +905,31 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>О проекте</h2></div></div>
     <div class="sec-body">
       <div class="split">
-        <div class="blk"><h3>Продукт</h3><div class="prose"><p>Токеон, платформа группы ПСБ для выпуска и обращения цифровых активов. Компании привлекают через нее финансирование напрямую от инвесторов, выплаты проходят через <x-nw>смарт-контракты</x-nw>.</p></div></div>
-        <div class="blk"><h3>Моя роль</h3><div class="prose"><p>Сформулировала проблему, провела исследование и <x-nw>UX-тесты</x-nw>, разработала концепты, прототипы и структуру календаря, сопровождала реализацию. Аналитик отвечал за продуктовые метрики.</p></div></div>
+        <div class="blk"><h3>Продукт</h3><div class="prose"><p>Токеон, платформа группы ПСБ для выпуска и обращения цифровых активов. Компании привлекают через нее финансирование напрямую от инвесторов, выплаты проходят через <x-nw>смарт-контракты</x-nw>.</p></div></div>
+        <div class="blk"><h3>Моя роль</h3><div class="prose"><p>Сформулировала проблему, провела исследование и <x-nw>UX-тесты</x-nw>, разработала концепты, прототипы и структуру календаря, сопровождала реализацию. Аналитик отвечал за продуктовые метрики.</p></div></div>
       </div>
       <div class="blk">
         <h3>Пользователи</h3>
         <div class="grid3">
           <div class="card role"><h4><i class="r-inv"></i>Инвесторы</h4><p>получают выплаты по приобретенным активам и планируют поступления.</p></div>
-          <div class="card role"><h4><i class="r-iss"></i>Эмитенты</h4><p>контролируют даты и суммы обязательств по своим выпускам.</p></div>
-          <div class="card role"><h4><i class="r-mix"></i>Смешанный тип</h4><p>совмещает обе роли в одном аккаунте, поэтому ему важно разделять поступления и обязательства.</p></div>
+          <div class="card role"><h4><i class="r-iss"></i>Эмитенты</h4><p>контролируют даты и суммы обязательств по своим выпускам.</p></div>
+          <div class="card role"><h4><i class="r-mix"></i>Смешанный тип</h4><p>совмещает обе роли в одном аккаунте, поэтому ему важно разделять поступления и обязательства.</p></div>
         </div>
-        <p class="cap">Большинство пользователей работают с мобильной версией платформы.</p>
+        <p class="cap">Большинство пользователей работают с мобильной версией платформы</p>
       </div>
       <div class="split">
         <div class="blk"><h3>Команда</h3><div class="chips"><span>Продуктовый дизайнер (я)</span><span>Продакт</span><span><x-nw>Проджект-менеджер</x-nw></span><span>Аналитик</span><span>Разработчики</span><span>Тестировщик</span><span>Стейкхолдеры</span></div></div>
-        <div class="blk"><h3>Срок</h3><div class="prose"><p>Около 6 недель на исследование, проектирование и два раунда <x-nw>UX-тестирования</x-nw> с доработкой.</p></div></div>
+        <div class="blk"><h3>Срок</h3><div class="prose"><p>Около 6 недель на исследование, проектирование и два раунда <x-nw>UX-тестирования</x-nw> с доработкой.</p></div></div>
       </div>
       <div class="blk">
         <h3>Методы</h3>
         <div class="methods">
           <div class="method"><b>12<small>мес.</small></b><p>обращений в поддержку и оценок удовлетворенности (CSI)</p></div>
-          <div class="method"><b>13</b><p>продуктов в конкурентном анализе: биржи, брокеры, агрегаторы, трекеры</p></div>
-          <div class="method"><b>12</b><p>глубинных интервью</p></div>
+          <div class="method"><b>13</b><p>продуктов в конкурентном анализе: биржи, брокеры, агрегаторы, трекеры</p></div>
+          <div class="method"><b>12</b><p>глубинных интервью</p></div>
           <div class="method"><b>2<small>раунда</small></b><p>модерируемых <x-nw>UX-тестов</x-nw></p></div>
-          <div class="method"><b>100+</b><p>участников немодерируемого теста первого клика</p></div>
-          <div class="method"><b>3<small>мес.</small></b><p>продуктовой аналитики после запуска</p></div>
+          <div class="method"><b>100+</b><p>участников немодерируемого теста первого клика</p></div>
+          <div class="method"><b>3<small>мес.</small></b><p>продуктовой аналитики после запуска</p></div>
         </div>
       </div>
     </div>
@@ -926,13 +939,13 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="problem">
     <div class="sec-side"><div class="stick"><h2>Проблема</h2></div></div>
     <div class="sec-body">
-      <p class="lead-l">Выплаты приходилось считать самому</p>
-      <div class="prose"><p>Карточка выпуска помогала выбрать актив, но не контролировать поступления после покупки. График выплат сначала был доступен только в PDF <x-nw>смарт-контракта</x-nw>, позднее в карточке появилась сумма на 1 единицу актива. Общего графика по портфелю и готового расчета не было.</p></div>
-      <p class="callout">Расчета в отдельной карточке было недостаточно: пользователям нужна общая картина выплат по датам.</p>
+      <p class="lead-l">Выплаты приходилось считать самому</p>
+      <div class="prose"><p>Карточка выпуска помогала выбрать актив, но не контролировать поступления после покупки. График выплат сначала был доступен только в PDF <x-nw>смарт-контракта</x-nw>, позднее в карточке появилась сумма на 1 единицу актива. Общего графика по портфелю и готового расчета не было.</p></div>
+      <p class="callout">Расчета в отдельной карточке было недостаточно: пользователям нужна общая картина выплат по датам.</p>
       <div class="aside fill">
         <div class="col">
-          <div class="stat"><b class="big">1 из 6</b><p>За 12 месяцев примерно каждое шестое обращение в поддержку касалось выплат. Тема вошла в <x-nw>топ-3</x-nw> самых частых причин обращений.</p></div>
-          <div class="stat"><p style="margin-top:0">Эмитенты порой пропускали письма и забывали пополнить счет, и тогда поддержка звонила бухгалтеру или собственнику, чтобы выплата прошла вовремя.</p></div>
+          <div class="stat"><b class="big">1 из 6</b><p>За 12 месяцев примерно каждое шестое обращение в поддержку касалось выплат. Тема вошла в <x-nw>топ-3</x-nw> самых частых причин обращений.</p></div>
+          <div class="stat"><p style="margin-top:0">Эмитенты порой пропускали письма и забывали пополнить счет, и тогда поддержка звонила бухгалтеру или собственнику, чтобы выплата прошла вовремя.</p></div>
         </div>
         <figure class="media crop" style="--pbg:#F5F5F5"><img class="zoom" srcset="assets/b6f9fbf9fb585e.webp 420w, assets/03838c2da7f7f8.webp 580w, assets/1c6393bb571ea1.webp 820w, assets/1e18f546276801.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/98793d7a65246d.webp" alt="Карточка выпуска: выплаты на 1 единицу актива по датам"></figure>
       </div>
@@ -944,18 +957,18 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="research">
     <div class="sec-side"><div class="stick"><h2>Исследование</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p><b>Цель.</b> Понять, какие вопросы о выплатах возникают у людей, как они контролируют выплаты сейчас и где ошибаются.</p></div>
+      <div class="prose"><p><b>Цель.</b> Понять, какие вопросы о выплатах возникают у людей, как они контролируют выплаты сейчас и где ошибаются.</p></div>
       <div class="blk">
         <h3>1. Обращения в поддержку и CSI</h3>
         <table class="tbl t-faq">
-          <thead><tr><th>Тип вопроса</th><th>Пример</th><th>Частота</th></tr></thead>
+          <thead><tr><th>Тип вопроса</th><th>Пример</th><th>Частота</th></tr></thead>
           <tbody>
             <tr><td>Когда придет выплата</td><td>Когда следующая выплата по выпуску?</td><td><span class="freq"><i><s class="on"></s><s class="on"></s><s class="on"></s></i>Чаще всего</span></td></tr>
-            <tr><td>Сколько придет</td><td>Сколько мне придет в этом месяце?</td><td><span class="freq"><i><s class="on"></s><s class="on"></s><s></s></i>Часто</span></td></tr>
-            <tr><td>Что уже пришло</td><td>Почему выплата меньше, чем я ожидал?</td><td><span class="freq"><i><s class="on"></s><s></s><s></s></i>Реже</span></td></tr>
+            <tr><td>Сколько придет</td><td>Сколько мне придет в этом месяце?</td><td><span class="freq"><i><s class="on"></s><s class="on"></s><s></s></i>Часто</span></td></tr>
+            <tr><td>Что уже пришло</td><td>Почему выплата меньше, чем я ожидал?</td><td><span class="freq"><i><s class="on"></s><s></s><s></s></i>Реже</span></td></tr>
           </tbody>
         </table>
-        <div class="prose"><p><b>Вывод.</b> В обращениях преобладали вопросы о будущих выплатах, а не об истории начислений. В годовом CSI выплаты также вошли в тройку наиболее частых тем.</p></div>
+        <div class="prose"><p><b>Вывод.</b> В обращениях преобладали вопросы о будущих выплатах, а не об истории начислений. В годовом CSI выплаты также вошли в тройку наиболее частых тем.</p></div>
       </div>
       <div class="blk">
         <h3>2. Конкурентный анализ</h3>
@@ -963,41 +976,41 @@ main p,main li,main dd{text-wrap:pretty}
         <table class="tbl t-comp">
               <thead><tr><th>Класс</th><th>Примеры</th><th>Возможности</th><th>Ограничения</th></tr></thead>
               <tbody>
-                <tr><td>Биржи</td><td>Мосбиржа, СПБ Биржа</td><td>Календарь событий по всему рынку</td><td>Нет привязки к портфелю и расчета сумм</td></tr>
-                <tr><td>Брокеры</td><td><x-nw>Т-Инвестиции</x-nw>, ВТБ, БКС, Финам, Сбер</td><td>У части календарь событий по своим бумагам, у части еще и прогноз выплат по портфелю в отдельном разделе</td><td>Даты и суммы разнесены по разделам, в календаре выплата на 1 бумагу</td></tr>
-                <tr><td>Агрегаторы</td><td>РБК Инвестиции, Смартлаб, Investing</td><td>Обзор рынка и календари выплат</td><td>Нет привязки к портфелю</td></tr>
-                <tr><td>Трекеры</td><td>Snowball, Dividend.watch, Sharesight</td><td>Прогноз дохода по портфелю с суммами по количеству бумаг</td><td>Портфель нужно вести вручную или импортом</td></tr>
+                <tr><td>Биржи</td><td>Мосбиржа, СПБ Биржа</td><td>Календарь событий по всему рынку</td><td>Нет привязки к портфелю и расчета сумм</td></tr>
+                <tr><td>Брокеры</td><td><x-nw>Т-Инвестиции</x-nw>, ВТБ, БКС, Финам, Сбер</td><td>У части календарь событий по своим бумагам, у части еще и прогноз выплат по портфелю в отдельном разделе</td><td>Даты и суммы разнесены по разделам, в календаре выплата на 1 бумагу</td></tr>
+                <tr><td>Агрегаторы</td><td>РБК Инвестиции, Смартлаб, Investing</td><td>Обзор рынка и календари выплат</td><td>Нет привязки к портфелю</td></tr>
+                <tr><td>Трекеры</td><td>Snowball, Dividend.watch, Sharesight</td><td>Прогноз дохода по портфелю с суммами по количеству бумаг</td><td>Портфель нужно вести вручную или импортом</td></tr>
               </tbody>
             </table>
-        <div class="prose"><p><b>Вывод.</b> Объединила даты и прогноз сумм по каждому выпуску с учетом количества принадлежащих пользователю активов. Это позволяет видеть сумму выплаты по своей позиции, а не только на одну единицу.</p></div>
+        <div class="prose"><p><b>Вывод.</b> Объединила даты и прогноз сумм по каждому выпуску с учетом количества принадлежащих пользователю активов. Это позволяет видеть сумму выплаты по своей позиции, а не только на одну единицу.</p></div>
       </div>
       <div class="blk">
         <h3>3. Глубинные интервью</h3>
-        <div class="prose"><p>12 интервью по 45 минут, по 4 на каждую роль. Участников нашли через менеджеров по работе с клиентами среди тех, у кого 2 и более выпуска или размещения.</p></div>
+        <div class="prose"><p>12 интервью по 45 минут, по 4 на каждую роль. Участников нашли через менеджеров по работе с клиентами среди тех, у кого 2 и более выпуска или размещения.</p></div>
         <div class="grid3 qa-grid car">
-          <div class="card role qa"><h4><i class="r-inv"></i>Инвестор</h4><dl><div><dt>Как контролируют выплаты сейчас</dt><dd>Заходит в каждый выпуск и считает сумму вручную</dd></div><div><dt>Где возникают ошибки</dt><dd>Не знает, сколько придет за месяц, не может планировать деньги</dd></div></dl></div>
-          <div class="card role qa"><h4><i class="r-iss"></i>Эмитент</h4><dl><div><dt>Как контролируют выплаты сейчас</dt><dd>Ведет Excel по всем выпускам, сверяется с письмами</dd></div><div><dt>Где возникают ошибки</dt><dd>Письмо легко пропустить, и тогда дату выплаты можно упустить</dd></div></dl></div>
-          <div class="card role qa"><h4><i class="r-mix"></i>Смешанный тип</h4><dl><div><dt>Как контролируют выплаты сейчас</dt><dd>Держит отдельно 2 картины, поступления и обязательства</dd></div><div><dt>Где возникают ошибки</dt><dd>Путает, где получает, а где платит</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-inv"></i>Инвестор</h4><dl><div><dt>Как контролируют выплаты сейчас</dt><dd>Заходит в каждый выпуск и считает сумму вручную</dd></div><div><dt>Где возникают ошибки</dt><dd>Не знает, сколько придет за месяц, не может планировать деньги</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-iss"></i>Эмитент</h4><dl><div><dt>Как контролируют выплаты сейчас</dt><dd>Ведет Excel по всем выпускам, сверяется с письмами</dd></div><div><dt>Где возникают ошибки</dt><dd>Письмо легко пропустить, и тогда дату выплаты можно упустить</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-mix"></i>Смешанный тип</h4><dl><div><dt>Как контролируют выплаты сейчас</dt><dd>Держит отдельно 2 картины, поступления и обязательства</dd></div><div><dt>Где возникают ошибки</dt><dd>Путает, где получает, а где платит</dd></div></dl></div>
         </div>
       </div>
       <div class="blk">
         <h3>Job stories</h3>
         <div class="grid2 car">
-          <div class="story"><span class="who role"><i class="r-inv"></i>Инвестор</span><p>Когда у меня несколько выпусков с выплатами в разные даты, я хочу знать, сколько и когда придет на кошелек, чтобы планировать расходы и реинвестирование, не пересчитывая каждый выпуск вручную.</p></div>
-          <div class="story"><span class="who role"><i class="r-iss"></i>Эмитент</span><p>Когда по нескольким выпускам приближаются даты выплат, я хочу заранее видеть все обязательства с суммами, чтобы вовремя обеспечить деньги на счете.</p></div>
-          <div class="story"><span class="who role"><i class="r-iss"></i>Эмитент</span><p>Когда за выплаты в компании отвечают разные люди, я хочу, чтобы график обязательств был в продукте, а не в <x-nw>чьей-то</x-nw> почте, чтобы дата не зависела от одного письма.</p></div>
-          <div class="story"><span class="who role"><i class="r-mix"></i>Смешанный тип</span><p>Когда я одновременно инвестирую и выпускаю свои активы, я хочу видеть поступления и обязательства раздельно, чтобы не путать, где получаю деньги, а где плачу.</p></div>
+          <div class="story"><span class="who role"><i class="r-inv"></i>Инвестор</span><p>Когда у меня несколько выпусков с выплатами в разные даты, я хочу знать, сколько и когда придет на кошелек, чтобы планировать расходы и реинвестирование, не пересчитывая каждый выпуск вручную.</p></div>
+          <div class="story"><span class="who role"><i class="r-iss"></i>Эмитент</span><p>Когда по нескольким выпускам приближаются даты выплат, я хочу заранее видеть все обязательства с суммами, чтобы вовремя обеспечить деньги на счете.</p></div>
+          <div class="story"><span class="who role"><i class="r-iss"></i>Эмитент</span><p>Когда за выплаты в компании отвечают разные люди, я хочу, чтобы график обязательств был в продукте, а не в <x-nw>чьей-то</x-nw> почте, чтобы дата не зависела от одного письма.</p></div>
+          <div class="story"><span class="who role"><i class="r-mix"></i>Смешанный тип</span><p>Когда я одновременно инвестирую и выпускаю свои активы, я хочу видеть поступления и обязательства раздельно, чтобы не путать, где получаю деньги, а где плачу.</p></div>
         </div>
       </div>
       <div class="blk">
         <h3>Требования к решению</h3>
         <table class="tbl req">
-          <thead><tr><th>Что выяснили</th><th>Требование</th></tr></thead>
+          <thead><tr><th>Что выяснили</th><th>Требование</th></tr></thead>
           <tbody>
             <tr><td>Большинство вопросов про будущие выплаты</td><td>Показывать выплаты по датам</td></tr>
             <tr><td>Суммы считают вручную</td><td>Считать суммы по количеству единиц в портфеле</td></tr>
-            <tr><td>О датах эмитент узнает только из писем</td><td>Собрать все выпуски и даты в продукте, чтобы не зависеть от писем</td></tr>
-            <tr><td>Смешанный тип путает, где получает, а где платит</td><td>Разделять поступления и обязательства</td></tr>
+            <tr><td>О датах эмитент узнает только из писем</td><td>Собрать все выпуски и даты в продукте, чтобы не зависеть от писем</td></tr>
+            <tr><td>Смешанный тип путает, где получает, а где платит</td><td>Разделять поступления и обязательства</td></tr>
           </tbody>
         </table>
       </div>
@@ -1008,7 +1021,7 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="concepts">
     <div class="sec-side"><div class="stick"><h2>Концепты</h2></div></div>
     <div class="sec-body">
-      <div class="grid3 concepts car"><div class="concept"><figure class="cimg"><img class="zoom" srcset="assets/6a48d3f2295711.webp 420w, assets/111be33f8ab674.webp 580w, assets/82d8b003fb0f48.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/9b0c4db343f8f7.webp" alt="Концепт 1: Таблица истории выплат"></figure><h4>Таблица истории выплат</h4><p>Помогает сверять прошедшие начисления, но не отвечает на основной запрос пользователей: когда и сколько они получат в будущем.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="assets/c59ff24f92d25e.webp 420w, assets/d510982fe968f5.webp 580w, assets/ccaf71c89ac695.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/0261962248dbcf.webp" alt="Концепт 2: Сводный отчет за период"></figure><h4>Сводный отчет за период</h4><p>Показывает общую сумму, но не даты отдельных выплат. Инвестору сложно планировать поступления, а эмитенту подготовить средства к конкретному сроку.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="assets/8cbbef316f51bd.webp 420w, assets/4de0b349ddd50f.webp 580w, assets/f3bce9a93d6f8e.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/d54391641c65d4.webp" alt="Концепт 3: Календарь"></figure><h4>Календарь</h4><p>Объединяет даты и суммы по выпускам в выбранном периоде, поэтому подходит и для планирования поступлений, и для контроля обязательств. Разделение сценариев по ролям проверили на прототипах перед релизом.</p></div></div>
+      <div class="grid3 concepts car"><div class="concept"><figure class="cimg"><img class="zoom" srcset="assets/6a48d3f2295711.webp 420w, assets/111be33f8ab674.webp 580w, assets/82d8b003fb0f48.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/9b0c4db343f8f7.webp" alt="Концепт 1: Таблица истории выплат"></figure><h4>Таблица истории выплат</h4><p>Помогает сверять прошедшие начисления, но не отвечает на основной запрос пользователей: когда и сколько они получат в будущем.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="assets/c59ff24f92d25e.webp 420w, assets/d510982fe968f5.webp 580w, assets/ccaf71c89ac695.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/0261962248dbcf.webp" alt="Концепт 2: Сводный отчет за период"></figure><h4>Сводный отчет за период</h4><p>Показывает общую сумму, но не даты отдельных выплат. Инвестору сложно планировать поступления, а эмитенту подготовить средства к конкретному сроку.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="assets/8cbbef316f51bd.webp 420w, assets/4de0b349ddd50f.webp 580w, assets/f3bce9a93d6f8e.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/d54391641c65d4.webp" alt="Концепт 3: Календарь"></figure><h4>Календарь</h4><p>Объединяет даты и суммы по выпускам в выбранном периоде, поэтому подходит и для планирования поступлений, и для контроля обязательств. Разделение сценариев по ролям проверили на прототипах перед релизом.</p></div></div>
     </div>
   </section>
 
@@ -1016,27 +1029,27 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="design">
     <div class="sec-side"><div class="stick"><h2>Проектирование</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p><b>Приоритет первой версии.</b> Сфокусировались на календарном сценарии: даты и суммы выплат по каждому выпуску с учетом количества активов в портфеле. Общий итог за период оставили для следующих итераций, чтобы сначала оценить востребованность базового календаря.</p></div>
+      <div class="prose"><p><b>Приоритет первой версии.</b> Сфокусировались на календарном сценарии: даты и суммы выплат по каждому выпуску с учетом количества активов в портфеле. Общий итог за период оставили для следующих итераций, чтобы сначала оценить востребованность базового календаря.</p></div>
       <div class="blk">
-        <h3>Где разместить</h3>
-        <div class="prose"><p>Календарь нужен для периодической проверки дат и сумм выплат, поэтому отдельная вкладка в основной навигации не обязательна.</p></div>
+        <h3>Где разместить</h3>
+        <div class="prose"><p>Календарь нужен для периодической проверки дат и сумм выплат, поэтому отдельная вкладка в основной навигации не обязательна.</p></div>
         <div class="aside fill">
           <div class="col">
-          <div class="opt no"><span class="ic"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><h4>Вкладка в <x-nw>таб-баре</x-nw></h4><p>Занимала бы место среди основных сценариев платформы.</p></div></div>
-          <div class="opt no"><span class="ic"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><h4>Карточка выпуска</h4><p>Снова дробит картину по выпускам.</p></div></div>
-          <div class="opt no"><span class="ic"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><h4>Разделы ролей</h4><p>Календарь включает режим «Все выплаты платформы», а отдельное размещение для каждой роли дублировало бы вход.</p></div></div>
-          <div class="opt yes"><span class="ic"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h4>Вход с главной</h4><p>Главный экран видят все роли, календарь открывается с него в 1 тап.</p></div></div>
+          <div class="opt no"><span class="ic"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M9.5 9.5 16.5 16.5M16.5 9.5 9.5 16.5"/></svg></span><div><h4>Вкладка в <x-nw>таб-баре</x-nw></h4><p>Занимала бы место среди основных сценариев платформы.</p></div></div>
+          <div class="opt no"><span class="ic"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M9.5 9.5 16.5 16.5M16.5 9.5 9.5 16.5"/></svg></span><div><h4>Карточка выпуска</h4><p>Снова дробит картину по выпускам.</p></div></div>
+          <div class="opt no"><span class="ic"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M9.5 9.5 16.5 16.5M16.5 9.5 9.5 16.5"/></svg></span><div><h4>Разделы ролей</h4><p>Календарь включает режим «Все выплаты платформы», а отдельное размещение для каждой роли дублировало бы вход.</p></div></div>
+          <div class="opt yes"><span class="ic"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span><div><h4>Вход с главной</h4><p>Главный экран видят все роли, календарь открывается с него в 1 тап.</p></div></div>
           </div>
           <figure class="media crop" style="--pbg:#F3F3F3"><img class="zoom" srcset="assets/b70df224f1c83d.webp 420w, assets/b777d3be8e3c63.webp 580w, assets/73c186a8f44d39.webp 820w, assets/1d008246f8f198.webp 1150w, assets/031d3619a2a6c7.webp 1800w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/1fe6bf7a42c7ea.webp" alt="Главная: карточка календаря выплат частично видна на первом экране"></figure>
         </div>
       </div>
       <div class="blk">
-        <h3>Проверка входа: тест&nbsp;первого&nbsp;клика</h3>
-        <div class="prose"><p>Карточка календаря расположена на главной рядом с промоблоками и частично видна на первом экране. Чтобы проверить ее находимость, провели немодерируемый тест первого клика на 100+ участниках.</p><p><b>Задание.</b> Найти на главной, где посмотреть даты и суммы предстоящих выплат за месяц по нескольким приобретенным активам.</p></div>
+        <h3>Проверка входа: тест первого клика</h3>
+        <div class="prose"><p>Карточка календаря расположена на главной рядом с промоблоками и частично видна на первом экране. Чтобы проверить ее находимость, провели немодерируемый тест первого клика на 100+ участниках.</p><p><b>Задание.</b> Найти на главной, где посмотреть даты и суммы предстоящих выплат за месяц по нескольким приобретенным активам.</p></div>
         <div class="aside fill">
           <div class="col stats3">
-          <div class="stat"><b class="big" data-count="66" data-suf="%">66%</b><p>участников выбрали календарь с первого клика</p></div>
-          <div class="stat"><b class="big" data-count="8.7" data-dec="1" data-suf=" с">8,7 с</b><p>медианное время</p></div>
+          <div class="stat"><b class="big" data-count="66" data-suf="%">66%</b><p>участников выбрали календарь с первого клика</p></div>
+          <div class="stat"><b class="big" data-count="8.7" data-dec="1" data-suf=" с">8,7 с</b><p>медианное время</p></div>
           <div class="stat"><b class="big" data-count="100" data-suf="+">100+</b><p>участников в немодерируемом тесте</p></div>
           </div>
           <figure class="media cmp" style="--ar:95%"><img class="zoom" srcset="assets/ae8bff64598d4e.webp 420w, assets/5408ae40d8ae5b.webp 580w, assets/e8981298631a00.webp 820w, assets/ff8c91ea4ae1fa.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/25b711a460a259.webp" alt="Тепловая карта кликов по главной и комментарии участников"></figure>
@@ -1045,11 +1058,11 @@ main p,main li,main dd{text-wrap:pretty}
       </div>
       <div class="blk">
         <h3><x-nw>Сегмент-контрол</x-nw> вместо свитчеров</h3>
-        <div class="prose"><p>Для пользователя с двумя ролями рассмотрела два независимых переключателя: «Мой портфель» и «Мои выпуски». При проработке состояний выявила две проблемы.</p></div>
+        <div class="prose"><p>Для пользователя с двумя ролями рассмотрела два независимых переключателя: «Мой портфель» и «Мои выпуски». При проработке состояний выявила две проблемы.</p></div>
         <div class="aside">
           <div class="col sw2">
-          <div class="card"><div class="sws" aria-hidden="true"><i class="tg on"></i><i class="tg on"></i></div><h4>Включены оба</h4><p>Поступления и обязательства снова оказываются в общей ленте, и возвращается та самая путаница.</p></div>
-          <div class="card"><div class="sws" aria-hidden="true"><i class="tg"></i><i class="tg"></i></div><h4>Выключены оба</h4><p>Человек видит выплаты всей платформы, то есть выключение добавляет данные вместо того, чтобы убирать.</p></div>
+          <div class="card"><div class="sws" aria-hidden="true"><i class="tg on"></i><i class="tg on"></i></div><h4>Включены оба</h4><p>Поступления и обязательства снова оказываются в общей ленте, и возвращается та самая путаница.</p></div>
+          <div class="card"><div class="sws" aria-hidden="true"><i class="tg"></i><i class="tg"></i></div><h4>Выключены оба</h4><p>Человек видит выплаты всей платформы, то есть выключение добавляет данные вместо того, чтобы убирать.</p></div>
           <div class="card"><div class="sws" aria-hidden="true"><i class="tg on"></i><i class="tg"></i></div><h4>Связанные</h4><p>Автоматическое выключение одного при включении другого нарушает ожидаемую независимость переключателей.</p></div>
           </div>
           <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="assets/27d655f75c42f0.webp 420w, assets/738299652f49ad.webp 580w, assets/f1cecc29425d64.webp 820w, assets/fa43b0c17b0820.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/6713e2cb603b1d.webp" alt="Не подходит: два свитчера. Подходит: сегмент-контрол «Мои выпуски / Мой портфель»"></figure>
@@ -1063,23 +1076,23 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="test1">
     <div class="sec-side"><div class="stick"><h2><x-nw>UX-тестирование</x-nw>, <x-nw>1-й</x-nw> раунд</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p><b>Цель.</b> Проверить, могут ли инвесторы, эмитенты и пользователи с двумя ролями находить нужные выплаты без подсказок.</p><p>Модерируемые тесты на прототипах, 9 участников, по 3 на роль. Выборка небольшая, поэтому тесты показывают направление, а не измеряют эффект.</p></div>
+      <div class="prose"><p><b>Цель.</b> Проверить, могут ли инвесторы, эмитенты и пользователи с двумя ролями находить нужные выплаты без подсказок.</p><p>Модерируемые тесты на прототипах, 9 участников, по 3 на роль. Выборка небольшая, поэтому тесты показывают направление, а не измеряют эффект.</p></div>
       <div class="grid3 hyp-grid car">
-        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Гипотеза 1</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 из 3</em></span></div>
+        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span>Гипотеза 1</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 из 3</em></span></div>
           <p><b>Если</b> показать суммы выплат по каждому выпуску за выбранный период, инвестор сможет находить их без переходов в карточки выпусков и ручного расчета по количеству активов.</p>
           <p><b>Проверяли</b> задачей «Сколько придет с&nbsp;17 по&nbsp;24&nbsp;августа?».</p>
-          <p><b>Итог.</b> Все 3 инвестора нашли суммы по выпускам в списке под календарем. Расчет общей суммы за период отдельно не проверяли.</p></div>
-        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Гипотеза 2</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 из 3</em></span></div>
+          <p><b>Итог.</b> Все 3 инвестора нашли суммы по выпускам в списке под календарем. Расчет общей суммы за период отдельно не проверяли.</p></div>
+        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span>Гипотеза 2</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 из 3</em></span></div>
           <p><b>Если</b> собрать обязательства по всем выпускам в одном календаре, эмитент сможет найти ближайшие платежи и их суммы без обращения к Excel.</p>
-          <p><b>Проверяли</b> задачей «Какие выплаты вам нужно сделать до конца месяца и на какие суммы?».</p>
-          <p><b>Итог.</b> Все 3 эмитента нашли обязательства с датами и суммами. Отказ от Excel в реальной работе не проверяли.</p></div>
-        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st bad"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Гипотеза 3</span><span class="dots" data-dots><span class="d"><s class="on"></s><s></s><s></s></span><em>1 из 3</em></span></div>
-          <p><b>Если</b> развести стороны <x-nw>сегмент-контролом</x-nw>, то пользователь с 2 ролями поймет, где поступления, а где обязательства, без пояснений.</p>
+          <p><b>Проверяли</b> задачей «Какие выплаты вам нужно сделать до конца месяца и на какие суммы?».</p>
+          <p><b>Итог.</b> Все 3 эмитента нашли обязательства с датами и суммами. Отказ от Excel в реальной работе не проверяли.</p></div>
+        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st bad"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M9.5 9.5 16.5 16.5M16.5 9.5 9.5 16.5"/></svg></span>Гипотеза 3</span><span class="dots" data-dots><span class="d"><s class="on"></s><s></s><s></s></span><em>1 из 3</em></span></div>
+          <p><b>Если</b> развести стороны <x-nw>сегмент-контролом</x-nw>, то пользователь с 2 ролями поймет, где поступления, а где обязательства, без пояснений.</p>
           <p><b>Проверяли</b> задачей «Какие выплаты придут вам, а какие вы должны заплатить?».</p>
-          <p><b>Итог.</b> Справился 1 участник из 3. Обе стороны выглядели одинаково, и после переключения участники не понимали, какую сторону смотрят, поэтому ориентировались по названию выпуска и сумме.</p></div>
+          <p><b>Итог.</b> Справился 1 участник из 3. Обе стороны выглядели одинаково, и после переключения участники не понимали, какую сторону смотрят, поэтому ориентировались по названию выпуска и сумме.</p></div>
       </div>
-      <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span><em>4 из 9</em></span><p><b>Дополнительное наблюдение.</b> Участникам с большим портфелем было сложно просматривать длинный список выплат: 4 из 9 спросили о поиске по названию выпуска.</p></div>
-      <p class="callout"><b>Вывод.</b> Нужно визуально разделить поступления и обязательства и добавить поиск по выпуску.</p>
+      <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span><em>4 из 9</em></span><p><b>Дополнительное наблюдение.</b> Участникам с большим портфелем было сложно просматривать длинный список выплат: 4 из 9 спросили о поиске по названию выпуска.</p></div>
+      <p class="callout"><b>Вывод.</b> Нужно визуально разделить поступления и обязательства и добавить поиск по выпуску.</p>
     </div>
   </section>
 
@@ -1090,32 +1103,32 @@ main p,main li,main dd{text-wrap:pretty}
       <div class="blk">
         <h3>Разделение типов событий</h3>
         <div class="aside">
-          <div class="col"><div class="prose"><p>Поступления и обязательства различаются цветом маркеров, названиями секций и фильтрами. Это помогает определить направление выплаты до просмотра выпуска и суммы.</p></div></div>
+          <div class="col"><div class="prose"><p>Поступления и обязательства различаются цветом маркеров, названиями секций и фильтрами. Это помогает определить направление выплаты до просмотра выпуска и суммы.</p></div></div>
           <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="assets/638a5e2c9e8527.webp 420w, assets/16eae5dfbcb2e1.webp 580w, assets/d01dd9efb5f267.webp 820w, assets/16d93d372fb6e0.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/0ecdef9dca7385.webp" alt="До и после: у смешанного типа обязательства получили свои названия и цвета маркеров"></figure>
         </div>
       </div>
       <div class="blk">
         <h3>Поиск по выпуску</h3>
-        <div class="prose"><p>На платформе более 200 выпусков. Добавила поиск по названию или тикеру: выбранный выпуск применяется сразу и отображается чипом рядом с полем.</p></div>
+        <div class="prose"><p>На платформе более 200 выпусков. Добавила поиск по названию или тикеру: выбранный выпуск применяется сразу и отображается чипом рядом с полем.</p></div>
         <figure class="shot wide" style="--pbg:#F3F3F3"><img class="zoom" srcset="assets/7b5ac5ea0dad56.webp 420w, assets/358bdf75018f82.webp 580w, assets/dffc2bf09321f3.webp 820w, assets/ec3a7b4464e4e9.webp 1150w, assets/771e3f59c42b1d.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Сценарий поиска: поле, недавние запросы, выбранный выпуск чипом"></figure>
       </div>
       <div class="blk">
         <h3>Отказ от множественного выбора в поиске</h3>
-        <div class="prose"><p>Сначала я заложила в поиск выбор нескольких выпусков сразу, потом от него отказалась.</p></div>
+        <div class="prose"><p>Сначала я заложила в поиск выбор нескольких выпусков сразу, потом от него отказалась.</p></div>
         <div class="grid2">
-          <div class="card"><h4>Не выявили потребности</h4><p>В исследовании пользователи искали либо все выплаты, либо конкретный выпуск. Запрос на произвольную подборку нескольких выпусков не обнаружили.</p></div>
-          <div class="card"><h4>Неоднозначные пустые состояния</h4><p>Сочетание множественного выбора и других фильтров затрудняло понимание, выплат нет или они скрыты настройками.</p></div>
+          <div class="card"><h4>Не выявили потребности</h4><p>В исследовании пользователи искали либо все выплаты, либо конкретный выпуск. Запрос на произвольную подборку нескольких выпусков не обнаружили.</p></div>
+          <div class="card"><h4>Неоднозначные пустые состояния</h4><p>Сочетание множественного выбора и других фильтров затрудняло понимание, выплат нет или они скрыты настройками.</p></div>
         </div>
         <div class="pair">
-          <h4>Пустое состояние</h4><h4>Выбор периода</h4>
-          <p>Вместо «данных нет» объяснение, что по условиям выпуска выплат в этом периоде нет.</p><p>По нажатию на месяц открывается выбор месяца и года, без пролистывания календаря.</p>
+          <h4>Пустое состояние</h4><h4>Выбор периода</h4>
+          <p>Вместо «данных нет» объяснение, что по условиям выпуска выплат в этом периоде нет.</p><p>По нажатию на месяц открывается выбор месяца и года, без пролистывания календаря.</p>
           <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="assets/7638ce22cdca5d.webp 420w, assets/89c1d9b2a94a87.webp 580w, assets/7f18edabfd0ded.webp 820w, assets/2154d1fc36974d.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/ef97f66a94b781.webp" alt="Пустое состояние с объяснением"></figure>
           <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="assets/1dea82b897c72d.webp 420w, assets/1676412953c965.webp 580w, assets/c5896f9873dd34.webp 820w, assets/5e4bd8bf314a17.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="assets/73eb91083f4eb0.webp" alt="Выбор периода: месяц и год"></figure>
         </div>
       </div>
       <div class="blk">
         <h3><x-nw>2-й</x-nw> раунд тестов</h3>
-        <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span><em>5 из 5</em></span><p>Во втором раунде участвовали 5 новых пользователей с двумя ролями. Все участники верно определили направление выплат и нашли нужный выпуск через поиск с первой попытки. Небольшая выборка позволяет оценить понятность сценариев на прототипе, но не частоту ошибок после релиза.</p></div>
+        <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span><em>5 из 5</em></span><p>Во втором раунде участвовали 5 новых пользователей с двумя ролями. Все участники верно определили направление выплат и нашли нужный выпуск через поиск с первой попытки. Небольшая выборка позволяет оценить понятность сценариев на прототипе, но не частоту ошибок после релиза.</p></div>
       </div>
     </div>
   </section>
@@ -1127,14 +1140,14 @@ main p,main li,main dd{text-wrap:pretty}
       <figure class="shot wide" style="--pbg:#F3F3F3"><img class="zoom" srcset="assets/12bbf3fab6a9fc.webp 420w, assets/e035f98c23f0a5.webp 580w, assets/ba97c75fbc2f28.webp 820w, assets/1a4378bc2317a2.webp 1150w, assets/6adb13ddb6da6c.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Путь к календарю выплат с главной страницы"></figure>
       <div class="roles" data-roles>
         <div class="rlist" role="tablist" aria-label="Роль">
-          <button class="rbtn" role="tab" aria-selected="true" data-i="0"><h4><span class="role"><i class="r-inv"></i>Инвестор</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Выплаты по датам с суммами по количеству единиц в портфеле.</p><span class="bar"><i></i></span></button>
-          <button class="rbtn" role="tab" aria-selected="false" data-i="1"><h4><span class="role"><i class="r-iss"></i>Эмитент</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Обязательства по своим выпускам с датами и суммами.</p><span class="bar"><i></i></span></button>
-          <button class="rbtn" role="tab" aria-selected="false" data-i="2"><h4><span class="role"><i class="r-mix"></i>Смешанный тип</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p><x-nw>Сегмент-контрол</x-nw> «Мои выпуски&nbsp;/ Мой портфель», выпуски первыми.</p><span class="bar"><i></i></span></button>
+          <button class="rbtn" role="tab" aria-selected="true" data-i="0"><h4><span class="role"><i class="r-inv"></i>Инвестор</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Выплаты по датам с суммами по количеству единиц в портфеле.</p><span class="bar"><i></i></span></button>
+          <button class="rbtn" role="tab" aria-selected="false" data-i="1"><h4><span class="role"><i class="r-iss"></i>Эмитент</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Обязательства по своим выпускам с датами и суммами.</p><span class="bar"><i></i></span></button>
+          <button class="rbtn" role="tab" aria-selected="false" data-i="2"><h4><span class="role"><i class="r-mix"></i>Смешанный тип</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p><x-nw>Сегмент-контрол</x-nw> «Мои выпуски&nbsp;/ Мой портфель», выпуски первыми.</p><span class="bar"><i></i></span></button>
         </div>
         <div class="stack" style="--pbg:#F3F3F3">
-          <img class="on" src="assets/6ce141c0e1e5e5.webp" data-full="assets/78534b456e5d89.webp" alt="Календарь инвестора">
-          <img src="assets/1441c991daaa4a.webp" data-full="assets/faba81ac3ee0ad.webp" alt="Календарь эмитента">
-          <img src="assets/e1e3d2698f7375.webp" data-full="assets/cb82105b2e891b.webp" alt="Календарь пользователя с двумя ролями">
+          <img class="on" src="assets/71517efd895510.webp" data-full="assets/2e901a840c6937.webp" alt="Календарь инвестора">
+          <img src="assets/71f6fe71c9ba17.webp" data-full="assets/5d9e4e8779c1d5.webp" alt="Календарь эмитента">
+          <img src="assets/cab4898bb9b2f5.webp" data-full="assets/18fa275a6415bc.webp" alt="Календарь пользователя с двумя ролями">
         </div>
       </div>
     </div>
@@ -1148,27 +1161,27 @@ main p,main li,main dd{text-wrap:pretty}
       <div class="ix" data-ix>
         <div class="ix-row before"><span>До запуска</span><div class="ix-bar"><i style="--w:100%"></i></div><b>100%</b></div>
         <div class="ix-row after"><span>После запуска</span><div class="ix-bar"><i style="--w:47%"></i></div><b data-count="47" data-from="100" data-suf="%">47%</b></div>
-        <div class="ix-foot"><p>Доля обращений о выплатах от уровня до запуска, 3 месяца</p><b data-count="-53" data-suf="%">−53%</b></div>
+        <div class="ix-foot"><p>Доля обращений о выплатах от уровня до запуска, 3 месяца</p><b data-count="-53" data-suf="%">−53%</b></div>
       </div>
       <table class="tbl vals">
         <thead><tr><th>Показатель</th><th>До запуска</th><th>После запуска</th><th>Период</th></tr></thead>
         <tbody>
           <tr><td>Доля обращений о выплатах от уровня до запуска</td><td>100%</td><td>47%</td><td>3 месяца</td></tr>
-          <tr><td>Активные пользователи, открывшие календарь</td><td>Нет данных</td><td>Более половины</td><td>3 месяца</td></tr>
+          <tr><td>Активные пользователи, открывшие календарь</td><td>Нет данных</td><td>Более половины</td><td>3 месяца</td></tr>
         </tbody>
       </table>
       <details class="more">
-        <summary><div>Как считали<span>метрика, охват, сценарная оценка, ограничения</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary><div>Как считали<span>метрика, охват, сценарная оценка, ограничения</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="more-in"><div class="more-grid">
-          <div class="card"><h4>Доля обращений</h4><p>Метрика&nbsp;= обращения по выплатам&nbsp;/ все обращения в поддержку за период. Индекс базового периода приняли за 100, после запуска получили 47: относительное изменение (47&nbsp;/ 100 − 1)&nbsp;× 100%&nbsp;= −53%. Это снижение доли, а не доказанное сокращение абсолютного числа обращений или времени работы поддержки.</p></div>
-          <div class="card"><h4>Охват</h4><p>Доля открывших календарь хотя бы раз среди активных пользователей за те же 3 месяца.</p></div>
-          <div class="card"><h4>Сценарная оценка нагрузки</h4><p>Если общий поток обращений вырос бы на 10–⁠30%, при индексе доли обращений о выплатах 47 вместо 100 их расчетное количество составило бы 0,47&nbsp;× (1,1–⁠1,3)&nbsp;= 0,52–⁠0,61 от базового уровня, то есть снизилось бы примерно на 40–⁠50%. Это модель при условии неизменного времени обработки, а не измеренное снижение трудозатрат. Фактический рост общего потока не подтвержден приведенными данными.</p></div>
+          <div class="card"><h4>Доля обращений</h4><p>Метрика&nbsp;= обращения по выплатам&nbsp;/ все обращения в поддержку за период. Индекс базового периода приняли за 100, после запуска получили 47: относительное изменение (47&nbsp;/ 100 − 1)&nbsp;× 100%&nbsp;= −53%. Это снижение доли, а не доказанное сокращение абсолютного числа обращений или времени работы поддержки.</p></div>
+          <div class="card"><h4>Охват</h4><p>Доля открывших календарь хотя бы раз среди активных пользователей за те же 3 месяца.</p></div>
+          <div class="card"><h4>Сценарная оценка нагрузки</h4><p>Если общий поток обращений вырос бы на 10–⁠30%, при индексе доли обращений о выплатах 47 вместо 100 их расчетное количество составило бы 0,47&nbsp;× (1,1–⁠1,3)&nbsp;= 0,52–⁠0,61 от базового уровня, то есть снизилось бы примерно на 40–⁠50%. Это модель при условии неизменного времени обработки, а не измеренное снижение трудозатрат. Фактический рост общего потока не подтвержден приведенными данными.</p></div>
           <div class="card"><h4>Ограничения</h4><p>Контрольной группы нет, сравниваемые периоды могут различаться по числу выплат и структуре обращений.</p></div>
         </div></div>
       </details>
       <div class="blk L">
           <h3>Разбивка по ролям</h3>
-          <p class="cap">Доля активных пользователей каждой роли, которые открывали календарь, за 3 месяца.</p>
+          <p class="cap">Доля активных пользователей каждой роли, которые открывали календарь, за 3 месяца</p>
           <table class="tbl t-roles">
             <thead><tr><th>Роль</th><th>Хотя бы раз</th><th>2 и более раз</th></tr></thead>
             <tbody>
@@ -1179,8 +1192,8 @@ main p,main li,main dd{text-wrap:pretty}
           </table>
       </div>
       <div class="blk L">
-          <h3>Как пользуются календарем</h3>
-          <div class="prose"><p>Почти в половине сессий пользователи смотрят будущие месяцы. Реже выбирают произвольный период или поиск по выпуску. Пользователи смешанного типа иногда переключаются между обязательствами и поступлениями.</p></div>
+          <h3>Как пользуются календарем</h3>
+          <div class="prose"><p>Почти в половине сессий пользователи смотрят будущие месяцы. Реже выбирают произвольный период или поиск по выпуску. Пользователи смешанного типа иногда переключаются между обязательствами и поступлениями.</p></div>
       </div>
     </div>
   </section>
@@ -1198,7 +1211,7 @@ main p,main li,main dd{text-wrap:pretty}
       </div>
       <div class="blk">
         <h3>Флоу и экраны</h3>
-        <div class="cv scr" style="--k:0.16;--km:0.1"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow · Payments calendar</span><img class="zoom" srcset="assets/c922d2131bd1ad.webp 1x, assets/2e4e6ccd901801.webp 2x" data-full="assets/040981e06d654e.webp" style="--w:4365px;--h:1751px" alt="Холст Figma: секция Flow · Payments calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Entry</span><img class="zoom" srcset="assets/0e09015c3fc8d3.webp 1x, assets/2c29f0e801d58a.webp 2x" data-full="assets/3e13159d79b95f.webp" style="--w:1020px;--h:2882px" alt="Холст Figma: секция Mobile · Entry"></figure><figure class="cvg"><span class="cv-tag">Mobile · Calendar</span><img class="zoom" srcset="assets/2b4e2c8aefe38a.webp 1x, assets/0a9428aaddc1cc.webp 2x" data-full="assets/f504c61edf6f19.webp" style="--w:3936px;--h:3134px" alt="Холст Figma: секция Mobile · Calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Search &amp; filter</span><img class="zoom" srcset="assets/c0f7105fda812b.webp 1x, assets/5a2e134cfa824d.webp 2x" data-full="assets/50eb31705e9aad.webp" style="--w:3936px;--h:2526px" alt="Холст Figma: секция Mobile · Search &amp; filter"></figure><figure class="cvg"><span class="cv-tag">Mobile · States</span><img class="zoom" srcset="assets/c77a61a78bf88a.webp 1x, assets/a58e8fd7f62165.webp 2x" data-full="assets/5cb9b982c4cf58.webp" style="--w:4908px;--h:2706px" alt="Холст Figma: секция Mobile · States"></figure><figure class="cvg"><span class="cv-tag">Desktop · Calendar</span><img class="zoom" srcset="assets/81e388f359690a.webp 1x, assets/8f2ecb46cc29c0.webp 2x" data-full="assets/48d5661c3f0a9b.webp" style="--w:9360px;--h:1890px" alt="Холст Figma: секция Desktop · Calendar"></figure><figure class="cvg"><span class="cv-tag">Desktop · Search &amp; filter</span><img class="zoom" srcset="assets/60619482620c53.webp 1x, assets/b3f5996cad6577.webp 2x" data-full="assets/84a3cba1942ee9.webp" style="--w:3240px;--h:1316px" alt="Холст Figma: секция Desktop · Search &amp; filter"></figure></div></div>
+        <div class="cv scr" style="--k:0.16;--km:0.1"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow · Payments calendar</span><img class="zoom" srcset="assets/c922d2131bd1ad.webp 1x, assets/2e4e6ccd901801.webp 2x" data-full="assets/040981e06d654e.webp" style="--w:4365px;--h:1751px" alt="Холст Figma: секция Flow · Payments calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Entry</span><img class="zoom" srcset="assets/0e09015c3fc8d3.webp 1x, assets/2c29f0e801d58a.webp 2x" data-full="assets/3e13159d79b95f.webp" style="--w:1020px;--h:2882px" alt="Холст Figma: секция Mobile · Entry"></figure><figure class="cvg"><span class="cv-tag">Mobile · Calendar</span><img class="zoom" srcset="assets/2b4e2c8aefe38a.webp 1x, assets/0a9428aaddc1cc.webp 2x" data-full="assets/f504c61edf6f19.webp" style="--w:3936px;--h:3134px" alt="Холст Figma: секция Mobile · Calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Search &amp; filter</span><img class="zoom" srcset="assets/c0f7105fda812b.webp 1x, assets/5a2e134cfa824d.webp 2x" data-full="assets/50eb31705e9aad.webp" style="--w:3936px;--h:2526px" alt="Холст Figma: секция Mobile · Search &amp; filter"></figure><figure class="cvg"><span class="cv-tag">Mobile · States</span><img class="zoom" srcset="assets/c77a61a78bf88a.webp 1x, assets/a58e8fd7f62165.webp 2x" data-full="assets/5cb9b982c4cf58.webp" style="--w:4908px;--h:2706px" alt="Холст Figma: секция Mobile · States"></figure><figure class="cvg"><span class="cv-tag">Desktop · Calendar</span><img class="zoom" srcset="assets/33e0914210ec0f.webp 1x, assets/94b8c67b481484.webp 2x" data-full="assets/0f86760e55c38c.webp" style="--w:9360px;--h:1890px" alt="Холст Figma: секция Desktop · Calendar"></figure><figure class="cvg"><span class="cv-tag">Desktop · Search &amp; filter</span><img class="zoom" srcset="assets/60619482620c53.webp 1x, assets/b3f5996cad6577.webp 2x" data-full="assets/84a3cba1942ee9.webp" style="--w:3240px;--h:1316px" alt="Холст Figma: секция Desktop · Search &amp; filter"></figure></div></div>
         <p class="cap">Флоу, мобильные экраны (вход, календарь для трех ролей, поиск и фильтр, состояния) и десктоп. Холст листается вбок, секции открываются по нажатию.</p>
       </div>
       <div class="blk">
@@ -1215,14 +1228,14 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>Гипотезы развития</h2></div></div>
     <div class="sec-body">
       <div class="grid3 car">
-        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui push"><span class="app" aria-hidden="true">Т</span><div><div class="hd"><b>Токеон</b><span>сейчас</span></div><p>Выплата по выпуску <x-nw>Семена-1</x-nw> через 3 дня: 16 450,00 ₽</p></div></div></div><div class="tx"><h4>Напоминания о выплатах</h4><p>Уведомления о ближайших поступлениях и обязательствах помогут эмитентам не пропускать даты, а инвесторам планировать реинвестирование.</p></div></div>
-        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><div><b><x-nw>Семена-1</x-nw></b><span>16 450,00 ₽</span></div><i class="chip ok">Исполнена</i></div><div class="r"><div><b><x-nw>ПФБ-5</x-nw></b><span>3 000 000,00 ₽</span></div><i class="chip wait">Задерживается</i></div><div class="r"><div><b><x-nw>Салюты-4</x-nw></b><span>1 000 000,00 ₽</span></div><i class="chip no">Не исполнена</i></div></div></div><div class="tx"><h4>Статус выплаты</h4><p>Добавить состояния «исполнена», «задерживается», «не исполнена» и ссылку на сообщение эмитента.</p></div></div>
-        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><span><x-nw>Семена-1</x-nw></span><b>16 450,00 ₽</b></div><div class="r"><span><x-nw>ПФБ-5</x-nw></span><b>3 000 000,00 ₽</b></div><div class="r"><span><x-nw>Салюты-4</x-nw></span><b>1 000 000,00 ₽</b></div><div class="tot"><span>Итого за период</span><b>4 016 450,00 ₽</b></div></div></div><div class="tx"><h4>Общая сумма за период</h4><p>В первой версии показываем суммы по отдельным выпускам, но не их общий итог. Следующая гипотеза: добавить суммарные поступления или обязательства за выбранный период, чтобы убрать ручное сложение.</p></div></div>
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui push"><span class="app" aria-hidden="true">Т</span><div><div class="hd"><b>Токеон</b><span>сейчас</span></div><p>Выплата по выпуску <x-nw>Семена-1</x-nw> через 3 дня: 16 450,00 ₽</p></div></div></div><div class="tx"><h4>Напоминания о выплатах</h4><p>Уведомления о ближайших поступлениях и обязательствах помогут эмитентам не пропускать даты, а инвесторам планировать реинвестирование.</p></div></div>
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><div><b><x-nw>Семена-1</x-nw></b><span>16 450,00 ₽</span></div><i class="chip ok">Исполнена</i></div><div class="r"><div><b><x-nw>ПФБ-5</x-nw></b><span>3 000 000,00 ₽</span></div><i class="chip wait">Задерживается</i></div><div class="r"><div><b><x-nw>Салюты-4</x-nw></b><span>1 000 000,00 ₽</span></div><i class="chip no">Не исполнена</i></div></div></div><div class="tx"><h4>Статус выплаты</h4><p>Добавить состояния «исполнена», «задерживается», «не исполнена» и ссылку на сообщение эмитента.</p></div></div>
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><span><x-nw>Семена-1</x-nw></span><b>16 450,00 ₽</b></div><div class="r"><span><x-nw>ПФБ-5</x-nw></span><b>3 000 000,00 ₽</b></div><div class="r"><span><x-nw>Салюты-4</x-nw></span><b>1 000 000,00 ₽</b></div><div class="tot"><span>Итого</span><b>4 016 450,00 ₽</b></div></div></div><div class="tx"><h4>Общая сумма за период</h4><p>В первой версии показываем суммы по отдельным выпускам, но не их общий итог. Следующая гипотеза: добавить суммарные поступления или обязательства за выбранный период, чтобы убрать ручное сложение.</p></div></div>
       </div>
-      <div class="blk"><h3>Что еще проверить</h3><div class="rows">
-          <div class="row"><h4>Какие вопросы остались в поддержке</h4><p>Доля упала, но состав обращений после запуска не разбирали.</p></div>
-          <div class="row"><h4>Замена Excel у эмитентов</h4><p><x-nw>UX-тесты</x-nw> показали, что участники находили обязательства в календаре, но отказ от Excel и снижение пропущенных пополнений после релиза не измеряли. Проверить необходимость выгрузки графика для бухгалтерии.</p></div>
-          <div class="row"><h4>Эффект в годовом CSI</h4><p>Сопоставить распределение тем до и после запуска и проверить, снизилась ли значимость вопросов о выплатах. Отдельно изучить запросы о статусах и итоговой сумме за период, чтобы уточнить приоритет следующих улучшений.</p></div>
+      <div class="blk"><h3>Что еще проверить</h3><div class="rows">
+          <div class="row"><h4>Какие вопросы остались в поддержке</h4><p>Доля упала, но состав обращений после запуска не разбирали.</p></div>
+          <div class="row"><h4>Замена Excel у эмитентов</h4><p><x-nw>UX-тесты</x-nw> показали, что участники находили обязательства в календаре, но отказ от Excel и снижение пропущенных пополнений после релиза не измеряли. Проверить необходимость выгрузки графика для бухгалтерии.</p></div>
+          <div class="row"><h4>Эффект в годовом CSI</h4><p>Сопоставить распределение тем до и после запуска и проверить, снизилась ли значимость вопросов о выплатах. Отдельно изучить запросы о статусах и итоговой сумме за период, чтобы уточнить приоритет следующих улучшений.</p></div>
         </div></div>
     </div>
   </section>
@@ -1232,22 +1245,22 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>Рефлексия</h2></div></div>
     <div class="sec-body">
       <div class="grid2">
-        <div class="card"><h4>Размечать обращения заранее</h4><p>Типы вопросов классифицировала вручную. Если фиксировать категорию в каждом тикете, сравнение до и после релиза будет точнее и проще.</p></div>
-        <div class="card"><h4>Проверять сценарии двух ролей отдельно</h4><p>В первом раунде 2 из 3 участников путали поступления и обязательства. После запуска охват календаря у этой группы был ниже, чем у остальных, но причины различий еще предстоит изучить.</p></div>
+        <div class="card"><h4>Размечать обращения заранее</h4><p>Типы вопросов классифицировала вручную. Если фиксировать категорию в каждом тикете, сравнение до и после релиза будет точнее и проще.</p></div>
+        <div class="card"><h4>Проверять сценарии двух ролей отдельно</h4><p>В первом раунде 2 из 3 участников путали поступления и обязательства. После запуска охват календаря у этой группы был ниже, чем у остальных, но причины различий еще предстоит изучить.</p></div>
       </div>
     </div>
   </section>
   </main>
 
-  <a class="next" href="orderbook.html"><div><p class="kicker">Следующий кейс</p><h2>Торговый стакан</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <footer><span>Элеонора, Senior Product Designer</span><nav class="fl" aria-label="Подвал"><a href="index.html#cases">Все кейсы</a><a href="index.html#about">Обо мне</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
+  <a class="next" href="orderbook.html"><div><p class="kicker">Следующий кейс</p><h2>Торговый стакан</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <footer><span>© 2026 Элеонора, Senior Product Designer</span><nav class="fl" aria-label="Подвал"><a href="index.html#cases">Кейсы</a><a href="index.html#about">Обо мне</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
 </div>
 
 <nav class="fnav on" aria-label="Разделы кейса"><div class="fnav-list"><div class="mode sm" data-m="short" role="group" aria-label="Версия кейса"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="short" aria-pressed="true">Кратко<small data-time="short"></small></button><button type="button" data-mode="long" aria-pressed="false">Подробно<small data-time="long"></small></button></div><div data-toc></div></div><button class="fnav-btn" type="button" aria-expanded="false"><svg class="fnav-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,.16)"/><circle class="rp" cx="10" cy="10" r="8" stroke="#C9C4F5" stroke-linecap="round" transform="rotate(-90 10 10)" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="cur">Разделы</span><span class="cnt"></span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span></button></nav>
 
 <button class="totop" type="button"><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="roll" aria-hidden="true"><span>Наверх</span><span>Наверх</span></span><span class="sr">Наверх</span></button>
 <div class="cursor" aria-hidden="true"><span>Увеличить</span></div>
-<div class="lb" role="dialog" aria-modal="true" aria-label="Изображение"><button class="lb-close" type="button" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Нажмите, чтобы приблизить. Esc, чтобы закрыть</p></div>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Изображение"><button class="lb-close" type="button" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Нажмите, чтобы приблизить. Esc, чтобы закрыть</p></div>
 
 <script>
 (function(){

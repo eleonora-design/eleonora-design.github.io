@@ -766,8 +766,6 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 /* Иконки: одна толщина линии на экране, 1.75 px, независимо от размера иконки.
    Галочки и крестики в кружках 2 px; галочка смещена на полпикселя влево и вниз: у нее тяжелый длинный хвост справа сверху, и по геометрическому центру она выглядит выше и правее */
 :is(.back,.rbtn,.more summary,.next .arr,.fnav-btn,.nda .ic,.lic) svg :is(path,circle,rect,line,polyline){vector-effect:non-scaling-stroke;stroke-width:1.75px}
-:is(.st,.opt .ic) svg :is(path,polyline){vector-effect:non-scaling-stroke;stroke-width:2px}
-.st.ok svg,.opt.yes .ic svg{transform:translate(-.5px,.5px)}
 /* Состав команды: чипы раскладываются ровными рядами, без одного чипа на последней строке (см. скрипт balanceChips) */
 .chips{max-width:100%}
 .chips span{white-space:nowrap}
@@ -813,7 +811,6 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 /* Списки строк: линии только между строками */
 .rows .row:last-child{border-bottom:0;padding-bottom:0}
 /* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
-:is(.st.bad,.opt.no .ic) svg :is(path,polyline){stroke-width:1.75px}
 
 /* ---------- Финальная чистка ---------- */
 /* Линия над первым элементом списка не нужна: список начинается сразу после заголовка. Разделители между элементами остаются */
@@ -821,21 +818,34 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .tok{border-top:0}
 @media (max-width:760px){.fui-p + .fui-p{border-top:0}}
 /* Оптическое выравнивание по замеру центра масс глифа в кружке */
-.st.ok svg,.opt.yes .ic svg{transform:translateX(-.5px)}
-.opt.no .ic svg{transform:translateX(-.5px)}
-.opt .ic{margin-top:-1px}
 
 /* Блоки внутри карточки гипотезы разделены линией, как в интервью */
 .hyp > p + p{padding-top:24px;border-top:1px solid var(--line)}
 /* Пояснение к названию метрики в той же строке */
 .t-met td:first-child small{display:inline;margin:0 0 0 6px}
-@media (max-width:760px){.t-comp td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
+@media (max-width:760px){.t-comp tr td:nth-child(3),.t-comp tr:last-child td:nth-child(3),.t-comp tr td:nth-child(4),.t-comp tr:last-child td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
 
 /* Хвост ленты: последний элемент не уходит под градиент края */
 .cv-row::after{content:"";flex:none;width:1px}
 
-/* Ровнее правый край абзацев: браузер избегает коротких строк */
-main p,main li,main dd{text-wrap:pretty}
+/* Иконки статуса: круг и знак в одном SVG, центр знака совпадает с центром круга по геометрии, без сдвигов */
+.st,.opt .ic{width:26px;height:26px;display:block;flex:none;background:none!important;border-radius:0;transform:none}
+.si{display:block;width:26px;height:26px}
+.si .g{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st.ok .b,.opt.yes .si .b{fill:var(--case)}.st.ok .g,.opt.yes .si .g{stroke:#1E1A4A}
+.st.bad .b,.opt.no .si .b{fill:#3A3A3A}.st.bad .g,.opt.no .si .g{stroke:#D9D9DF}
+/* Заголовок карточки варианта: строка той же высоты, что иконка, центры совпадают */
+.opt h4{line-height:26px}
+
+/* Сетка отступов вокруг медиа: заголовок → картинка/холст 24 (моб. 20), картинка → подпись 20 (моб. 16).
+   Текст → медиа остается 32 (моб. 24), заголовок → текст 16 (моб. 12) */
+.blk > h3 + :is(.cv,.grid2,.grid3,.shot,figure,.car,.media,.scene,.sw2,.concepts,.opts,.fui){margin-top:-8px}
+:is(.blk,.sec-body) > :not(h3,h4,.prose,p) + .cap{margin-top:-12px}
+@media (max-width:760px){
+  .blk > h3 + :is(.cv,.grid2,.grid3,.shot,figure,.car,.media,.scene,.sw2,.concepts,.opts,.fui){margin-top:-4px}
+  :is(.blk,.sec-body) > :not(h3,h4,.prose,p) + .cap{margin-top:-8px}
+}
+@media (max-width:760px){.aside:has(> .media, > .shot, > figure){row-gap:24px}}
 </style>
 <link rel="alternate" hreflang="ru" href="../orderbook.html">
 <link rel="alternate" hreflang="en" href="orderbook.html">
@@ -851,16 +861,16 @@ main p,main li,main dd{text-wrap:pretty}
   </header>
 
   <section class="cover" aria-label="Order Book">
-    <p class="kicker">Tokeon, an investment platform within the PSB banking ecosystem</p>
+    <p class="kicker">Tokeon, an investment platform within the PSB banking ecosystem</p>
     <h1>Order Book</h1>
     <div class="cover-meta">
-      <p class="lead">Investors couldn’t tell whether they were buying or selling. I identified the risks of an <x-nw>already-approved</x-nw> <x-nw>auto-matching</x-nw> plan and initiated a review. The order book that shipped follows a market model, so side, quantity and total are clear before confirmation.</p>
+      <p class="lead">Investors couldn’t tell whether they were buying or selling. I identified the risks of an <x-nw>already-approved</x-nw> <x-nw>auto-matching</x-nw> plan and initiated a review. The order book that shipped follows a market model, so side, quantity and total are clear before confirmation.</p>
       <div class="meta-r">
         <dl class="facts">
           <div><dt>Year</dt><dd>2025</dd></div>
-          <div><dt>Domain</dt><dd>Secondary market</dd></div>
+          <div><dt>Domain</dt><dd>Secondary market</dd></div>
           <div><dt>Timeline</dt><dd>≈5 weeks</dd></div>
-          <div><dt>Status</dt><dd>Partly launched</dd></div>
+          <div><dt>Status</dt><dd>Partly launched</dd></div>
         </dl>
         <p class="nda"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>To comply with the company’s NDA and confidentiality requirements, some information has been withheld and selected metrics are presented in relative terms.</span></p>
       </div>
@@ -915,28 +925,28 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>At a glance</h2></div></div>
     <div class="sec-body">
       <div class="grid2">
-        <div class="card key"><h3>Before</h3><p>The MVP order book reflected the user’s intended action rather than the market’s buy and sell orders.</p></div>
-        <div class="card key"><h3>Solution</h3><p>A <x-nw>market-oriented</x-nw> order book with an unambiguous buy/sell interaction model.</p></div>
+        <div class="card key"><h3>Before</h3><p>The MVP order book reflected the user’s intended action rather than the market’s buy and sell orders.</p></div>
+        <div class="card key"><h3>Solution</h3><p>A <x-nw>market-oriented</x-nw> order book with an unambiguous buy/sell interaction model.</p></div>
       </div>
       <div class="blk">
         <h3>Key decisions</h3>
         <div class="grid3 car">
-          <div class="card"><h4>Challenged an approved hypothesis</h4><p>I identified risks in automatic order matching and initiated a reassessment. During the design review, the team also identified a regulatory constraint and dropped <x-nw>auto-matching</x-nw> before development.</p></div>
-          <div class="card"><h4>Shipped</h4><p>A <x-nw>market-oriented</x-nw> order book, a warning when an <x-nw>opposite-side</x-nw> order crosses the entered price, onboarding, and an updated <x-nw>order-acceptance</x-nw> flow.</p></div>
-          <div class="card"><h4>Explored</h4><p><x-nw>Best-price</x-nw> indicators and highlighting of the user’s own orders, validated qualitatively through prototype testing.</p></div>
+          <div class="card"><h4>Challenged an approved hypothesis</h4><p>I identified risks in automatic order matching and initiated a reassessment. During the design review, the team also identified a regulatory constraint and dropped <x-nw>auto-matching</x-nw> before development.</p></div>
+          <div class="card"><h4>Shipped</h4><p>A <x-nw>market-oriented</x-nw> order book, a warning when an <x-nw>opposite-side</x-nw> order crosses the entered price, onboarding, and an updated <x-nw>order-acceptance</x-nw> flow.</p></div>
+          <div class="card"><h4>Explored</h4><p><x-nw>Best-price</x-nw> indicators and highlighting of the user’s own orders, validated qualitatively through prototype testing.</p></div>
         </div>
       </div>
       <div class="blk">
         <h3>Concept test results</h3>
         <div class="metrics">
-          <div class="metric"><b><s>5 →</s> 8</b><p>of 8 identified the best price<br>once the indicator appeared</p></div>
-          <div class="metric"><b><s>3 →</s> 7</b><p>of 8 found the right row on the first<br>try with highlighting</p></div>
-          <div class="metric"><b><s>4 →</s> 8</b><p>of 8 told their own orders apart<br>once they were highlighted</p></div>
+          <div class="metric"><b><s>5 →</s> 8</b><p>of 8 identified the best price<br>once the indicator appeared</p></div>
+          <div class="metric"><b><s>3 →</s> 7</b><p>of 8 found the right row on the first<br>try with highlighting</p></div>
+          <div class="metric"><b><s>4 →</s> 8</b><p>of 8 told their own orders apart<br>once they were highlighted</p></div>
         </div>
-        <p class="cap">Impact assessment plan: compare Action Reversal Rate and Support Rate before and after the update.</p>
+        <p class="cap">Impact assessment plan: compare Action Reversal Rate and Support Rate before and after the update</p>
       </div>
       <figure class="media cmp" style="--ar:82.35%"><img class="zoom" srcset="../assets/7fb59aaa4488e9.webp 420w, ../assets/3deb217fb1e904.webp 580w, ../assets/82884ed226f8f5.webp 820w, ../assets/6de789dddc5538.webp 1150w, ../assets/c05280e7f24b95.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="The shipped market-based model and concepts for future enhancements using the new design system"></figure>
-        <p class="cap">The shipped <x-nw>market-based</x-nw> model and concepts for future enhancements using the new design system</p>
+        <p class="cap">The shipped <x-nw>market-based</x-nw> model and concepts for future enhancements using the new design system</p>
     </div>
   </section>
 
@@ -944,9 +954,9 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="about">
     <div class="sec-side"><div class="stick"><h2>Project overview</h2></div></div>
     <div class="sec-body">
-      <div class="blk"><h3>Product</h3><div class="prose wide"><p>Tokeon is a PSB Group platform for issuing digital financial assets (DFAs), enabling businesses to raise funds directly from investors through smart contracts. Russia’s DFA market is still evolving, with few established UX conventions. Familiar <x-nw>stock-market</x-nw> interaction patterns do not always transfer directly, so designing the experience requires <x-nw>domain-specific</x-nw> decisions.</p></div></div>
-      <div class="blk"><h3>Users</h3><div class="prose"><p>Investors buying and selling digital assets on the secondary market through the order book. This case focuses on their trading flows.</p><p>Most investors use the mobile version of the platform.</p></div></div>
-      <div class="blk"><h3>My role</h3><div class="prose"><p>I owned the <x-nw>order-book</x-nw> user flows from discovery through release.</p></div></div>
+      <div class="blk"><h3>Product</h3><div class="prose wide"><p>Tokeon is a PSB Group platform for issuing digital financial assets (DFAs), enabling businesses to raise funds directly from investors through smart contracts. Russia’s DFA market is still evolving, with few established UX conventions. Familiar <x-nw>stock-market</x-nw> interaction patterns do not always transfer directly, so designing the experience requires <x-nw>domain-specific</x-nw> decisions.</p></div></div>
+      <div class="blk"><h3>Users</h3><div class="prose"><p>Investors buying and selling digital assets on the secondary market through the order book. This case focuses on their trading flows. Most investors use the mobile version of the platform.</p></div></div>
+      <div class="blk"><h3>My role</h3><div class="prose"><p>I owned the <x-nw>order-book</x-nw> user flows from discovery through release.</p></div></div>
       <div class="split">
         <div class="blk"><h3>Team</h3><div class="chips"><span>Product Designer (me)</span><span>Product Owner</span><span>Project Manager</span><span>Engineering</span><span>Business analysts</span><span>Stakeholders</span></div></div>
         <div class="blk"><h3>Timeline</h3><div class="prose"><p>Three weeks of discovery and design for the shipped solution, followed by two weeks of usability testing and exploration of additional concepts.</p></div></div>
@@ -954,11 +964,11 @@ main p,main li,main dd{text-wrap:pretty}
       <div class="blk">
         <h3>Methods</h3>
         <div class="mlist">
-          <div><h4>Support tickets</h4><p>Analysis of support requests</p></div>
-          <div><h4>Audit</h4><p>Existing <x-nw>order-book</x-nw> interactions</p></div>
-          <div><h4>Competitive benchmarking</h4><p>Trading terminals, brokerages and DFA platforms</p></div>
-          <div><h4>Usability testing</h4><p>8 participants</p></div>
-          <div><h4>Product analytics</h4><p>Order Abandonment Rate, Action Reversal Rate, Support Rate</p></div>
+          <div><h4>Support tickets</h4><p>Analysis of support requests</p></div>
+          <div><h4>Audit</h4><p>Existing <x-nw>order-book</x-nw> interactions</p></div>
+          <div><h4>Competitive benchmarking</h4><p>Trading terminals, brokerages and DFA platforms</p></div>
+          <div><h4>Usability testing</h4><p>8 participants</p></div>
+          <div><h4>Product analytics</h4><p>Order Abandonment Rate, Action Reversal Rate, Support Rate</p></div>
         </div>
       </div>
     </div>
@@ -968,11 +978,11 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="problem">
     <div class="sec-side"><div class="stick"><h2>The problem</h2></div></div>
     <div class="sec-body">
-      <p class="lead-l">Users struggled to understand the direction of a trade</p>
-      <div class="prose"><p>Users struggled to understand the direction of a trade when accepting orders, canceled some actions shortly afterward, and contacted support for clarification.</p></div>
+      <p class="lead-l">Users struggled to understand the direction of a trade</p>
+      <div class="prose"><p>Users struggled to understand the direction of a trade when accepting orders, canceled some actions shortly afterward, and contacted support for clarification.</p></div>
       <div class="blk">
         <h3>Business context</h3>
-        <div class="prose"><p>Secondary trading is a core part of the investment experience: beyond participating in primary offerings and holding assets to maturity, investors need to manage positions after purchase. The usability of the order book therefore directly affects trading workflows and the <x-nw>secondary-market</x-nw> experience.</p></div>
+        <div class="prose"><p>Secondary trading is a core part of the investment experience: beyond participating in primary offerings and holding assets to maturity, investors need to manage positions after purchase. The usability of the order book therefore directly affects trading workflows and the <x-nw>secondary-market</x-nw> experience.</p></div>
       </div>
     </div>
   </section>
@@ -983,16 +993,16 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-body">
       <div class="blk">
         <h3>Hypothesis: automatic order matching</h3>
-        <div class="prose"><p><x-nw>Auto-matching</x-nw> was expected to speed up transactions and eliminate crossed orders, but it did not address users’ confusion about trade direction. The team approved the hypothesis during refinement. I identified risks specific to a <x-nw>low-liquidity</x-nw> market and initiated a review of the decision.</p></div>
+        <div class="prose"><p><x-nw>Auto-matching</x-nw> was expected to speed up transactions and eliminate crossed orders, but it did not address users’ confusion about trade direction. The team approved the hypothesis during refinement. I identified risks specific to a <x-nw>low-liquidity</x-nw> market and initiated a review of the decision.</p></div>
         <figure class="media cmp" style="--ar:31.93%"><img class="zoom" srcset="../assets/108b8e12203a0a.webp 420w, ../assets/45e27bc6ff8f47.webp 580w, ../assets/35d9bbcef2b8d9.webp 820w, ../assets/c301ddc382fe62.webp 1150w, ../assets/59c2f5cc37bdca.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="A price error executes instantly: selling 10 DFAs at ₽415 instead of ₽4,150"></figure>
-        <div class="prose"><p>The market had low liquidity, wide <x-nw>bid-ask</x-nw> spreads, few <x-nw>opposite-side</x-nw> orders, and substantial gaps between price levels. With <x-nw>auto-execution</x-nw>, an order could execute immediately without a separate confirmation step.</p></div>
+        <div class="prose"><p>The market had low liquidity, wide <x-nw>bid-ask</x-nw> spreads, few <x-nw>opposite-side</x-nw> orders, and substantial gaps between price levels. With <x-nw>auto-execution</x-nw>, an order could execute immediately without a separate confirmation step.</p></div>
         <details class="more">
           <summary><div>Why a price error could not be undone<span>how an order executes in a thin order book</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="more-in"><div class="prose"><p>If someone entered ₽415 instead of ₽4,150, the order could execute against available <x-nw>opposite-side</x-nw> price levels until the volume was filled or the specified price limit was reached. In a thin order book, gaps between price levels can lead to a poor execution price, and a completed trade cannot simply be canceled. Support tickets had already described mistakes involving prices an order of magnitude below the intended value. <x-nw>Auto-execution</x-nw> would have made these mistakes immediate.</p></div></div>
+          <div class="more-in"><div class="prose"><p>If someone entered ₽415 instead of ₽4,150, the order could execute against available <x-nw>opposite-side</x-nw> price levels until the volume was filled or the specified price limit was reached. In a thin order book, gaps between price levels can lead to a poor execution price, and a completed trade cannot simply be canceled. Support tickets had already described mistakes involving prices an order of magnitude below the intended value. <x-nw>Auto-execution</x-nw> would have made these mistakes immediate.</p></div></div>
         </details>
-        <div class="prose"><p>With explicit confirmation, users accept a specific existing order at its quoted price, and the trade proceeds only after deliberate confirmation.</p><p>During the design review, a second constraint emerged: the platform operates as an <x-nw>information-system</x-nw> operator rather than a DFA exchange operator. Transactions therefore require acceptance of a specific offer rather than automatic matching.</p></div>
+        <div class="prose"><p>With explicit confirmation, users accept a specific existing order at its quoted price, and the trade proceeds only after deliberate confirmation.</p><p>During the design review, a second constraint emerged: the platform operates as an <x-nw>information-system</x-nw> operator rather than a DFA exchange operator. Transactions therefore require acceptance of a specific offer rather than automatic matching.</p></div>
       </div>
-      <p class="callout"><b>We ruled out <x-nw>auto-execution</x-nw> for both product and regulatory reasons.</b> The focus shifted to accurate market representation and a clear trading flow without automatic order matching.</p>
+      <p class="callout"><b>We ruled out <x-nw>auto-execution</x-nw> for both product and regulatory reasons.</b> The focus shifted to accurate market representation and a clear trading flow without automatic order matching.</p>
     </div>
   </section>
 
@@ -1002,38 +1012,38 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-body">
       <div class="blk">
         <h3>User complaints and support insights</h3>
-        <div class="prose"><p>After the initial release, users complained about the <x-nw>order-book</x-nw> logic, including strongly negative reactions and discussion in specialist DFA communities. In a relatively small, emerging market, this posed both a usability problem and a reputational risk.</p></div>
+        <div class="prose"><p>After the initial release, users complained about the <x-nw>order-book</x-nw> logic, including strongly negative reactions and discussion in specialist DFA communities. In a relatively small, emerging market, this posed both a usability problem and a reputational risk.</p></div>
         <div class="grid2 car">
-          <div class="card"><h4>Confusion when accepting orders</h4><p>Users reported confusion and mistakes when accepting orders: clicking a column did not clearly communicate which side of the trade they were taking.</p></div>
-          <div class="card"><h4>A “crossed” price ladder</h4><p>Buy and sell orders could appear at the same price instead of being matched. This was not a layout bug: without automatic matching, the order book can become crossed.</p></div>
+          <div class="card"><h4>Confusion when accepting orders</h4><p>Users reported confusion and mistakes when accepting orders: clicking a column did not clearly communicate which side of the trade they were taking.</p></div>
+          <div class="card"><h4>A “crossed” price ladder</h4><p>Buy and sell orders could appear at the same price instead of being matched. This was not a layout bug: without automatic matching, the order book can become crossed.</p></div>
         </div>
       </div>
       <div class="blk">
         <h3>How the original order book worked</h3>
-        <div class="prose"><p>The original book was framed around the user’s action: accepting a sell order appeared as a sell action, while accepting a buy order appeared as a buy action.</p></div>
+        <div class="prose"><p>The original book was framed around the user’s action: accepting a sell order appeared as a sell action, while accepting a buy order appeared as a buy action.</p></div>
         <figure class="media cmp" style="--ar:52.00%"><img class="zoom" srcset="../assets/abd567e69cd5c4.webp 420w, ../assets/b077f9b8f7820d.webp 580w, ../assets/16762c5d45d70a.webp 820w, ../assets/8e264e3541d90a.webp 1150w, ../assets/974ce7f281628d.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Tapping the “Sell” column creates a sell order"></figure>
-        <p class="cap">MVP on the old UI kit</p>
+        <p class="cap">MVP on the old UI kit</p>
       </div>
       <div class="blk">
         <h3>Competitive benchmarking</h3>
         <div class="aside bench">
-          <div class="col prose"><p>I examined direct and indirect competitors and established trading patterns to understand the interaction model users would recognize.</p><p><b>Finding.</b> Exchange order books represent orders placed by market participants. Brokerage apps may use different <x-nw>order-entry</x-nw> and confirmation flows. Tokeon needed a <x-nw>market-oriented</x-nw> representation while preserving its own mechanism for accepting specific orders.</p></div>
+          <div class="col prose"><p>I examined direct and indirect competitors and established trading patterns to understand the interaction model users would recognize.</p><p><b>Finding.</b> Exchange order books represent orders placed by market participants. Brokerage apps may use different <x-nw>order-entry</x-nw> and confirmation flows. Tokeon needed a <x-nw>market-oriented</x-nw> representation while preserving its own mechanism for accepting specific orders.</p></div>
           <figure class="media cmp" style="--ar:109.64%"><img class="zoom" srcset="../assets/e2a4cfca6bb06f.webp 420w, ../assets/f8f74c172e0432.webp 580w, ../assets/b3d2144fb8332b.webp 820w, ../assets/30513479230a1b.webp 1150w, ../assets/7b6f8f1ff409f7.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Order book references: trading terminals and exchanges, brokerage apps, DFA platforms"></figure>
         </div>
       </div>
       <div class="blk">
         <h3>Alternatives considered and rejected</h3>
-        <div class="prose"><p>Before adopting the <x-nw>market-oriented</x-nw> model, I evaluated simpler ways to clarify what happens when a user selects an order.</p></div>
+        <div class="prose"><p>Before adopting the <x-nw>market-oriented</x-nw> model, I evaluated simpler ways to clarify what happens when a user selects an order.</p></div>
         <figure class="media cmp" style="--ar:56.88%"><img class="zoom" srcset="../assets/692ab6575f8e55.webp 420w, ../assets/f297774cfcbd0c.webp 580w, ../assets/6c444a2677c1e8.webp 820w, ../assets/5c018c806b1166.webp 1150w, ../assets/d545c3945ecb93.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Option A: action labels on rows. Option B: separate bid and ask lists"></figure>
         <div class="grid2 car">
-          <div class="card"><h4>Option A. Action labels on individual rows</h4><p>Label each order with “Buy” or “Sell” instead of relying on column semantics. This might clarify an individual tap but would leave the underlying <x-nw>user-action</x-nw> model unchanged, allowing the same inconsistency to resurface elsewhere. I rejected this option.</p></div>
-          <div class="card"><h4>Option B. Separate bid and ask lists</h4><p>Without automatic matching, the best bid can equal or exceed the best ask, creating a crossed book. In this situation, a conventional spread visualization becomes misleading.</p></div>
+          <div class="card"><h4>Option A. Action labels on individual rows</h4><p>Label each order with “Buy” or “Sell” instead of relying on column semantics. This might clarify an individual tap but would leave the underlying <x-nw>user-action</x-nw> model unchanged, allowing the same inconsistency to resurface elsewhere. I rejected this option.</p></div>
+          <div class="card"><h4>Option B. Separate bid and ask lists</h4><p>Without automatic matching, the best bid can equal or exceed the best ask, creating a crossed book. In this situation, a conventional spread visualization becomes misleading.</p></div>
         </div>
-        <div class="prose"><p>I chose a unified price ladder: crossed prices remain visible at the same level, and the layout is more compact on mobile.</p></div>
+        <div class="prose"><p>I chose a unified price ladder: crossed prices remain visible at the same level, and the layout is more compact on mobile.</p></div>
       </div>
       <div class="blk">
         <h3>Diagnostic metrics</h3>
-        <div class="prose"><p>We used product analytics and support tickets to diagnose the problem. The table outlines baseline metrics and observations; exact values, reporting periods, and sample sizes are withheld under the NDA.</p></div>
+        <div class="prose"><p>We used product analytics and support tickets to diagnose the problem. The table outlines baseline metrics and observations; exact values, reporting periods, and sample sizes are withheld under the NDA.</p></div>
         <table class="tbl t-met">
           <thead><tr><th>Metric</th><th>Definition</th><th>Baseline signal</th><th>Interpretation</th></tr></thead>
           <tbody>
@@ -1051,9 +1061,9 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>Constraints</h2></div></div>
     <div class="sec-body">
       <div class="grid3 limits car">
-        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 12h16M4 18h6"/></svg></span><h4>Low <x-nw>secondary-market</x-nw> liquidity</h4><p>We assessed <x-nw>order-book</x-nw> depth, queued orders, and <x-nw>bid-ask</x-nw> spreads. On all three measures, the market was considerably thinner than the established exchanges on which the initial <x-nw>auto-matching</x-nw> hypothesis was based.</p></div>
-        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2.5 10 12 3.5 21.5 10z"/></svg></span><h4>Regulatory classification</h4><p>The company operates an information system rather than a DFA exchange. Transactions require explicit acceptance of an offer instead of <x-nw>exchange-style</x-nw> automatic matching, limiting the feasible solution space.</p></div>
-        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5"/></svg></span><h4>Changing an established interaction model</h4><p>Existing users were accustomed to the original, <x-nw>action-oriented</x-nw> order book. The new <x-nw>market-oriented</x-nw> model changed what selecting a column meant, making transitional guidance necessary.</p></div>
+        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 12h16M4 18h6"/></svg></span><h4>Low <x-nw>secondary-market</x-nw> liquidity</h4><p>We assessed <x-nw>order-book</x-nw> depth, queued orders, and <x-nw>bid-ask</x-nw> spreads. On all three measures, the market was considerably thinner than the established exchanges on which the initial <x-nw>auto-matching</x-nw> hypothesis was based.</p></div>
+        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2.5 10 12 3.5 21.5 10z"/></svg></span><h4>Regulatory classification</h4><p>The company operates an information system rather than a DFA exchange. Transactions require explicit acceptance of an offer instead of <x-nw>exchange-style</x-nw> automatic matching, limiting the feasible solution space.</p></div>
+        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5"/></svg></span><h4>Changing an established interaction model</h4><p>Existing users were accustomed to the original, <x-nw>action-oriented</x-nw> order book. The new <x-nw>market-oriented</x-nw> model changed what selecting a column meant, making transitional guidance necessary.</p></div>
       </div>
     </div>
   </section>
@@ -1062,14 +1072,14 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="direction">
     <div class="sec-side"><div class="stick"><h2>Reframing the solution</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p>Rejecting automatic matching avoided one set of risks but left another challenge: a crossed order book, where the best bid can equal or exceed the best ask. Row position alone can no longer identify the best available price.</p></div>
-      <p class="callout">When row position cannot reliably communicate the best price in a crossed book, users need a separate visual cue. We therefore explored displaying the best bid and ask independently of the ladder.</p>
-      <div class="prose"><p>Wide spreads increase the cost of mistakes. In this <x-nw>low-liquidity</x-nw> market, selecting the wrong price level could have a significant financial impact.</p></div>
+      <div class="prose"><p>Rejecting automatic matching avoided one set of risks but left another challenge: a crossed order book, where the best bid can equal or exceed the best ask. Row position alone can no longer identify the best available price.</p></div>
+      <p class="callout">When row position cannot reliably communicate the best price in a crossed book, users need a separate visual cue. We therefore explored displaying the best bid and ask independently of the ladder.</p>
+      <div class="prose"><p>Wide spreads increase the cost of mistakes. In this <x-nw>low-liquidity</x-nw> market, selecting the wrong price level could have a significant financial impact.</p></div>
       <div class="blk">
         <h3>Design hypotheses</h3>
         <div class="hrows">
-          <div class="hyp hrow"><div class="hq"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Hypothesis 1</span><h4><x-nw>Best-price</x-nw> visibility</h4><p class="stmt"><b>Hypothesis.</b> Showing the best bid and ask and highlighting their corresponding rows will help users identify the best available prices and locate the relevant orders.</p></div><div class="hn"><p><b>I designed two complementary mechanisms.</b> A price indicator shows the best bid and ask; row highlighting locates those orders in the ladder. Both were evaluated through usability testing.</p></div></div>
-          <div class="hyp hrow"><div class="hq"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Hypothesis 2</span><h4>Highlighting personal orders</h4><p class="stmt"><b>Hypothesis.</b> Visually distinguishing the user’s orders from others will help them locate their own positions in the shared order book.</p></div><div class="hn"><p>The new model corrected the way order sides were represented, but introduced a discoverability issue: users’ own orders looked like everyone else’s. Previously the book was read from the user’s own actions, so the question “which ones are mine?” was less pressing. I explored how to make personal orders recognizable within the shared book.</p></div></div>
+          <div class="hyp hrow"><div class="hq"><span class="lbl"><span class="st ok"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span>Hypothesis 1</span><h4><x-nw>Best-price</x-nw> visibility</h4><p class="stmt"><b>Hypothesis.</b> Showing the best bid and ask and highlighting their corresponding rows will help users identify the best available prices and locate the relevant orders.</p></div><div class="hn"><p><b>I designed two complementary mechanisms.</b> A price indicator shows the best bid and ask; row highlighting locates those orders in the ladder. Both were evaluated through usability testing.</p></div></div>
+          <div class="hyp hrow"><div class="hq"><span class="lbl"><span class="st ok"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span>Hypothesis 2</span><h4>Highlighting personal orders</h4><p class="stmt"><b>Hypothesis.</b> Visually distinguishing the user’s orders from others will help them locate their own positions in the shared order book.</p></div><div class="hn"><p>The new model corrected the way order sides were represented, but introduced a discoverability issue: users’ own orders looked like everyone else’s. Previously the book was read from the user’s own actions, so the question “which ones are mine?” was less pressing. I explored how to make personal orders recognizable within the shared book.</p></div></div>
         </div>
       </div>
     </div>
@@ -1079,14 +1089,14 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="tests">
     <div class="sec-side"><div class="stick"><h2>Usability testing</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p><b>Objective.</b> Explore how visual cues affect navigation speed, price identification, and recognition of personal orders.</p><p><b>Participants.</b> Eight participants: four experienced investors and active platform users, plus four people with varying levels of <x-nw>secondary-market</x-nw> trading experience and familiarity with Tokeon. All completed the same types of tasks in an order book without <x-nw>auto-execution</x-nw>.</p></div>
+      <div class="prose"><p><b>Objective.</b> Explore how visual cues affect navigation speed, price identification, and recognition of personal orders.</p><p><b>Participants.</b> Eight participants: four experienced investors and active platform users, plus four people with varying levels of <x-nw>secondary-market</x-nw> trading experience and familiarity with Tokeon. All completed the same types of tasks in an order book without <x-nw>auto-execution</x-nw>.</p></div>
       <div class="blk">
         <h3>Hypothesis 1, mechanism 1: <x-nw>top-of</x-nw>-screen price indicator</h3>
         <div class="vs">
           <div class="vs-row before"><span>Without indicator</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></span><b>5 of 8</b></div>
           <div class="vs-row after"><span>With indicator</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></span><b>8 of 8</b></div>
         </div>
-        <div class="prose"><p>Without the indicator, 5 of 8 participants correctly identified the best price; the rest scanned the ladder row by row and revisited earlier prices. With the indicator, all 8 identified the best price, referring to the displayed number before checking the corresponding row.</p></div>
+        <div class="prose"><p>Without the indicator, 5 of 8 participants correctly identified the best price; the rest scanned the ladder row by row and revisited earlier prices. With the indicator, all 8 identified the best price, referring to the displayed number before checking the corresponding row.</p></div>
         <figure class="media cmp" style="--ar:48.19%"><img class="zoom" srcset="../assets/654275e2891431.webp 420w, ../assets/b29f6192e5cd93.webp 580w, ../assets/37999eeed9c717.webp 820w, ../assets/5c98e5045085e8.webp 1150w, ../assets/20dcf224149666.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Without and with the best-price indicator"></figure>
       </div>
       <div class="blk">
@@ -1095,7 +1105,7 @@ main p,main li,main dd{text-wrap:pretty}
           <div class="vs-row before"><span>Without highlighting</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span></span><b>3 of 8</b></div>
           <div class="vs-row after"><span>With highlighting</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></span></span><b>7 of 8</b></div>
         </div>
-        <div class="prose"><p>With highlighting, 7 of 8 participants located the relevant row on their first attempt, compared with 3 of 8 without it. Others compared adjacent rows, and four asked the moderator for clarification. The top indicator alone shows the price, but not its location in a mixed price ladder.</p></div>
+        <div class="prose"><p>With highlighting, 7 of 8 participants located the relevant row on their first attempt, compared with 3 of 8 without it. Others compared adjacent rows, and four asked the moderator for clarification. The top indicator alone shows the price, but not its location in a mixed price ladder.</p></div>
         <figure class="media cmp" style="--ar:48.20%"><img class="zoom" srcset="../assets/978f59b2ecc724.webp 420w, ../assets/ee09e2d9ebea8a.webp 580w, ../assets/48ad1bef27f3a5.webp 820w, ../assets/d2b3cedf4793ea.webp 1150w, ../assets/63a7a0128b9320.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Without and with row highlighting"></figure>
       </div>
       <div class="blk">
@@ -1104,11 +1114,11 @@ main p,main li,main dd{text-wrap:pretty}
           <div class="vs-row before"><span>Without highlighting</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s></span></span><b>4 of 8</b></div>
           <div class="vs-row after"><span>With highlighting</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></span><b>8 of 8</b></div>
         </div>
-        <div class="prose"><p>With highlighting, all 8 located their orders without scrolling or asking the moderator. In the control condition, 4 of 8 identified their orders correctly; two mistook other users’ orders for their own.</p></div>
+        <div class="prose"><p>With highlighting, all 8 located their orders without scrolling or asking the moderator. In the control condition, 4 of 8 identified their orders correctly; two mistook other users’ orders for their own.</p></div>
         <figure class="media cmp" style="--ar:53.01%"><img class="zoom" srcset="../assets/e1710637c6e62f.webp 420w, ../assets/fa3e6c20a2b0c4.webp 580w, ../assets/d7dd29dfb0dc67.webp 820w, ../assets/01d54fc3942c64.webp 1150w, ../assets/528f8b6df12103.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Without and with highlighting of personal orders"></figure>
       </div>
-      <p class="callout"><b>Takeaway.</b> In usability testing, the price indicator helped users identify the best price, row highlighting helped them locate the relevant order, and <x-nw>personal-order</x-nw> highlighting distinguished their orders from others.</p>
-      <div class="prose"><p>Eight participants took part, and the enhanced variant was always presented second. Learning effects and differences between tasks may therefore have influenced the findings.</p></div>
+      <p class="callout"><b>Takeaway.</b> In usability testing, the price indicator helped users identify the best price, row highlighting helped them locate the relevant order, and <x-nw>personal-order</x-nw> highlighting distinguished their orders from others.</p>
+      <div class="prose"><p>Eight participants took part, and the enhanced variant was always presented second. Learning effects and differences between tasks may therefore have influenced the findings.</p></div>
     </div>
   </section>
 
@@ -1117,18 +1127,18 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>Shipped solution</h2></div></div>
     <div class="sec-body">
       <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="../assets/151edcb493f1c5.webp 420w, ../assets/19426e6ea86cc3.webp 580w, ../assets/25f22c1651ba36.webp 820w, ../assets/fa0dbb43bbd4be.webp 1150w, ../assets/218cd9cc4513cf.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Shipped: order book, purchase, confirmation, purchase completed"></figure>
-      <div class="prose"><p>Rejecting <x-nw>auto-execution</x-nw> shaped the first release: the priority shifted from transaction speed to accurate market interpretation and deliberate user actions.</p></div>
+      <div class="prose"><p>Rejecting <x-nw>auto-execution</x-nw> shaped the first release: the priority shifted from transaction speed to accurate market interpretation and deliberate user actions.</p></div>
       <div class="blk">
         <h3><x-nw>Market-oriented</x-nw> order book</h3>
-        <div class="prose"><p><x-nw>Support-ticket</x-nw> analysis revealed an issue in the interaction model. I aligned the buy/sell order display with established exchange conventions and supported the transition through onboarding.</p></div>
+        <div class="prose"><p><x-nw>Support-ticket</x-nw> analysis revealed an issue in the interaction model. I aligned the buy/sell order display with established exchange conventions and supported the transition through onboarding.</p></div>
         <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="../assets/09c39b9cd3b671.webp 420w, ../assets/536bf23cc624cb.webp 580w, ../assets/ff0edd9e948584.webp 820w, ../assets/e9f7b48ad11bf0.webp 1150w, ../assets/9fce9d27426f9e.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Order placement user flow"></figure>
-        <p class="cap">Redesigned trading user flow aligned with the new <x-nw>order-book</x-nw> model</p>
+        <p class="cap">Redesigned trading user flow aligned with the new <x-nw>order-book</x-nw> model</p>
       </div>
       <div class="blk">
         <h3>Handling crossed prices</h3>
-        <div class="prose"><p>“Place order” opens a form where the user sets the side and limit price, with the current best price shown for reference. If an <x-nw>opposite-side</x-nw> order is already available at a crossing price, the platform cannot match them automatically, as that would accept an offer on the user’s behalf. Blocking the new order is not appropriate either: the available <x-nw>opposite-side</x-nw> volume may be insufficient, and the user should retain control over their limit price. Instead, the form highlights the opposing order and offers a direct response. This also surfaces potential <x-nw>price-entry</x-nw> mistakes, such as entering a sell price of ₽415 when a buy order exists at ₽4,130.</p></div>
+        <div class="prose"><p>“Place order” opens a form where the user sets the side and limit price, with the current best price shown for reference. If an <x-nw>opposite-side</x-nw> order is already available at a crossing price, the platform cannot match them automatically, as that would accept an offer on the user’s behalf. Blocking the new order is not appropriate either: the available <x-nw>opposite-side</x-nw> volume may be insufficient, and the user should retain control over their limit price. Instead, the form highlights the opposing order and offers a direct response. This also surfaces potential <x-nw>price-entry</x-nw> mistakes, such as entering a sell price of ₽415 when a buy order exists at ₽4,130.</p></div>
         <figure class="media cmp" style="--ar:56.80%"><img class="zoom" srcset="../assets/4005174a7b4d76.webp 420w, ../assets/6836ba78207e0c.webp 580w, ../assets/540b497dc7ba0a.webp 820w, ../assets/f0e879b676f0a0.webp 1150w, ../assets/3509e119430d57.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Crossed-price warning in the order-entry form"></figure>
-        <p class="cap"><x-nw>Crossed-price</x-nw> warning in the <x-nw>order-entry</x-nw> form</p>
+        <p class="cap"><x-nw>Crossed-price</x-nw> warning in the <x-nw>order-entry</x-nw> form</p>
       </div>
       <div class="blk">
         <h3>Onboarding for the revised order book</h3>
@@ -1137,9 +1147,9 @@ main p,main li,main dd{text-wrap:pretty}
       </div>
       <div class="blk">
         <h3>Accepting an order</h3>
-        <div class="prose"><p>I adapted the <x-nw>order-acceptance</x-nw> screen to the new model. Accepting a buy order means selling the asset; accepting a sell order means buying it.</p></div>
+        <div class="prose"><p>I adapted the <x-nw>order-acceptance</x-nw> screen to the new model. Accepting a buy order means selling the asset; accepting a sell order means buying it.</p></div>
         <figure class="media cmp" style="--ar:50.55%"><img class="zoom" srcset="../assets/7a487ed4f8f6da.webp 420w, ../assets/f120c6c4a467b7.webp 580w, ../assets/2d93bd4fc9df8e.webp 820w, ../assets/847dc8fa0dd808.webp 1150w, ../assets/410b24dbb0ed22.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Accepting an order: buying and selling"></figure>
-        <div class="prose"><p>The “Available: N” helper shows the available transaction quantity. Selling is limited by holdings in the wallet; buying takes the selected order’s volume and available funds into account. After adding funds, the user returns to the acceptance form.</p></div>
+        <div class="prose"><p>The “Available: N” helper shows the available transaction quantity. Selling is limited by holdings in the wallet; buying takes the selected order’s volume and available funds into account. After adding funds, the user returns to the acceptance form.</p></div>
         <figure class="media cmp" style="--ar:50.15%"><img class="zoom" srcset="../assets/a92863cbf6de0e.webp 420w, ../assets/2d99844870bfb6.webp 580w, ../assets/387f2ae436b4a8.webp 820w, ../assets/85eabb5c903d0c.webp 1150w, ../assets/250adbc5f5c00f.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Available quantity limits when selling and buying"></figure>
       </div>
       <div class="blk">
@@ -1155,12 +1165,12 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>Outcomes and impact</h2></div></div>
     <div class="sec-body">
       <div class="grid2 car">
-        <div class="card"><h4>Shipped outcome</h4><p>Corrected buy/sell order semantics, redesigned the <x-nw>order-acceptance</x-nw> flow, and added a warning when an <x-nw>opposite-side</x-nw> order crosses the entered price.</p></div>
-        <div class="card"><h4><x-nw>Prototype-testing</x-nw> findings</h4><p>Visual cues helped participants identify the best price and recognize their own orders in prototype testing.</p></div>
-        <div class="card"><h4>Expected impact</h4><p>Fewer rapid order cancellations (Action Reversal Rate) and fewer <x-nw>order-book</x-nw>-related support contacts (Support Rate). Order Abandonment Rate is assessed separately: <x-nw>crossed-price</x-nw> warnings may also prompt intentional abandonment of incorrect orders.</p></div>
-        <div class="card"><h4><x-nw>Post-release</x-nw> evaluation</h4><p>We will compare the metrics before and after the release, accounting for trading activity and market liquidity, and analyze abandonment after <x-nw>crossed-price</x-nw> warnings separately to distinguish error prevention from intentional decisions.</p></div>
+        <div class="card"><h4>Shipped outcome</h4><p>Corrected buy/sell order semantics, redesigned the <x-nw>order-acceptance</x-nw> flow, and added a warning when an <x-nw>opposite-side</x-nw> order crosses the entered price.</p></div>
+        <div class="card"><h4><x-nw>Prototype-testing</x-nw> findings</h4><p>Visual cues helped participants identify the best price and recognize their own orders in prototype testing.</p></div>
+        <div class="card"><h4>Expected impact</h4><p>Fewer rapid order cancellations (Action Reversal Rate) and fewer <x-nw>order-book</x-nw>-related support contacts (Support Rate). Order Abandonment Rate is assessed separately: <x-nw>crossed-price</x-nw> warnings may also prompt intentional abandonment of incorrect orders.</p></div>
+        <div class="card"><h4><x-nw>Post-release</x-nw> evaluation</h4><p>We will compare the metrics before and after the release, accounting for trading activity and market liquidity, and analyze abandonment after <x-nw>crossed-price</x-nw> warnings separately to distinguish error prevention from intentional decisions.</p></div>
       </div>
-      <p class="callout"><b>Early feedback.</b> A small number of positive comments about the updated order book appeared in specialist DFA communities.</p>
+      <p class="callout"><b>Early feedback.</b> A small number of positive comments about the updated order book appeared in specialist DFA communities.</p>
     </div>
   </section>
 
@@ -1170,11 +1180,11 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="improve">
     <div class="sec-side"><div class="stick"><h2>Exploring <x-nw>follow-up</x-nw> enhancements</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p>I also explored <x-nw>best-price</x-nw> indicators, highlighting users’ own orders, and collecting feedback after trading actions.</p><p>In usability tests, visual cues helped participants navigate the order book. The price indicator and highlighted rows helped them identify the best price, while highlighting personal orders improved recognition of their own positions.</p></div>
+      <div class="prose"><p>I also explored <x-nw>best-price</x-nw> indicators, highlighting users’ own orders, and collecting feedback after trading actions.</p><p>In usability tests, visual cues helped participants navigate the order book. The price indicator and highlighted rows helped them identify the best price, while highlighting personal orders improved recognition of their own positions.</p></div>
       <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="../assets/70c3a15421023e.webp 420w, ../assets/b94c084630b2c6.webp 580w, ../assets/ed1a999cd2d59b.webp 820w, ../assets/4139bd144e7756.webp 1150w, ../assets/6bc8ac6d09a63e.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Second iteration: best-price indicator and highlighting of personal orders"></figure>
       <div class="blk">
         <h3>Feedback after trading actions</h3>
-        <div class="prose"><p>After the move to the <x-nw>market-based</x-nw> model, I designed an <x-nw>in-product</x-nw> survey to gauge how clear the new logic is and to collect feedback. I will complement the usability score with Task Success Rate and Error Rate.</p></div>
+        <div class="prose"><p>After the move to the <x-nw>market-based</x-nw> model, I designed an <x-nw>in-product</x-nw> survey to gauge how clear the new logic is and to collect feedback. I will complement the usability score with Task Success Rate and Error Rate.</p></div>
         <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="../assets/0084d1d6a58010.webp 420w, ../assets/2ef9f4fc224709.webp 580w, ../assets/f2011ab2fd445d.webp 820w, ../assets/929c30453a46b6.webp 1150w, ../assets/bebf9a15a005d5.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="In-product survey about the order book experience"></figure>
       </div>
     </div>
@@ -1184,28 +1194,28 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="reflection">
     <div class="sec-side"><div class="stick"><h2>Reflection</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p>For future improvements, I would use a phased rollout with a control group to assess product impact more rigorously.</p></div>
+      <div class="prose"><p>For future improvements, I would use a phased rollout with a control group to assess product impact more rigorously.</p></div>
       <p class="callout"><b>Key learning.</b> Even an approved hypothesis should be revisited when new risks emerge. I now account for product, technical, and regulatory feasibility before finalizing a solution.</p>
       <div class="blk"><h3>Hypotheses for future <x-nw>order-book</x-nw> improvements</h3><div class="rows">
-        <div class="row"><h4>Trade price guidance</h4><p>Decision support for evaluating a trade price based on face value, yield, and time to maturity.</p></div>
-        <div class="row"><h4><x-nw>Price-entry</x-nw> error warning</h4><p>A warning about a possible <x-nw>price-entry</x-nw> error when an entered limit price differs substantially from the best available quote or the last traded price.</p></div>
-        <div class="row"><h4><x-nw>Order-book</x-nw> depth</h4><p>Visualizing <x-nw>order-book</x-nw> depth through bid and ask volume at each price level.</p></div>
-        <div class="row"><h4>Sorting by yield</h4><p>Sorting <x-nw>secondary-market</x-nw> instruments by estimated yield to maturity using the current price and remaining cash flows.</p></div>
-        <div class="row"><h4><x-nw>Opposite-side</x-nw> order alerts</h4><p>Notifications when a compatible <x-nw>opposite-side</x-nw> order appears, allowing users to return to the order book and respond.</p></div>
+        <div class="row"><h4>Trade price guidance</h4><p>Decision support for evaluating a trade price based on face value, yield, and time to maturity.</p></div>
+        <div class="row"><h4><x-nw>Price-entry</x-nw> error warning</h4><p>A warning about a possible <x-nw>price-entry</x-nw> error when an entered limit price differs substantially from the best available quote or the last traded price.</p></div>
+        <div class="row"><h4><x-nw>Order-book</x-nw> depth</h4><p>Visualizing <x-nw>order-book</x-nw> depth through bid and ask volume at each price level.</p></div>
+        <div class="row"><h4>Sorting by yield</h4><p>Sorting <x-nw>secondary-market</x-nw> instruments by estimated yield to maturity using the current price and remaining cash flows.</p></div>
+        <div class="row"><h4><x-nw>Opposite-side</x-nw> order alerts</h4><p>Notifications when a compatible <x-nw>opposite-side</x-nw> order appears, allowing users to return to the order book and respond.</p></div>
       </div></div>
     </div>
   </section>
   </main>
 
-  <a class="next" href="health.html"><div><p class="kicker">Next case study</p><h2>Family Health</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <footer><span>Eleonora, Senior Product Designer</span><nav class="fl" aria-label="Footer"><a href="index.html#cases">All case studies</a><a href="index.html#about">About</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
+  <a class="next" href="health.html"><div><p class="kicker">Next case study</p><h2>Family Health</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <footer><span>© 2026 Eleonora, Senior Product Designer</span><nav class="fl" aria-label="Footer"><a href="index.html#cases">Case studies</a><a href="index.html#about">About</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
 </div>
 
 <nav class="fnav on" aria-label="Case sections"><div class="fnav-list"><div class="mode sm" data-m="short" role="group" aria-label="Case version"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="short" aria-pressed="true">Summary<small data-time="short"></small></button><button type="button" data-mode="long" aria-pressed="false">Full<small data-time="long"></small></button></div><div data-toc></div></div><button class="fnav-btn" type="button" aria-expanded="false"><svg class="fnav-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,.16)"/><circle class="rp" cx="10" cy="10" r="8" stroke="#C9C4F5" stroke-linecap="round" transform="rotate(-90 10 10)" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="cur">Sections</span><span class="cnt"></span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span></button></nav>
 
 <button class="totop" type="button"><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="roll" aria-hidden="true"><span>Back to top</span><span>Back to top</span></span><span class="sr">Back to top</span></button>
 <div class="cursor" aria-hidden="true"><span>Zoom in</span></div>
-<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="lb-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Click to zoom in. Press Esc to close</p></div>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="lb-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Click to zoom in. Press Esc to close</p></div>
 
 <script>
 (function(){

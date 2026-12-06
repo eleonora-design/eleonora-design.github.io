@@ -789,8 +789,6 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 /* Иконки: одна толщина линии на экране, 1.75 px, независимо от размера иконки.
    Галочки и крестики в кружках 2 px; галочка смещена на полпикселя влево и вниз: у нее тяжелый длинный хвост справа сверху, и по геометрическому центру она выглядит выше и правее */
 :is(.back,.rbtn,.more summary,.next .arr,.fnav-btn,.nda .ic,.lic) svg :is(path,circle,rect,line,polyline){vector-effect:non-scaling-stroke;stroke-width:1.75px}
-:is(.st,.opt .ic) svg :is(path,polyline){vector-effect:non-scaling-stroke;stroke-width:2px}
-.st.ok svg,.opt.yes .ic svg{transform:translate(-.5px,.5px)}
 /* Состав команды: чипы раскладываются ровными рядами, без одного чипа на последней строке (см. скрипт balanceChips) */
 .chips{max-width:100%}
 .chips span{white-space:nowrap}
@@ -841,7 +839,6 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 /* Списки строк: линии только между строками */
 .rows .row:last-child{border-bottom:0;padding-bottom:0}
 /* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
-:is(.st.bad,.opt.no .ic) svg :is(path,polyline){stroke-width:1.75px}
 
 /* ---------- Финальная чистка ---------- */
 /* Линия над первым элементом списка не нужна: список начинается сразу после заголовка. Разделители между элементами остаются */
@@ -849,21 +846,34 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .tok{border-top:0}
 @media (max-width:760px){.fui-p + .fui-p{border-top:0}}
 /* Оптическое выравнивание по замеру центра масс глифа в кружке */
-.st.ok svg,.opt.yes .ic svg{transform:translateX(-.5px)}
-.opt.no .ic svg{transform:translateX(-.5px)}
-.opt .ic{margin-top:-1px}
 
 /* Блоки внутри карточки гипотезы разделены линией, как в интервью */
 .hyp > p + p{padding-top:24px;border-top:1px solid var(--line)}
 /* Пояснение к названию метрики в той же строке */
 .t-met td:first-child small{display:inline;margin:0 0 0 6px}
-@media (max-width:760px){.t-comp td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
+@media (max-width:760px){.t-comp tr td:nth-child(3),.t-comp tr:last-child td:nth-child(3),.t-comp tr td:nth-child(4),.t-comp tr:last-child td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
 
 /* Хвост ленты: последний элемент не уходит под градиент края */
 .cv-row::after{content:"";flex:none;width:1px}
 
-/* Ровнее правый край абзацев: браузер избегает коротких строк */
-main p,main li,main dd{text-wrap:pretty}
+/* Иконки статуса: круг и знак в одном SVG, центр знака совпадает с центром круга по геометрии, без сдвигов */
+.st,.opt .ic{width:26px;height:26px;display:block;flex:none;background:none!important;border-radius:0;transform:none}
+.si{display:block;width:26px;height:26px}
+.si .g{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st.ok .b,.opt.yes .si .b{fill:var(--case)}.st.ok .g,.opt.yes .si .g{stroke:#1E1A4A}
+.st.bad .b,.opt.no .si .b{fill:#3A3A3A}.st.bad .g,.opt.no .si .g{stroke:#D9D9DF}
+/* Заголовок карточки варианта: строка той же высоты, что иконка, центры совпадают */
+.opt h4{line-height:26px}
+
+/* Сетка отступов вокруг медиа: заголовок → картинка/холст 24 (моб. 20), картинка → подпись 20 (моб. 16).
+   Текст → медиа остается 32 (моб. 24), заголовок → текст 16 (моб. 12) */
+.blk > h3 + :is(.cv,.grid2,.grid3,.shot,figure,.car,.media,.scene,.sw2,.concepts,.opts,.fui){margin-top:-8px}
+:is(.blk,.sec-body) > :not(h3,h4,.prose,p) + .cap{margin-top:-12px}
+@media (max-width:760px){
+  .blk > h3 + :is(.cv,.grid2,.grid3,.shot,figure,.car,.media,.scene,.sw2,.concepts,.opts,.fui){margin-top:-4px}
+  :is(.blk,.sec-body) > :not(h3,h4,.prose,p) + .cap{margin-top:-8px}
+}
+@media (max-width:760px){.aside:has(> .media, > .shot, > figure){row-gap:24px}}
 </style>
 <link rel="alternate" hreflang="ru" href="health.html">
 <link rel="alternate" hreflang="en" href="en/health.html">
@@ -871,7 +881,7 @@ main p,main li,main dd{text-wrap:pretty}
 <body class="short">
 <div class="wrap">
   <header class="top">
-    <a class="back" href="index.html#cases"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Все кейсы</a>
+    <a class="back" href="index.html#cases"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Все кейсы</a>
     <div class="hr">
       <a class="btn-secondary" href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a>
       <div class="lang" role="group" aria-label="Язык"><a class="on" href="health.html" aria-current="true" hreflang="ru">RU</a><i aria-hidden="true"></i><a href="en/health.html" hreflang="en" lang="en">EN</a></div>
@@ -879,16 +889,16 @@ main p,main li,main dd{text-wrap:pretty}
   </header>
 
   <section class="cover" aria-label="Здоровье семьи">
-    <p class="kicker">Стартап в сфере цифрового здоровья</p>
+    <p class="kicker">Стартап в сфере цифрового здоровья</p>
     <h1>Здоровье семьи</h1>
     <div class="cover-meta">
-      <p class="lead">Мобильное приложение о здоровье для рынка США. Объединяет данные носимых устройств, медицинские записи и прием лекарств. Помогает следить за собственным состоянием и заботиться о близких, в том числе живущих отдельно.</p>
+      <p class="lead">Мобильное приложение о здоровье для рынка США. Объединяет данные носимых устройств, медицинские записи и прием лекарств. Помогает следить за собственным состоянием и заботиться о близких, в том числе живущих отдельно.</p>
       <div class="meta-r">
         <dl class="facts">
           <div><dt>Год</dt><dd>2026</dd></div>
-          <div><dt>Направление</dt><dd>AI, B2C</dd></div>
+          <div><dt>Направление</dt><dd>AI, B2C</dd></div>
           <div><dt>Рынок</dt><dd>США</dd></div>
-          <div><dt>Статус</dt><dd>Дизайн MVP готов</dd></div>
+          <div><dt>Статус</dt><dd>Дизайн MVP готов</dd></div>
         </dl>
         <p class="nda"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg></span><span>Сокращенная версия кейса: ключевые продуктовые решения без подробного разбора исследований и процесса проектирования. Исследования и дизайн MVP завершены, продукт пока не запущен. Название и бренд стартапа скрыты.</span></p>
       </div>
@@ -924,13 +934,13 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec" id="problem">
     <div class="sec-side"><div class="stick"><h2>Проблема</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p>Данные о здоровье распределены между часами, приложениями, клиниками и личными сообщениями. Графики показывают показатели, но не всегда помогают быстро понять, все ли в порядке. Если возникает тревожное событие, близким сложно определить, кому и когда нужно действовать.</p></div>
+      <div class="prose"><p>Данные о здоровье распределены между часами, приложениями, клиниками и личными сообщениями. Графики показывают показатели, но не всегда помогают быстро понять, все ли в порядке. Если возникает тревожное событие, близким сложно определить, кому и когда нужно действовать.</p></div>
     </div>
   </section>
 
   <!-- Моя роль -->
   <section class="sec" id="role">
-    <div class="sec-side"><div class="stick"><h2>Моя роль</h2></div></div>
+    <div class="sec-side"><div class="stick"><h2>Моя роль</h2></div></div>
     <div class="sec-body">
       <div class="blk"><h3>Product Design, MVP</h3><div class="prose"><p>Проработала JTBD, информационную архитектуру, ключевые пользовательские сценарии, интерфейс и <x-nw>дизайн-систему</x-nw>.</p></div></div>
       <div class="blk"><h3><x-nw>AI-assisted</x-nw> <x-nw>дизайн-процесс</x-nw></h3><div class="prose"><p>Использовала Claude для кабинетного исследования и анализа сценариев, Claude Design для проработки визуальных концепций и прототипов, Claude Code для работы с <x-nw>дизайн-спецификациями</x-nw> и сборки экранов в рамках проектирования. Продуктовые решения и финальный дизайн оставались в зоне моей ответственности.</p></div></div>
@@ -941,16 +951,16 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec" id="research">
     <div class="sec-side"><div class="stick"><h2>Исследования и проверка решений</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p>Провела кабинетное исследование рынка и конкурентов с помощью Claude, проработала пользовательские сценарии и состояния, провела аудит доступности для аудитории 50+ с фокусом на контрастности и светлой теме.</p></div>
+      <div class="prose"><p>Провела кабинетное исследование рынка и конкурентов с помощью Claude, проработала пользовательские сценарии и состояния, провела аудит доступности для аудитории 50+ с фокусом на контрастности и светлой теме.</p></div>
       <div class="mlist">
-        <div><h4>Кабинетное исследование</h4><p>Рынок и конкуренты, с помощью Claude</p></div>
-        <div><h4><x-nw>AI-анализ</x-nw></h4><p>Пользовательские отзывы и сообщества</p></div>
-        <div><h4>Синтетические интервью</h4><p>Инструмент генерации гипотез</p></div>
-        <div><h4>Пятисекундный тест</h4><p>Главный экран</p></div>
-        <div><h4>Пользовательские интервью</h4><p>Детали не раскрываются до запуска продукта</p></div>
-        <div><h4>Аудит доступности</h4><p>Аудитория 50+, контрастность и светлая тема</p></div>
+        <div><h4>Кабинетное исследование</h4><p>Рынок и конкуренты, с помощью Claude</p></div>
+        <div><h4><x-nw>AI-анализ</x-nw></h4><p>Пользовательские отзывы и сообщества</p></div>
+        <div><h4>Синтетические интервью</h4><p>Инструмент генерации гипотез</p></div>
+        <div><h4>Пятисекундный тест</h4><p>Главный экран</p></div>
+        <div><h4>Пользовательские интервью</h4><p>Детали не раскрываются до запуска продукта</p></div>
+        <div><h4>Аудит доступности</h4><p>Аудитория 50+, контрастность и светлая тема</p></div>
       </div>
-      <p class="cap">Синтетические интервью не заменяют проверку решений на реальных пользователях.</p>
+      <p class="cap">Синтетические интервью не заменяют проверку решений на реальных пользователях</p>
     </div>
   </section>
 
@@ -960,32 +970,32 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-body">
       <div class="blk">
         <h3>Статус вместо перегрузки графиками</h3>
-        <div class="prose"><p>Главная отвечает на вопрос о состоянии здоровья одной короткой формулировкой. Числовые показатели остаются доступными, но не конкурируют с главным сообщением. Одна структура главной поддерживает четыре сценария наблюдения за собой и близкими.</p></div>
+        <div class="prose"><p>Главная отвечает на вопрос о состоянии здоровья одной короткой формулировкой. Числовые показатели остаются доступными, но не конкурируют с главным сообщением. Одна структура главной поддерживает четыре сценария наблюдения за собой и близкими.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/a55b74e5fa9d81.webp 420w, assets/475e663a9697b5.webp 580w, assets/5faec5239b1aee.webp 820w, assets/f2bdab946db9c5.webp 1150w, assets/8959eff996f7e3.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Одна главная для четырех ролей"></figure>
       </div>
       <div class="blk">
         <h3>Тревога без паники</h3>
-        <div class="prose"><p>При тревожном показателе приложение сначала обращается к самому человеку. Если он не отвечает или сообщает о плохом самочувствии, близкие получают сигнал. Один участник семьи может взять ситуацию на себя, остальные видят статус. История событий сохраняет последовательность действий.</p></div>
+        <div class="prose"><p>При тревожном показателе приложение сначала обращается к самому человеку. Если он не отвечает или сообщает о плохом самочувствии, близкие получают сигнал. Один участник семьи может взять ситуацию на себя, остальные видят статус. История событий сохраняет последовательность действий.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/e3c7729f9b853c.webp 420w, assets/54e0c14fd8ea40.webp 580w, assets/541333a2b2840e.webp 820w, assets/5ac16ffb805be5.webp 1150w, assets/0eb6e5f0a6c4ee.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Тревожный показатель: человек, близкие, ответственный, история событий"></figure>
-        <p class="cap">Человек → близкие → ответственный → история событий</p>
+        <p class="cap">Человек → близкие → ответственный → история событий</p>
       </div>
       <div class="blk">
         <h3>Семейный статус по самому тревожному событию</h3>
-        <div class="prose"><p>Общий заголовок отражает наиболее требующее внимания состояние: все спокойно, нужно проверить, нужна помощь или нет данных. Цвет поддерживает смысл статуса, но не заменяет текст. Карточки близких сохраняют заданный пользователем порядок.</p></div>
+        <div class="prose"><p>Общий заголовок отражает наиболее требующее внимания состояние: все спокойно, нужно проверить, нужна помощь или нет данных. Цвет поддерживает смысл статуса, но не заменяет текст. Карточки близких сохраняют заданный пользователем порядок.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/870ca7c447faf8.webp 420w, assets/c7676a6b38cc3b.webp 580w, assets/b4ec8f50ed0ba3.webp 820w, assets/15918e0928bbb7.webp 1150w, assets/a21f5e8ac77ca3.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Семейный статус: норма, внимание, помощь, нет данных"></figure>
-        <p class="cap">Норма → внимание → помощь → нет данных</p>
+        <p class="cap">Норма → внимание → помощь → нет данных</p>
       </div>
       <div class="blk">
         <h3>Лекарства с минимальным числом действий</h3>
-        <div class="prose"><p>Один пуш для группы назначенных на утро препаратов позволяет отметить прием сразу нескольких доз. Для отмены ошибочного действия предусмотрено уведомление с возможностью отмены. Пропуски видны в календаре. Близкие могут видеть статус, но не подтверждать прием вместо человека.</p></div>
+        <div class="prose"><p>Один пуш для группы назначенных на утро препаратов позволяет отметить прием сразу нескольких доз. Для отмены ошибочного действия предусмотрено уведомление с возможностью отмены. Пропуски видны в календаре. Близкие могут видеть статус, но не подтверждать прием вместо человека.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/311b9c4964b952.webp 420w, assets/6229200d505d3e.webp 580w, assets/cddee1cfd73d6a.webp 820w, assets/0ff89135958bda.webp 1150w, assets/d040a3fc46c17b.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Лекарства: напоминание, добавление, график и история приема"></figure>
-        <p class="cap">Напоминание, добавление, график и история приема</p>
+        <p class="cap">Напоминание, добавление, график и история приема</p>
       </div>
       <div class="blk">
         <h3>Заметки и медицинские документы в общей истории</h3>
-        <div class="prose"><p>Через одно действие можно добавить заметку о самочувствии, измерение или документ. Распознанные из скана поля доступны для проверки. Записи хранятся рядом с данными носимых устройств, чтобы историю было проще просмотреть перед приемом врача.</p></div>
+        <div class="prose"><p>Через одно действие можно добавить заметку о самочувствии, измерение или документ. Распознанные из скана поля доступны для проверки. Записи хранятся рядом с данными носимых устройств, чтобы историю было проще просмотреть перед приемом врача.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/8283f03fcec0af.webp 420w, assets/862a65031cb8fa.webp 580w, assets/8c886ec6f3a8e1.webp 820w, assets/b04e58a09863f2.webp 1150w, assets/6b07bc2f0055a9.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Добавление записи, распознавание документа и история"></figure>
-        <p class="cap">Добавление записи, распознавание документа и история</p>
+        <p class="cap">Добавление записи, распознавание документа и история</p>
       </div>
     </div>
   </section>
@@ -995,20 +1005,20 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec" id="status">
     <div class="sec-side"><div class="stick"><h2>Статус проекта</h2></div></div>
     <div class="sec-body">
-      <p class="callout">Дизайн MVP готов. Продукт не запущен, поэтому в кейсе нет метрик использования и утверждений о достигнутом продуктовом эффекте.</p>
+      <p class="callout">Дизайн MVP готов. Продукт не запущен, поэтому в кейсе нет метрик использования и утверждений о достигнутом продуктовом эффекте.</p>
     </div>
   </section>
   </main>
 
-  <a class="next" href="calendar.html"><div><p class="kicker">Следующий кейс</p><h2>Календарь выплат</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <footer><span>Элеонора, Senior Product Designer</span><nav class="fl" aria-label="Подвал"><a href="index.html#cases">Все кейсы</a><a href="index.html#about">Обо мне</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
+  <a class="next" href="calendar.html"><div><p class="kicker">Следующий кейс</p><h2>Календарь выплат</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <footer><span>© 2026 Элеонора, Senior Product Designer</span><nav class="fl" aria-label="Подвал"><a href="index.html#cases">Кейсы</a><a href="index.html#about">Обо мне</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
 </div>
 
 <nav class="fnav on" aria-label="Разделы кейса"><div class="fnav-list"><div class="mode sm" data-m="short" role="group" aria-label="Версия кейса"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="short" aria-pressed="true">Кратко<small data-time="short"></small></button><button type="button" data-mode="long" aria-pressed="false">Подробно<small data-time="long"></small></button></div><div data-toc></div></div><button class="fnav-btn" type="button" aria-expanded="false"><svg class="fnav-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,.16)"/><circle class="rp" cx="10" cy="10" r="8" stroke="#C9C4F5" stroke-linecap="round" transform="rotate(-90 10 10)" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="cur">Разделы</span><span class="cnt"></span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span></button></nav>
 
 <button class="totop" type="button"><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="roll" aria-hidden="true"><span>Наверх</span><span>Наверх</span></span><span class="sr">Наверх</span></button>
 <div class="cursor" aria-hidden="true"><span>Увеличить</span></div>
-<div class="lb" role="dialog" aria-modal="true" aria-label="Изображение"><button class="lb-close" type="button" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Нажмите, чтобы приблизить. Esc, чтобы закрыть</p></div>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Изображение"><button class="lb-close" type="button" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Нажмите, чтобы приблизить. Esc, чтобы закрыть</p></div>
 
 <script>
 (function(){

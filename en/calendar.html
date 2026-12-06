@@ -706,8 +706,6 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 /* Иконки: одна толщина линии на экране, 1.75 px, независимо от размера иконки.
    Галочки и крестики в кружках 2 px; галочка смещена на полпикселя влево и вниз: у нее тяжелый длинный хвост справа сверху, и по геометрическому центру она выглядит выше и правее */
 :is(.back,.rbtn,.more summary,.next .arr,.fnav-btn,.nda .ic,.lic) svg :is(path,circle,rect,line,polyline){vector-effect:non-scaling-stroke;stroke-width:1.75px}
-:is(.st,.opt .ic) svg :is(path,polyline){vector-effect:non-scaling-stroke;stroke-width:2px}
-.st.ok svg,.opt.yes .ic svg{transform:translate(-.5px,.5px)}
 /* Состав команды: чипы раскладываются ровными рядами, без одного чипа на последней строке (см. скрипт balanceChips) */
 .chips{max-width:100%}
 .chips span{white-space:nowrap}
@@ -767,7 +765,6 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 /* Списки строк: линии только между строками */
 .rows .row:last-child{border-bottom:0;padding-bottom:0}
 /* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
-:is(.st.bad,.opt.no .ic) svg :is(path,polyline){stroke-width:1.75px}
 
 /* ---------- Финальная чистка ---------- */
 /* Линия над первым элементом списка не нужна: список начинается сразу после заголовка. Разделители между элементами остаются */
@@ -775,15 +772,12 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .tok{border-top:0}
 @media (max-width:760px){.fui-p + .fui-p{border-top:0}}
 /* Оптическое выравнивание по замеру центра масс глифа в кружке */
-.st.ok svg,.opt.yes .ic svg{transform:translateX(-.5px)}
-.opt.no .ic svg{transform:translateX(-.5px)}
-.opt .ic{margin-top:-1px}
 
 /* Блоки внутри карточки гипотезы разделены линией, как в интервью */
 .hyp > p + p{padding-top:24px;border-top:1px solid var(--line)}
 /* Пояснение к названию метрики в той же строке */
 .t-met td:first-child small{display:inline;margin:0 0 0 6px}
-@media (max-width:760px){.t-comp td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
+@media (max-width:760px){.t-comp tr td:nth-child(3),.t-comp tr:last-child td:nth-child(3),.t-comp tr td:nth-child(4),.t-comp tr:last-child td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
 
 /* Токены на холсте рядом с компонентами: светлый фрейм, как в Figma */
 .tkf{flex:none;display:flex;flex-direction:column;gap:12px}
@@ -799,8 +793,27 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 /* Хвост ленты: последний элемент не уходит под градиент края */
 .cv-row::after{content:"";flex:none;width:1px}
 
-/* Ровнее правый край абзацев: браузер избегает коротких строк */
-main p,main li,main dd{text-wrap:pretty}
+/* Иконки статуса: круг и знак в одном SVG, центр знака совпадает с центром круга по геометрии, без сдвигов */
+.st,.opt .ic{width:26px;height:26px;display:block;flex:none;background:none!important;border-radius:0;transform:none}
+.si{display:block;width:26px;height:26px}
+.si .g{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st.ok .b,.opt.yes .si .b{fill:var(--case)}.st.ok .g,.opt.yes .si .g{stroke:#1E1A4A}
+.st.bad .b,.opt.no .si .b{fill:#3A3A3A}.st.bad .g,.opt.no .si .g{stroke:#D9D9DF}
+/* Заголовок карточки варианта: строка той же высоты, что иконка, центры совпадают */
+.opt h4{line-height:26px}
+
+/* Итог в мокапе: подпись и сумма всегда в одну строку, без наложения на узких экранах */
+.mui .tot{gap:12px}.mui .tot span,.mui .tot b,.mui .r b{white-space:nowrap}
+
+/* Сетка отступов вокруг медиа: заголовок → картинка/холст 24 (моб. 20), картинка → подпись 20 (моб. 16).
+   Текст → медиа остается 32 (моб. 24), заголовок → текст 16 (моб. 12) */
+.blk > h3 + :is(.cv,.grid2,.grid3,.shot,figure,.car,.media,.scene,.sw2,.concepts,.opts,.fui){margin-top:-8px}
+:is(.blk,.sec-body) > :not(h3,h4,.prose,p) + .cap{margin-top:-12px}
+@media (max-width:760px){
+  .blk > h3 + :is(.cv,.grid2,.grid3,.shot,figure,.car,.media,.scene,.sw2,.concepts,.opts,.fui){margin-top:-4px}
+  :is(.blk,.sec-body) > :not(h3,h4,.prose,p) + .cap{margin-top:-8px}
+}
+@media (max-width:760px){.aside:has(> .media, > .shot, > figure){row-gap:24px}}
 </style>
 <link rel="alternate" hreflang="ru" href="../calendar.html">
 <link rel="alternate" hreflang="en" href="calendar.html">
@@ -816,10 +829,10 @@ main p,main li,main dd{text-wrap:pretty}
   </header>
 
   <section class="cover" aria-label="Payment Calendar">
-    <p class="kicker">Tokeon, an investment platform within the PSB banking ecosystem</p>
+    <p class="kicker">Tokeon, an investment platform within the PSB banking ecosystem</p>
     <h1>Payment Calendar</h1>
     <div class="cover-meta">
-      <p class="lead">Investors worked out payouts by hand for every issuance, and issuers tracked schedules in Excel. I brought all payments into one calendar, with amounts for each holding and incoming payments kept separate from obligations.</p>
+      <p class="lead">Investors worked out payouts by hand for every issuance, and issuers tracked schedules in Excel. I brought all payments into one calendar, with amounts for each holding and incoming payments kept separate from obligations.</p>
       <div class="meta-r">
         <dl class="facts">
           <div><dt>Year</dt><dd>2025</dd></div>
@@ -870,17 +883,17 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>At a glance</h2></div></div>
     <div class="sec-body">
       <div class="grid2">
-        <div class="card key"><h3>Problem</h3><p>Payment information was scattered across individual issuances. Investors calculated expected portfolio cash flows manually, while issuers tracked payment obligations in Excel.</p></div>
-        <div class="card key"><h3>Insight</h3><p>Most <x-nw>payment-related</x-nw> questions concerned upcoming cash flows rather than historical payments. We therefore approached the problem as <x-nw>cash-flow</x-nw> planning, not reporting.</p></div>
-        <div class="card key"><h3>Challenge</h3><p>The calendar had to serve investors, issuers, and users holding both roles. For <x-nw>dual-role</x-nw> accounts, incoming payments and obligations needed to be clearly separated, with obligations given priority.</p></div>
-        <div class="card key"><h3>Solution</h3><p>Of the concepts considered, a calendar best supported payment planning. In the first usability round, only 1 of 3 <x-nw>dual-role</x-nw> users could tell incoming payments from obligations. After iteration, 5 of 5 could, and we shipped a payment calendar with distinct event types, search by issuance, and <x-nw>date-range</x-nw> selection.</p></div>
+        <div class="card key"><h3>Problem</h3><p>Payment information was scattered across individual issuances. Investors calculated expected portfolio cash flows manually, while issuers tracked payment obligations in Excel.</p></div>
+        <div class="card key"><h3>Insight</h3><p>Most <x-nw>payment-related</x-nw> questions concerned upcoming cash flows rather than historical payments. We therefore approached the problem as <x-nw>cash-flow</x-nw> planning, not reporting.</p></div>
+        <div class="card key"><h3>Challenge</h3><p>The calendar had to serve investors, issuers, and users holding both roles. For <x-nw>dual-role</x-nw> accounts, incoming payments and obligations needed to be clearly separated, with obligations given priority.</p></div>
+        <div class="card key"><h3>Solution</h3><p>Of the concepts considered, a calendar best supported payment planning. In the first usability round, only 1 of 3 <x-nw>dual-role</x-nw> users could tell incoming payments from obligations. After iteration, 5 of 5 could, and we shipped a payment calendar with distinct event types, search by issuance, and <x-nw>date-range</x-nw> selection.</p></div>
       </div>
       <div class="blk">
         <h3>Results</h3>
         <div class="metrics">
-          <div class="metric"><b data-count="-53" data-suf="%">−53%</b><p>share of <x-nw>payment-related</x-nw> support tickets<br>in the first 3 months after launch</p></div>
-          <div class="metric"><b data-count="50" data-pre="≥" data-suf="%">≥50%</b><p>of active users opened<br>the calendar within 3 months</p></div>
-          <div class="metric"><b data-count="50" data-pre="≈" data-suf="%">≈50%</b><p>of sessions included viewing future months</p></div>
+          <div class="metric"><b data-count="-53" data-suf="%">−53%</b><p>share of <x-nw>payment-related</x-nw> support tickets<br>in the first 3 months after launch</p></div>
+          <div class="metric"><b data-count="50" data-pre="≥" data-suf="%">≥50%</b><p>of active users opened<br>the calendar within 3 months</p></div>
+          <div class="metric"><b data-count="50" data-pre="≈" data-suf="%">≈50%</b><p>of sessions included viewing future months</p></div>
         </div>
       </div>
     </div>
@@ -892,31 +905,31 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>Project overview</h2></div></div>
     <div class="sec-body">
       <div class="split">
-        <div class="blk"><h3>Product</h3><div class="prose"><p>Tokeon, a PSB Group platform for issuing and trading digital financial assets (DFAs). Companies can raise capital directly from investors, with payments processed through smart contracts.</p></div></div>
-        <div class="blk"><h3>My role</h3><div class="prose"><p>I framed the problem, conducted research and usability tests, developed concepts, prototypes, and the calendar’s information architecture, and supported implementation. A product analyst owned metric tracking.</p></div></div>
+        <div class="blk"><h3>Product</h3><div class="prose"><p>Tokeon, a PSB Group platform for issuing and trading digital financial assets (DFAs). Companies can raise capital directly from investors, with payments processed through smart contracts.</p></div></div>
+        <div class="blk"><h3>My role</h3><div class="prose"><p>I framed the problem, conducted research and usability tests, developed concepts, prototypes, and the calendar’s information architecture, and supported implementation. A product analyst owned metric tracking.</p></div></div>
       </div>
       <div class="blk">
         <h3>User segments</h3>
         <div class="grid3">
-          <div class="card role"><h4><i class="r-inv"></i>Investors</h4><p>receive distributions on their holdings and plan incoming cash flows.</p></div>
-          <div class="card role"><h4><i class="r-iss"></i>Issuers</h4><p>track payment deadlines and amounts across their issuances.</p></div>
-          <div class="card role"><h4><i class="r-mix"></i><x-nw>Dual-role</x-nw> users</h4><p>are both investors and issuers within a single account, so they need a clear distinction between receivables and obligations.</p></div>
+          <div class="card role"><h4><i class="r-inv"></i>Investors</h4><p>receive distributions on their holdings and plan incoming cash flows.</p></div>
+          <div class="card role"><h4><i class="r-iss"></i>Issuers</h4><p>track payment deadlines and amounts across their issuances.</p></div>
+          <div class="card role"><h4><i class="r-mix"></i><x-nw>Dual-role</x-nw> users</h4><p>are both investors and issuers within a single account, so they need a clear distinction between receivables and obligations.</p></div>
         </div>
-        <p class="cap">Most users access the platform on mobile devices.</p>
+        <p class="cap">Most users access the platform on mobile devices</p>
       </div>
       <div class="split">
         <div class="blk"><h3>Team</h3><div class="chips"><span>Product Designer (me)</span><span>Product Manager</span><span>Project Manager</span><span>Analyst</span><span>Engineers</span><span>QA engineer</span><span>Stakeholders</span></div></div>
-        <div class="blk"><h3>Timeline</h3><div class="prose"><p>Approximately six weeks for discovery, design, two rounds of usability testing, and iteration.</p></div></div>
+        <div class="blk"><h3>Timeline</h3><div class="prose"><p>Approximately six weeks for discovery, design, two rounds of usability testing, and iteration.</p></div></div>
       </div>
       <div class="blk">
         <h3>Methods</h3>
         <div class="methods">
-          <div class="method"><b>12<small>months</small></b><p>of support tickets and the Customer Satisfaction Index (CSI) analyzed</p></div>
-          <div class="method"><b>13</b><p>products in competitive benchmarking: exchanges, brokerages, aggregators, trackers</p></div>
-          <div class="method"><b>12</b><p><x-nw>in-depth</x-nw> interviews</p></div>
-          <div class="method"><b>2<small>rounds</small></b><p>of moderated usability tests</p></div>
-          <div class="method"><b>100+</b><p>participants in an unmoderated <x-nw>first-click</x-nw> test</p></div>
-          <div class="method"><b>3<small>months</small></b><p>of <x-nw>post-launch</x-nw> product analytics</p></div>
+          <div class="method"><b>12<small>months</small></b><p>of support tickets and the Customer Satisfaction Index (CSI) analyzed</p></div>
+          <div class="method"><b>13</b><p>products in competitive benchmarking: exchanges, brokerages, aggregators, trackers</p></div>
+          <div class="method"><b>12</b><p><x-nw>in-depth</x-nw> interviews</p></div>
+          <div class="method"><b>2<small>rounds</small></b><p>of moderated usability tests</p></div>
+          <div class="method"><b>100+</b><p>participants in an unmoderated <x-nw>first-click</x-nw> test</p></div>
+          <div class="method"><b>3<small>months</small></b><p>of <x-nw>post-launch</x-nw> product analytics</p></div>
         </div>
       </div>
     </div>
@@ -926,17 +939,17 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="problem">
     <div class="sec-side"><div class="stick"><h2>The problem</h2></div></div>
     <div class="sec-body">
-      <p class="lead-l">Manual payment tracking</p>
-      <div class="prose"><p>The individual asset page helped investors evaluate an instrument, but not track payments after purchase. Initially, the payment schedule was available only in a <x-nw>smart-contract</x-nw> PDF. Later, the page displayed the amount payable per unit. There was still no consolidated portfolio schedule or <x-nw>pre-calculated</x-nw> amounts for each holding.</p></div>
-      <p class="callout"><x-nw>Per-asset</x-nw> payment details were not enough: users needed a consolidated view of payments by date.</p>
+      <p class="lead-l">Manual payment tracking</p>
+      <div class="prose"><p>The individual asset page helped investors evaluate an instrument, but not track payments after purchase. Initially, the payment schedule was available only in a <x-nw>smart-contract</x-nw> PDF. Later, the page displayed the amount payable per unit. There was still no consolidated portfolio schedule or <x-nw>pre-calculated</x-nw> amounts for each holding.</p></div>
+      <p class="callout"><x-nw>Per-asset</x-nw> payment details were not enough: users needed a consolidated view of payments by date.</p>
       <div class="aside fill">
         <div class="col">
-          <div class="stat"><b class="big">1 in 6</b><p>Over 12 months, roughly one in six support inquiries concerned payments, making it one of the three most common topics.</p></div>
-          <div class="stat"><p style="margin-top:0">Issuers sometimes overlooked email reminders and failed to fund the account in time. Support then had to call an accountant or business owner to help prevent a missed payment.</p></div>
+          <div class="stat"><b class="big">1 in 6</b><p>Over 12 months, roughly one in six support inquiries concerned payments, making it one of the three most common topics.</p></div>
+          <div class="stat"><p style="margin-top:0">Issuers sometimes overlooked email reminders and failed to fund the account in time. Support then had to call an accountant or business owner to help prevent a missed payment.</p></div>
         </div>
         <figure class="media crop" style="--pbg:#F5F5F5"><img class="zoom" srcset="../assets/b6f9fbf9fb585e.webp 420w, ../assets/03838c2da7f7f8.webp 580w, ../assets/1c6393bb571ea1.webp 820w, ../assets/1e18f546276801.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/98793d7a65246d.webp" alt="Asset page: payments per unit of the asset by date"></figure>
       </div>
-      <div class="prose"><p><b>The cost of failure differs by role.</b> Investors struggle to forecast incoming cash flows, while an issuer missing a payment deadline risks overdue obligations and reputational damage. This is why obligations take priority in the interface.</p></div>
+      <div class="prose"><p><b>The cost of failure differs by role.</b> Investors struggle to forecast incoming cash flows, while an issuer missing a payment deadline risks overdue obligations and reputational damage. This is why obligations take priority in the interface.</p></div>
     </div>
   </section>
 
@@ -944,7 +957,7 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="research">
     <div class="sec-side"><div class="stick"><h2>Research</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p><b>Objective.</b> Understand users’ <x-nw>payment-related</x-nw> questions, how they currently track payments, and where the process breaks down.</p></div>
+      <div class="prose"><p><b>Objective.</b> Understand users’ <x-nw>payment-related</x-nw> questions, how they currently track payments, and where the process breaks down.</p></div>
       <div class="blk">
         <h3>1. Support tickets and CSI</h3>
         <table class="tbl t-faq">
@@ -955,11 +968,11 @@ main p,main li,main dd{text-wrap:pretty}
             <tr><td>Past payments</td><td>Why was my payment lower than expected?</td><td><span class="freq"><i><s class="on"></s><s></s><s></s></i>Less frequent</span></td></tr>
           </tbody>
         </table>
-        <div class="prose"><p><b>Finding.</b> Support inquiries focused primarily on upcoming rather than historical payments. <x-nw>Payment-related</x-nw> issues were also among the three most common themes in the annual CSI survey.</p></div>
+        <div class="prose"><p><b>Finding.</b> Support inquiries focused primarily on upcoming rather than historical payments. <x-nw>Payment-related</x-nw> issues were also among the three most common themes in the annual CSI survey.</p></div>
       </div>
       <div class="blk">
         <h3>2. Competitive analysis</h3>
-        <div class="prose"><p>I benchmarked four product categories: exchanges, brokerages, <x-nw>market-data</x-nw> aggregators, and portfolio trackers.</p></div>
+        <div class="prose"><p>I benchmarked four product categories: exchanges, brokerages, <x-nw>market-data</x-nw> aggregators, and portfolio trackers.</p></div>
         <table class="tbl t-comp">
               <thead><tr><th>Category</th><th>Examples</th><th>Strengths</th><th>Limitations</th></tr></thead>
               <tbody>
@@ -969,24 +982,24 @@ main p,main li,main dd{text-wrap:pretty}
                 <tr><td>Portfolio trackers</td><td>Snowball, Dividend.watch, Sharesight</td><td>Forecasts of portfolio income based on quantities held</td><td>Holdings must be entered manually or imported</td></tr>
               </tbody>
             </table>
-        <div class="prose"><p><b>Design implication.</b> I combined payment dates with projected amounts per issuance, calculated from the user’s holdings. This shows the payment for the user’s own position, not just the amount per unit.</p></div>
+        <div class="prose"><p><b>Design implication.</b> I combined payment dates with projected amounts per issuance, calculated from the user’s holdings. This shows the payment for the user’s own position, not just the amount per unit.</p></div>
       </div>
       <div class="blk">
         <h3>3. <x-nw>In-depth</x-nw> interviews</h3>
         <div class="prose"><p>Twelve <x-nw>45-minute</x-nw> interviews, four per user segment. Participants were recruited through account managers among clients with at least two issuances or investments.</p></div>
         <div class="grid3 qa-grid car">
-          <div class="card role qa"><h4><i class="r-inv"></i>Investor</h4><dl><div><dt>How they track payments today</dt><dd>Opens each issuance and calculates the amounts manually</dd></div><div><dt>Pain points</dt><dd>Cannot readily predict monthly cash inflows</dd></div></dl></div>
-          <div class="card role qa"><h4><i class="r-iss"></i>Issuer</h4><dl><div><dt>How they track payments today</dt><dd>Maintains an Excel spreadsheet for all issuances and <x-nw>cross-checks</x-nw> email reminders</dd></div><div><dt>Pain points</dt><dd>A missed email can lead to a missed payment deadline</dd></div></dl></div>
-          <div class="card role qa"><h4><i class="r-mix"></i><x-nw>Dual-role</x-nw> user</h4><dl><div><dt>How they track payments today</dt><dd>Maintains two separate views: incoming payments and obligations</dd></div><div><dt>Pain points</dt><dd>Can confuse incoming and outgoing payments</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-inv"></i>Investor</h4><dl><div><dt>How they track payments today</dt><dd>Opens each issuance and calculates the amounts manually</dd></div><div><dt>Pain points</dt><dd>Cannot readily predict monthly cash inflows</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-iss"></i>Issuer</h4><dl><div><dt>How they track payments today</dt><dd>Maintains an Excel spreadsheet for all issuances and <x-nw>cross-checks</x-nw> email reminders</dd></div><div><dt>Pain points</dt><dd>A missed email can lead to a missed payment deadline</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-mix"></i><x-nw>Dual-role</x-nw> user</h4><dl><div><dt>How they track payments today</dt><dd>Maintains two separate views: incoming payments and obligations</dd></div><div><dt>Pain points</dt><dd>Can confuse incoming and outgoing payments</dd></div></dl></div>
         </div>
       </div>
       <div class="blk">
         <h3>Job stories</h3>
         <div class="grid2 car">
-          <div class="story"><span class="who role"><i class="r-inv"></i>Investor</span><p>When I hold several assets with payments due on different dates, I want to know when and how much I will receive, so I can plan spending and reinvestment without calculating each issuance manually.</p></div>
-          <div class="story"><span class="who role"><i class="r-iss"></i>Issuer</span><p>When payments on several issuances are approaching, I want to see all upcoming obligations and amounts so I can ensure sufficient funds are available by the deadline.</p></div>
-          <div class="story"><span class="who role"><i class="r-iss"></i>Issuer</span><p>When payment responsibilities are shared across colleagues, I want the schedule to live in the product rather than someone’s inbox, so no deadline depends on a single email.</p></div>
-          <div class="story"><span class="who role"><i class="r-mix"></i><x-nw>Dual-role</x-nw> user</span><p>When I invest and issue assets through the same account, I want to see incoming payments and outgoing obligations separately so I do not confuse money I receive with money I owe.</p></div>
+          <div class="story"><span class="who role"><i class="r-inv"></i>Investor</span><p>When I hold several assets with payments due on different dates, I want to know when and how much I will receive, so I can plan spending and reinvestment without calculating each issuance manually.</p></div>
+          <div class="story"><span class="who role"><i class="r-iss"></i>Issuer</span><p>When payments on several issuances are approaching, I want to see all upcoming obligations and amounts so I can ensure sufficient funds are available by the deadline.</p></div>
+          <div class="story"><span class="who role"><i class="r-iss"></i>Issuer</span><p>When payment responsibilities are shared across colleagues, I want the schedule to live in the product rather than someone’s inbox, so no deadline depends on a single email.</p></div>
+          <div class="story"><span class="who role"><i class="r-mix"></i><x-nw>Dual-role</x-nw> user</span><p>When I invest and issue assets through the same account, I want to see incoming payments and outgoing obligations separately so I do not confuse money I receive with money I owe.</p></div>
         </div>
       </div>
       <div class="blk">
@@ -1008,7 +1021,7 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="concepts">
     <div class="sec-side"><div class="stick"><h2>Concepts explored</h2></div></div>
     <div class="sec-body">
-      <div class="grid3 concepts car"><div class="concept"><figure class="cimg"><img class="zoom" srcset="../assets/fb85e682fc5ceb.webp 420w, ../assets/f26fb99449edfc.webp 580w, ../assets/6463a8f0a7bf7a.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/0cdc5913190336.webp" alt="Concept 1: payment history table"></figure><h4>Payment history table</h4><p>Useful for reconciling past payments, but does not address users’ main question: when and how much they will receive in the future.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="../assets/72247beba09f2e.webp 420w, ../assets/371ca9d3d7a7e5.webp 580w, ../assets/8c777e81f212f1.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/fe2ea7971d4514.webp" alt="Concept 2: period summary report"></figure><h4>Period summary report</h4><p>Shows the total amount but not individual payment dates. Investors cannot plan cash inflows, while issuers cannot prepare funds for specific deadlines.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="../assets/08a6ad5a671e46.webp 420w, ../assets/f69db154850296.webp 580w, ../assets/896d75265f67f1.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/2ea6f27e64ed93.webp" alt="Concept 3: calendar"></figure><h4>Payment calendar</h4><p>Combines dates and amounts by issuance within a selected period, supporting both <x-nw>cash-flow</x-nw> planning and the tracking of obligations. <x-nw>Role-specific</x-nw> scenarios were evaluated with prototypes before release.</p></div></div>
+      <div class="grid3 concepts car"><div class="concept"><figure class="cimg"><img class="zoom" srcset="../assets/fb85e682fc5ceb.webp 420w, ../assets/f26fb99449edfc.webp 580w, ../assets/6463a8f0a7bf7a.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/0cdc5913190336.webp" alt="Concept 1: payment history table"></figure><h4>Payment history table</h4><p>Useful for reconciling past payments, but does not address users’ main question: when and how much they will receive in the future.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="../assets/72247beba09f2e.webp 420w, ../assets/371ca9d3d7a7e5.webp 580w, ../assets/8c777e81f212f1.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/fe2ea7971d4514.webp" alt="Concept 2: period summary report"></figure><h4>Period summary report</h4><p>Shows the total amount but not individual payment dates. Investors cannot plan cash inflows, while issuers cannot prepare funds for specific deadlines.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="../assets/08a6ad5a671e46.webp 420w, ../assets/f69db154850296.webp 580w, ../assets/896d75265f67f1.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/2ea6f27e64ed93.webp" alt="Concept 3: calendar"></figure><h4>Payment calendar</h4><p>Combines dates and amounts by issuance within a selected period, supporting both <x-nw>cash-flow</x-nw> planning and the tracking of obligations. <x-nw>Role-specific</x-nw> scenarios were evaluated with prototypes before release.</p></div></div>
     </div>
   </section>
 
@@ -1016,41 +1029,41 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="design">
     <div class="sec-side"><div class="stick"><h2>Design process</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p><b><x-nw>First-release</x-nw> scope.</b> We prioritized the core calendar experience: payment dates and amounts per issuance, calculated from the user’s holdings. We deferred the total for a selected period to a later iteration, aiming to validate demand for the core calendar first.</p></div>
+      <div class="prose"><p><b><x-nw>First-release</x-nw> scope.</b> We prioritized the core calendar experience: payment dates and amounts per issuance, calculated from the user’s holdings. We deferred the total for a selected period to a later iteration, aiming to validate demand for the core calendar first.</p></div>
       <div class="blk">
         <h3>Choosing the entry point</h3>
-        <div class="prose"><p>Users need to review payment dates and amounts periodically, so a dedicated tab in the primary navigation was not essential.</p></div>
+        <div class="prose"><p>Users need to review payment dates and amounts periodically, so a dedicated tab in the primary navigation was not essential.</p></div>
         <div class="aside fill">
           <div class="col">
-          <div class="opt no"><span class="ic"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><h4>Primary navigation tab</h4><p>Would take space away from the platform’s main recurring tasks.</p></div></div>
-          <div class="opt no"><span class="ic"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><h4>Individual asset page</h4><p>Would fragment the overview across separate issuances.</p></div></div>
-          <div class="opt no"><span class="ic"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><h4><x-nw>Role-specific</x-nw> sections</h4><p>The calendar also supports an “All platform payments” view, so separate entry points for each role would create duplication.</p></div></div>
-          <div class="opt yes"><span class="ic"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h4><x-nw>Home-screen</x-nw> entry point</h4><p>The home screen is shared by all three roles, making the calendar accessible in one tap.</p></div></div>
+          <div class="opt no"><span class="ic"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M9.5 9.5 16.5 16.5M16.5 9.5 9.5 16.5"/></svg></span><div><h4>Primary navigation tab</h4><p>Would take space away from the platform’s main recurring tasks.</p></div></div>
+          <div class="opt no"><span class="ic"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M9.5 9.5 16.5 16.5M16.5 9.5 9.5 16.5"/></svg></span><div><h4>Individual asset page</h4><p>Would fragment the overview across separate issuances.</p></div></div>
+          <div class="opt no"><span class="ic"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M9.5 9.5 16.5 16.5M16.5 9.5 9.5 16.5"/></svg></span><div><h4><x-nw>Role-specific</x-nw> sections</h4><p>The calendar also supports an “All platform payments” view, so separate entry points for each role would create duplication.</p></div></div>
+          <div class="opt yes"><span class="ic"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span><div><h4><x-nw>Home-screen</x-nw> entry point</h4><p>The home screen is shared by all three roles, making the calendar accessible in one tap.</p></div></div>
           </div>
           <figure class="media crop" style="--pbg:#F3F3F3"><img class="zoom" srcset="../assets/b70df224f1c83d.webp 420w, ../assets/b777d3be8e3c63.webp 580w, ../assets/73c186a8f44d39.webp 820w, ../assets/1d008246f8f198.webp 1150w, ../assets/031d3619a2a6c7.webp 1800w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/1fe6bf7a42c7ea.webp" alt="Home screen: the payment calendar card is partially visible above the fold"></figure>
         </div>
       </div>
       <div class="blk">
-        <h3>Validating discoverability: first&#8209;click&nbsp;test</h3>
-        <div class="prose"><p>The calendar card sits among promotional content on the home screen and is partially visible above the fold. We ran an unmoderated <x-nw>first-click</x-nw> test with over 100 participants to evaluate discoverability.</p><p><b>Task.</b> From the home screen, find where you can see the dates and amounts of upcoming payments for several assets over the next month.</p></div>
+        <h3>Validating discoverability: first&#8209;click test</h3>
+        <div class="prose"><p>The calendar card sits among promotional content on the home screen and is partially visible above the fold. We ran an unmoderated <x-nw>first-click</x-nw> test with over 100 participants to evaluate discoverability.</p><p><b>Task.</b> From the home screen, find where you can see the dates and amounts of upcoming payments for several assets over the next month.</p></div>
         <div class="aside fill">
           <div class="col stats3">
-          <div class="stat"><b class="big" data-count="66" data-suf="%">66%</b><p>of participants selected the calendar on their first click</p></div>
-          <div class="stat"><b class="big" data-count="8.7" data-dec="1" data-suf=" s">8.7 s</b><p>median time to first click</p></div>
-          <div class="stat"><b class="big" data-count="100" data-suf="+">100+</b><p>participants in the unmoderated test</p></div>
+          <div class="stat"><b class="big" data-count="66" data-suf="%">66%</b><p>of participants selected the calendar on their first click</p></div>
+          <div class="stat"><b class="big" data-count="8.7" data-dec="1" data-suf=" s">8.7 s</b><p>median time to first click</p></div>
+          <div class="stat"><b class="big" data-count="100" data-suf="+">100+</b><p>participants in the unmoderated test</p></div>
           </div>
           <figure class="media cmp" style="--ar:95%"><img class="zoom" srcset="../assets/ae8bff64598d4e.webp 420w, ../assets/5408ae40d8ae5b.webp 580w, ../assets/e8981298631a00.webp 820w, ../assets/ff8c91ea4ae1fa.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/25b711a460a259.webp" alt="Click heatmap of the home screen and participant comments"></figure>
         </div>
-        <div class="prose"><p><b>Decision.</b> We kept a shared <x-nw>home-screen</x-nw> entry point for all three roles. However, 34% clicked elsewhere first, so alternative entry points remain a hypothesis worth testing.</p></div>
+        <div class="prose"><p><b>Decision.</b> We kept a shared <x-nw>home-screen</x-nw> entry point for all three roles. However, 34% clicked elsewhere first, so alternative entry points remain a hypothesis worth testing.</p></div>
       </div>
       <div class="blk">
         <h3>Segmented control instead of independent toggles</h3>
-        <div class="prose"><p>For <x-nw>dual-role</x-nw> users, I considered two independent toggles: “My portfolio” and “My issuances.” Mapping the resulting states revealed two problems.</p></div>
+        <div class="prose"><p>For <x-nw>dual-role</x-nw> users, I considered two independent toggles: “My portfolio” and “My issuances.” Mapping the resulting states revealed two problems.</p></div>
         <div class="aside">
           <div class="col sw2">
-          <div class="card"><div class="sws" aria-hidden="true"><i class="tg on"></i><i class="tg on"></i></div><h4>Both enabled</h4><p>Receivables and obligations appear in the same feed, recreating the original ambiguity.</p></div>
-          <div class="card"><div class="sws" aria-hidden="true"><i class="tg"></i><i class="tg"></i></div><h4>Both disabled</h4><p>The user sees all payments on the platform: turning filters off unexpectedly adds more data instead of removing it.</p></div>
-          <div class="card"><div class="sws" aria-hidden="true"><i class="tg on"></i><i class="tg"></i></div><h4>Linked toggles</h4><p>Automatically turning one off when the other is enabled violates users’ expectations of independent switches.</p></div>
+          <div class="card"><div class="sws" aria-hidden="true"><i class="tg on"></i><i class="tg on"></i></div><h4>Both enabled</h4><p>Receivables and obligations appear in the same feed, recreating the original ambiguity.</p></div>
+          <div class="card"><div class="sws" aria-hidden="true"><i class="tg"></i><i class="tg"></i></div><h4>Both disabled</h4><p>The user sees all payments on the platform: turning filters off unexpectedly adds more data instead of removing it.</p></div>
+          <div class="card"><div class="sws" aria-hidden="true"><i class="tg on"></i><i class="tg"></i></div><h4>Linked toggles</h4><p>Automatically turning one off when the other is enabled violates users’ expectations of independent switches.</p></div>
           </div>
           <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="../assets/6882db5b6724ed.webp 420w, ../assets/730e7df767809b.webp 580w, ../assets/4587b3cca4a7fc.webp 820w, ../assets/5bc0863dfcd343.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/9aafc1800b1031.webp" alt="Rejected: two toggles. Selected: the “My issuances / My portfolio” segmented control"></figure>
         </div>
@@ -1063,23 +1076,23 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec L" id="test1">
     <div class="sec-side"><div class="stick"><h2>Usability testing: round 1</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p><b>Objective.</b> Evaluate whether investors, issuers, and <x-nw>dual-role</x-nw> users can find the payments they need without guidance.</p><p>Moderated prototype testing with nine participants, three per role. Given the small sample, findings are qualitative rather than estimates of <x-nw>population-level</x-nw> performance.</p></div>
+      <div class="prose"><p><b>Objective.</b> Evaluate whether investors, issuers, and <x-nw>dual-role</x-nw> users can find the payments they need without guidance.</p><p>Moderated prototype testing with nine participants, three per role. Given the small sample, findings are qualitative rather than estimates of <x-nw>population-level</x-nw> performance.</p></div>
       <div class="grid3 hyp-grid car">
-        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Hypothesis 1</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 of 3</em></span></div>
-          <p><b>Hypothesis.</b> Showing payment amounts by issuance for a selected period will let investors find expected distributions without opening asset pages or calculating totals from their holdings.</p>
+        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span>Hypothesis 1</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 of 3</em></span></div>
+          <p><b>Hypothesis.</b> Showing payment amounts by issuance for a selected period will let investors find expected distributions without opening asset pages or calculating totals from their holdings.</p>
           <p><b>Task.</b> “How much will you receive between August&nbsp;17&nbsp;and&nbsp;24?”</p>
-          <p><b>Finding.</b> All three investors found <x-nw>per-issuance</x-nw> amounts in the list below the calendar. We did not separately test calculating a total for the period.</p></div>
-        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Hypothesis 2</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 of 3</em></span></div>
-          <p><b>Hypothesis.</b> Consolidating obligations across issuances in one calendar will help issuers locate upcoming payments and amounts without consulting Excel.</p>
-          <p><b>Task.</b> “Which payments are due by the end of the month, and for what amounts?”</p>
-          <p><b>Finding.</b> All three issuers identified the obligations, dates, and amounts. We did not measure whether they stopped using Excel in their actual workflows.</p></div>
-        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st bad"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Hypothesis 3</span><span class="dots" data-dots><span class="d"><s class="on"></s><s></s><s></s></span><em>1 of 3</em></span></div>
-          <p><b>Hypothesis.</b> Separating payment directions with a segmented control will help <x-nw>dual-role</x-nw> users distinguish receivables from obligations without explanation.</p>
-          <p><b>Task.</b> “Which payments will you receive, and which do you need to make?”</p>
-          <p><b>Finding.</b> Only one of three participants completed the task. Both views looked too similar; after switching, participants struggled to identify the current context and relied on asset names and amounts instead.</p></div>
+          <p><b>Finding.</b> All three investors found <x-nw>per-issuance</x-nw> amounts in the list below the calendar. We did not separately test calculating a total for the period.</p></div>
+        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span>Hypothesis 2</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 of 3</em></span></div>
+          <p><b>Hypothesis.</b> Consolidating obligations across issuances in one calendar will help issuers locate upcoming payments and amounts without consulting Excel.</p>
+          <p><b>Task.</b> “Which payments are due by the end of the month, and for what amounts?”</p>
+          <p><b>Finding.</b> All three issuers identified the obligations, dates, and amounts. We did not measure whether they stopped using Excel in their actual workflows.</p></div>
+        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st bad"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M9.5 9.5 16.5 16.5M16.5 9.5 9.5 16.5"/></svg></span>Hypothesis 3</span><span class="dots" data-dots><span class="d"><s class="on"></s><s></s><s></s></span><em>1 of 3</em></span></div>
+          <p><b>Hypothesis.</b> Separating payment directions with a segmented control will help <x-nw>dual-role</x-nw> users distinguish receivables from obligations without explanation.</p>
+          <p><b>Task.</b> “Which payments will you receive, and which do you need to make?”</p>
+          <p><b>Finding.</b> Only one of three participants completed the task. Both views looked too similar; after switching, participants struggled to identify the current context and relied on asset names and amounts instead.</p></div>
       </div>
-      <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span><em>4 of 9</em></span><p><b>Additional observation.</b> Long payment lists were cumbersome for participants with larger portfolios: four of nine asked for search by issuance name.</p></div>
-      <p class="callout"><b>Takeaway.</b> Strengthen the visual distinction between incoming and outgoing payments and add search by issuance.</p>
+      <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span><em>4 of 9</em></span><p><b>Additional observation.</b> Long payment lists were cumbersome for participants with larger portfolios: four of nine asked for search by issuance name.</p></div>
+      <p class="callout"><b>Takeaway.</b> Strengthen the visual distinction between incoming and outgoing payments and add search by issuance.</p>
     </div>
   </section>
 
@@ -1090,32 +1103,32 @@ main p,main li,main dd{text-wrap:pretty}
       <div class="blk">
         <h3>Distinguishing payment types</h3>
         <div class="aside">
-          <div class="col"><div class="prose"><p>Receivables and obligations use distinct marker colors, section labels, and filters. This helps users recognize payment direction before examining the issuance and amount.</p></div></div>
+          <div class="col"><div class="prose"><p>Receivables and obligations use distinct marker colors, section labels, and filters. This helps users recognize payment direction before examining the issuance and amount.</p></div></div>
           <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="../assets/8682e73b853fb0.webp 420w, ../assets/d8a8d278d2f591.webp 580w, ../assets/ce4a60f98e2be5.webp 820w, ../assets/84c4007bbdeada.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/ce7cfefdccee3f.webp" alt="Before and after: obligations received distinct labels and marker colors for dual-role users"></figure>
         </div>
       </div>
       <div class="blk">
         <h3>Search by issuance</h3>
-        <div class="prose"><p>With more than 200 issuances on the platform, I added search by name or ticker. The selected issue filters results immediately and appears as a chip beside the field.</p></div>
+        <div class="prose"><p>With more than 200 issuances on the platform, I added search by name or ticker. The selected issue filters results immediately and appears as a chip beside the field.</p></div>
         <figure class="shot wide" style="--pbg:#F3F3F3"><img class="zoom" srcset="../assets/4fba5bb446ccde.webp 420w, ../assets/a76c1c929bab78.webp 580w, ../assets/e31462c59aed86.webp 820w, ../assets/442cfd2c4c3c59.webp 1150w, ../assets/cdbbe132bb131c.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Search flow: field, recent searches, selected issuance as a chip"></figure>
       </div>
       <div class="blk">
         <h3>Why I removed <x-nw>multi-select</x-nw> from search</h3>
-        <div class="prose"><p>I initially designed search to support selecting multiple issuances, but later removed that capability.</p></div>
+        <div class="prose"><p>I initially designed search to support selecting multiple issuances, but later removed that capability.</p></div>
         <div class="grid2">
-          <div class="card"><h4>No validated use case</h4><p>Research revealed two recurring needs: viewing all payments or finding a specific issuance. We did not observe demand for arbitrary <x-nw>multi-issuance</x-nw> selections.</p></div>
-          <div class="card"><h4>Ambiguous empty states</h4><p>Combining <x-nw>multi-select</x-nw> with other filters made it difficult to tell whether no payments existed or results were hidden by filters.</p></div>
+          <div class="card"><h4>No validated use case</h4><p>Research revealed two recurring needs: viewing all payments or finding a specific issuance. We did not observe demand for arbitrary <x-nw>multi-issuance</x-nw> selections.</p></div>
+          <div class="card"><h4>Ambiguous empty states</h4><p>Combining <x-nw>multi-select</x-nw> with other filters made it difficult to tell whether no payments existed or results were hidden by filters.</p></div>
         </div>
         <div class="pair">
-          <h4>Empty state</h4><h4><x-nw>Date-range</x-nw> selection</h4>
-          <p>Instead of a generic “No data” message, the empty state explains that the issuance has no scheduled payments in this period.</p><p>Tapping the month opens a month and year picker, so users do not have to scroll through the calendar.</p>
+          <h4>Empty state</h4><h4><x-nw>Date-range</x-nw> selection</h4>
+          <p>Instead of a generic “No data” message, the empty state explains that the issuance has no scheduled payments in this period.</p><p>Tapping the month opens a month and year picker, so users do not have to scroll through the calendar.</p>
           <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="../assets/7638ce22cdca5d.webp 420w, ../assets/89c1d9b2a94a87.webp 580w, ../assets/7f18edabfd0ded.webp 820w, ../assets/2154d1fc36974d.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/ef97f66a94b781.webp" alt="Empty state with an explanation"></figure>
           <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="../assets/1dea82b897c72d.webp 420w, ../assets/1676412953c965.webp 580w, ../assets/c5896f9873dd34.webp 820w, ../assets/5e4bd8bf314a17.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/73eb91083f4eb0.webp" alt="Date-range selection: month and year"></figure>
         </div>
       </div>
       <div class="blk">
         <h3>Usability testing: round 2</h3>
-        <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span><em>5 of 5</em></span><p>Five new <x-nw>dual-role</x-nw> participants took part in round two. All correctly identified payment direction and found the requested issuance via search on the first attempt. The small sample supports a qualitative assessment of prototype usability, not an estimate of <x-nw>post-launch</x-nw> error rates.</p></div>
+        <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span><em>5 of 5</em></span><p>Five new <x-nw>dual-role</x-nw> participants took part in round two. All correctly identified payment direction and found the requested issuance via search on the first attempt. The small sample supports a qualitative assessment of prototype usability, not an estimate of <x-nw>post-launch</x-nw> error rates.</p></div>
       </div>
     </div>
   </section>
@@ -1127,14 +1140,14 @@ main p,main li,main dd{text-wrap:pretty}
       <figure class="shot wide" style="--pbg:#F3F3F3"><img class="zoom" srcset="../assets/12bbf3fab6a9fc.webp 420w, ../assets/e035f98c23f0a5.webp 580w, ../assets/ba97c75fbc2f28.webp 820w, ../assets/1a4378bc2317a2.webp 1150w, ../assets/6adb13ddb6da6c.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Path to the payment calendar from the home screen"></figure>
       <div class="roles" data-roles>
         <div class="rlist" role="tablist" aria-label="Role">
-          <button class="rbtn" role="tab" aria-selected="true" data-i="0"><h4><span class="role"><i class="r-inv"></i>Investor</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Payments by date, with amounts based on the number of units held in the portfolio.</p><span class="bar"><i></i></span></button>
-          <button class="rbtn" role="tab" aria-selected="false" data-i="1"><h4><span class="role"><i class="r-iss"></i>Issuer</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Payment obligations across the user’s issuances, with dates and amounts.</p><span class="bar"><i></i></span></button>
-          <button class="rbtn" role="tab" aria-selected="false" data-i="2"><h4><span class="role"><i class="r-mix"></i><x-nw>Dual-role</x-nw> user</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>“My issuances&nbsp;/ My portfolio” segmented control, with obligations shown first.</p><span class="bar"><i></i></span></button>
+          <button class="rbtn" role="tab" aria-selected="true" data-i="0"><h4><span class="role"><i class="r-inv"></i>Investor</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Payments by date, with amounts based on the number of units held in the portfolio.</p><span class="bar"><i></i></span></button>
+          <button class="rbtn" role="tab" aria-selected="false" data-i="1"><h4><span class="role"><i class="r-iss"></i>Issuer</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Payment obligations across the user’s issuances, with dates and amounts.</p><span class="bar"><i></i></span></button>
+          <button class="rbtn" role="tab" aria-selected="false" data-i="2"><h4><span class="role"><i class="r-mix"></i><x-nw>Dual-role</x-nw> user</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>“My issuances&nbsp;/ My portfolio” segmented control, with obligations shown first.</p><span class="bar"><i></i></span></button>
         </div>
         <div class="stack" style="--pbg:#F3F3F3">
-          <img class="on" src="../assets/6ce141c0e1e5e5.webp" data-full="../assets/78534b456e5d89.webp" alt="Investor calendar">
-          <img src="../assets/1441c991daaa4a.webp" data-full="../assets/faba81ac3ee0ad.webp" alt="Issuer calendar">
-          <img src="../assets/e1e3d2698f7375.webp" data-full="../assets/cb82105b2e891b.webp" alt="Dual-role user calendar">
+          <img class="on" src="../assets/71517efd895510.webp" data-full="../assets/2e901a840c6937.webp" alt="Investor calendar">
+          <img src="../assets/71f6fe71c9ba17.webp" data-full="../assets/5d9e4e8779c1d5.webp" alt="Issuer calendar">
+          <img src="../assets/cab4898bb9b2f5.webp" data-full="../assets/18fa275a6415bc.webp" alt="Dual-role user calendar">
         </div>
       </div>
     </div>
@@ -1144,11 +1157,11 @@ main p,main li,main dd{text-wrap:pretty}
   <section class="sec" id="result">
     <div class="sec-side"><div class="stick"><h2><x-nw>Post-launch</x-nw> results</h2></div></div>
     <div class="sec-body">
-      <div class="prose L"><p>We evaluated changes over the first three months after launch against a <x-nw>pre-release</x-nw> baseline. Comparing the share of support tickets helps account for changes in total support volume, but not for seasonality or the number of scheduled payments. Without normalization by payment activity or a control group, the entire change cannot be attributed to the calendar.</p></div>
+      <div class="prose L"><p>We evaluated changes over the first three months after launch against a <x-nw>pre-release</x-nw> baseline. Comparing the share of support tickets helps account for changes in total support volume, but not for seasonality or the number of scheduled payments. Without normalization by payment activity or a control group, the entire change cannot be attributed to the calendar.</p></div>
       <div class="ix" data-ix>
         <div class="ix-row before"><span>Before launch</span><div class="ix-bar"><i style="--w:100%"></i></div><b>100%</b></div>
         <div class="ix-row after"><span>After launch</span><div class="ix-bar"><i style="--w:47%"></i></div><b data-count="47" data-from="100" data-suf="%">47%</b></div>
-        <div class="ix-foot"><p>Share of <x-nw>payment-related</x-nw> support tickets relative to the <x-nw>pre-launch</x-nw> baseline, 3 months</p><b data-count="-53" data-suf="%">−53%</b></div>
+        <div class="ix-foot"><p>Share of <x-nw>payment-related</x-nw> support tickets relative to the <x-nw>pre-launch</x-nw> baseline, 3 months</p><b data-count="-53" data-suf="%">−53%</b></div>
       </div>
       <table class="tbl vals">
         <thead><tr><th>Metric</th><th>Before launch</th><th>After launch</th><th>Period</th></tr></thead>
@@ -1160,15 +1173,15 @@ main p,main li,main dd{text-wrap:pretty}
       <details class="more">
         <summary><div>Measurement methodology<span>metric, reach, <x-nw>scenario-based</x-nw> estimate, limitations</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="more-in"><div class="more-grid">
-          <div class="card"><h4>Ticket share</h4><p><x-nw>Payment-related</x-nw> tickets divided by all support tickets in the period. The baseline index was set to 100; the <x-nw>post-launch</x-nw> value was 47, a relative change of (47&nbsp;/ 100 − 1)&nbsp;× 100%&nbsp;= −53%. This reflects a decrease in the share of tickets, not a proven reduction in absolute ticket counts or support handling time.</p></div>
-          <div class="card"><h4>Feature reach</h4><p>Share of active users who opened the calendar at least once during the same <x-nw>three-month</x-nw> period.</p></div>
-          <div class="card"><h4><x-nw>Scenario-based</x-nw> workload estimate</h4><p>If overall support volume increased by 10–⁠30%, an indexed <x-nw>payment-ticket</x-nw> share of 47 versus a baseline of 100 would imply 0.47&nbsp;× (1.1–⁠1.3)&nbsp;= 0.52–⁠0.61 times the baseline number of <x-nw>payment-related</x-nw> tickets, or a reduction of approximately 40–⁠50%. This assumes unchanged handling time and is not a measured reduction in workload. The cited data do not verify an actual increase in total support volume.</p></div>
-          <div class="card"><h4>Limitations</h4><p>There was no control group; the comparison periods may differ in scheduled payment counts and <x-nw>support-ticket</x-nw> composition.</p></div>
+          <div class="card"><h4>Ticket share</h4><p><x-nw>Payment-related</x-nw> tickets divided by all support tickets in the period. The baseline index was set to 100; the <x-nw>post-launch</x-nw> value was 47, a relative change of (47&nbsp;/ 100 − 1)&nbsp;× 100%&nbsp;= −53%. This reflects a decrease in the share of tickets, not a proven reduction in absolute ticket counts or support handling time.</p></div>
+          <div class="card"><h4>Feature reach</h4><p>Share of active users who opened the calendar at least once during the same <x-nw>three-month</x-nw> period.</p></div>
+          <div class="card"><h4><x-nw>Scenario-based</x-nw> workload estimate</h4><p>If overall support volume increased by 10–⁠30%, an indexed <x-nw>payment-ticket</x-nw> share of 47 versus a baseline of 100 would imply 0.47&nbsp;× (1.1–⁠1.3)&nbsp;= 0.52–⁠0.61 times the baseline number of <x-nw>payment-related</x-nw> tickets, or a reduction of approximately 40–⁠50%. This assumes unchanged handling time and is not a measured reduction in workload. The cited data do not verify an actual increase in total support volume.</p></div>
+          <div class="card"><h4>Limitations</h4><p>There was no control group; the comparison periods may differ in scheduled payment counts and <x-nw>support-ticket</x-nw> composition.</p></div>
         </div></div>
       </details>
       <div class="blk L">
           <h3>Breakdown by user segment</h3>
-          <p class="cap">Share of active users in each role who opened the calendar over three months.</p>
+          <p class="cap">Share of active users in each role who opened the calendar over three months</p>
           <table class="tbl t-roles">
             <thead><tr><th>Role</th><th>At least once</th><th>Twice or more</th></tr></thead>
             <tbody>
@@ -1180,7 +1193,7 @@ main p,main li,main dd{text-wrap:pretty}
       </div>
       <div class="blk L">
           <h3>How people use the calendar</h3>
-          <div class="prose"><p>Users navigate to future months in almost half of calendar sessions. Custom date ranges and issuance search are used less frequently. <x-nw>Dual-role</x-nw> users sometimes switch between obligations and receivables.</p></div>
+          <div class="prose"><p>Users navigate to future months in almost half of calendar sessions. Custom date ranges and issuance search are used less frequently. <x-nw>Dual-role</x-nw> users sometimes switch between obligations and receivables.</p></div>
       </div>
     </div>
   </section>
@@ -1198,8 +1211,8 @@ main p,main li,main dd{text-wrap:pretty}
       </div>
       <div class="blk">
         <h3>Flows and screens</h3>
-        <div class="cv scr" style="--k:0.16;--km:0.1"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow · Payments calendar</span><img class="zoom" srcset="../assets/c922d2131bd1ad.webp 1x, ../assets/2e4e6ccd901801.webp 2x" data-full="../assets/040981e06d654e.webp" style="--w:4365px;--h:1751px" alt="Figma canvas: Flow · Payments calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Entry</span><img class="zoom" srcset="../assets/0e09015c3fc8d3.webp 1x, ../assets/2c29f0e801d58a.webp 2x" data-full="../assets/3e13159d79b95f.webp" style="--w:1020px;--h:2882px" alt="Figma canvas: Mobile · Entry"></figure><figure class="cvg"><span class="cv-tag">Mobile · Calendar</span><img class="zoom" srcset="../assets/2b4e2c8aefe38a.webp 1x, ../assets/0a9428aaddc1cc.webp 2x" data-full="../assets/f504c61edf6f19.webp" style="--w:3936px;--h:3134px" alt="Figma canvas: Mobile · Calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Search &amp; filter</span><img class="zoom" srcset="../assets/c0f7105fda812b.webp 1x, ../assets/5a2e134cfa824d.webp 2x" data-full="../assets/50eb31705e9aad.webp" style="--w:3936px;--h:2526px" alt="Figma canvas: Mobile · Search &amp; filter"></figure><figure class="cvg"><span class="cv-tag">Mobile · States</span><img class="zoom" srcset="../assets/c77a61a78bf88a.webp 1x, ../assets/a58e8fd7f62165.webp 2x" data-full="../assets/5cb9b982c4cf58.webp" style="--w:4908px;--h:2706px" alt="Figma canvas: Mobile · States"></figure><figure class="cvg"><span class="cv-tag">Desktop · Calendar</span><img class="zoom" srcset="../assets/81e388f359690a.webp 1x, ../assets/8f2ecb46cc29c0.webp 2x" data-full="../assets/48d5661c3f0a9b.webp" style="--w:9360px;--h:1890px" alt="Figma canvas: Desktop · Calendar"></figure><figure class="cvg"><span class="cv-tag">Desktop · Search &amp; filter</span><img class="zoom" srcset="../assets/60619482620c53.webp 1x, ../assets/b3f5996cad6577.webp 2x" data-full="../assets/84a3cba1942ee9.webp" style="--w:3240px;--h:1316px" alt="Figma canvas: Desktop · Search &amp; filter"></figure></div></div>
-        <p class="cap">The flow, mobile screens (entry point, calendar for all three roles, search and filter, states) and desktop. Scroll the canvas sideways and click a section to open it.</p>
+        <div class="cv scr" style="--k:0.16;--km:0.1"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow · Payments calendar</span><img class="zoom" srcset="../assets/c922d2131bd1ad.webp 1x, ../assets/2e4e6ccd901801.webp 2x" data-full="../assets/040981e06d654e.webp" style="--w:4365px;--h:1751px" alt="Figma canvas: Flow · Payments calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Entry</span><img class="zoom" srcset="../assets/0e09015c3fc8d3.webp 1x, ../assets/2c29f0e801d58a.webp 2x" data-full="../assets/3e13159d79b95f.webp" style="--w:1020px;--h:2882px" alt="Figma canvas: Mobile · Entry"></figure><figure class="cvg"><span class="cv-tag">Mobile · Calendar</span><img class="zoom" srcset="../assets/2b4e2c8aefe38a.webp 1x, ../assets/0a9428aaddc1cc.webp 2x" data-full="../assets/f504c61edf6f19.webp" style="--w:3936px;--h:3134px" alt="Figma canvas: Mobile · Calendar"></figure><figure class="cvg"><span class="cv-tag">Mobile · Search &amp; filter</span><img class="zoom" srcset="../assets/c0f7105fda812b.webp 1x, ../assets/5a2e134cfa824d.webp 2x" data-full="../assets/50eb31705e9aad.webp" style="--w:3936px;--h:2526px" alt="Figma canvas: Mobile · Search &amp; filter"></figure><figure class="cvg"><span class="cv-tag">Mobile · States</span><img class="zoom" srcset="../assets/c77a61a78bf88a.webp 1x, ../assets/a58e8fd7f62165.webp 2x" data-full="../assets/5cb9b982c4cf58.webp" style="--w:4908px;--h:2706px" alt="Figma canvas: Mobile · States"></figure><figure class="cvg"><span class="cv-tag">Desktop · Calendar</span><img class="zoom" srcset="../assets/33e0914210ec0f.webp 1x, ../assets/94b8c67b481484.webp 2x" data-full="../assets/0f86760e55c38c.webp" style="--w:9360px;--h:1890px" alt="Figma canvas: Desktop · Calendar"></figure><figure class="cvg"><span class="cv-tag">Desktop · Search &amp; filter</span><img class="zoom" srcset="../assets/60619482620c53.webp 1x, ../assets/b3f5996cad6577.webp 2x" data-full="../assets/84a3cba1942ee9.webp" style="--w:3240px;--h:1316px" alt="Figma canvas: Desktop · Search &amp; filter"></figure></div></div>
+        <p class="cap">The flow, mobile screens (entry point, calendar for all three roles, search and filter, states) and desktop. Scroll the canvas sideways and click a section to open it.</p>
       </div>
       <div class="blk">
         <h3>Components and tokens</h3>
@@ -1215,14 +1228,14 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>Opportunities for future iterations</h2></div></div>
     <div class="sec-body">
       <div class="grid3 car">
-        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui push"><span class="app" aria-hidden="true">T</span><div><div class="hd"><b>Tokeon</b><span>now</span></div><p>Payment on <x-nw>Semena-1</x-nw> due in 3 days: ₽16,450.00</p></div></div></div><div class="tx"><h4>Payment reminders</h4><p>Notifications about upcoming distributions and obligations could help issuers meet deadlines and investors plan reinvestments.</p></div></div>
-        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><div><b><x-nw>Semena-1</x-nw></b><span>₽16,450.00</span></div><i class="chip ok">Completed</i></div><div class="r"><div><b><x-nw>PFB-5</x-nw></b><span>₽3,000,000.00</span></div><i class="chip wait">Delayed</i></div><div class="r"><div><b><x-nw>Salyuty-4</x-nw></b><span>₽1,000,000.00</span></div><i class="chip no">Not paid</i></div></div></div><div class="tx"><h4>Payment status</h4><p>Add “Completed,” “Delayed,” and “Not paid” states, with a link to the issuer’s notice.</p></div></div>
-        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><span><x-nw>Semena-1</x-nw></span><b>₽16,450.00</b></div><div class="r"><span><x-nw>PFB-5</x-nw></span><b>₽3,000,000.00</b></div><div class="r"><span><x-nw>Salyuty-4</x-nw></span><b>₽1,000,000.00</b></div><div class="tot"><span>Total for the period</span><b>₽4,016,450.00</b></div></div></div><div class="tx"><h4>Total for a selected period</h4><p>The first release shows amounts by issuance but no overall total. A <x-nw>follow-up</x-nw> hypothesis is to calculate total receivables or obligations for the selected period, eliminating manual addition.</p></div></div>
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui push"><span class="app" aria-hidden="true">T</span><div><div class="hd"><b>Tokeon</b><span>now</span></div><p>Payment on <x-nw>Semena-1</x-nw> due in 3 days: ₽16,450.00</p></div></div></div><div class="tx"><h4>Payment reminders</h4><p>Notifications about upcoming distributions and obligations could help issuers meet deadlines and investors plan reinvestments.</p></div></div>
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><div><b><x-nw>Semena-1</x-nw></b><span>₽16,450.00</span></div><i class="chip ok">Completed</i></div><div class="r"><div><b><x-nw>PFB-5</x-nw></b><span>₽3,000,000.00</span></div><i class="chip wait">Delayed</i></div><div class="r"><div><b><x-nw>Salyuty-4</x-nw></b><span>₽1,000,000.00</span></div><i class="chip no">Not paid</i></div></div></div><div class="tx"><h4>Payment status</h4><p>Add “Completed,” “Delayed,” and “Not paid” states, with a link to the issuer’s notice.</p></div></div>
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><span><x-nw>Semena-1</x-nw></span><b>₽16,450.00</b></div><div class="r"><span><x-nw>PFB-5</x-nw></span><b>₽3,000,000.00</b></div><div class="r"><span><x-nw>Salyuty-4</x-nw></span><b>₽1,000,000.00</b></div><div class="tot"><span>Total</span><b>₽4,016,450.00</b></div></div></div><div class="tx"><h4>Total for a selected period</h4><p>The first release shows amounts by issuance but no overall total. A <x-nw>follow-up</x-nw> hypothesis is to calculate total receivables or obligations for the selected period, eliminating manual addition.</p></div></div>
       </div>
       <div class="blk"><h3>Open questions</h3><div class="rows">
-          <div class="row"><h4>Remaining support issues</h4><p>Ticket share decreased, but we have not yet analyzed how the composition of <x-nw>payment-related</x-nw> questions changed after launch.</p></div>
-          <div class="row"><h4>Replacing Excel for issuers</h4><p>Prototype tests showed that users could locate obligations, but we did not measure adoption as a spreadsheet replacement or fewer missed account <x-nw>top-ups</x-nw> after launch. Investigate whether finance teams need an exportable schedule.</p></div>
-          <div class="row"><h4>Changes in annual CSI feedback</h4><p>Compare topic distribution before and after launch to see whether <x-nw>payment-related</x-nw> concerns declined. Review requests about payment statuses and period totals to prioritize <x-nw>follow-up</x-nw> improvements.</p></div>
+          <div class="row"><h4>Remaining support issues</h4><p>Ticket share decreased, but we have not yet analyzed how the composition of <x-nw>payment-related</x-nw> questions changed after launch.</p></div>
+          <div class="row"><h4>Replacing Excel for issuers</h4><p>Prototype tests showed that users could locate obligations, but we did not measure adoption as a spreadsheet replacement or fewer missed account <x-nw>top-ups</x-nw> after launch. Investigate whether finance teams need an exportable schedule.</p></div>
+          <div class="row"><h4>Changes in annual CSI feedback</h4><p>Compare topic distribution before and after launch to see whether <x-nw>payment-related</x-nw> concerns declined. Review requests about payment statuses and period totals to prioritize <x-nw>follow-up</x-nw> improvements.</p></div>
         </div></div>
     </div>
   </section>
@@ -1232,22 +1245,22 @@ main p,main li,main dd{text-wrap:pretty}
     <div class="sec-side"><div class="stick"><h2>Reflection</h2></div></div>
     <div class="sec-body">
       <div class="grid2">
-        <div class="card"><h4>Tag support tickets from the outset</h4><p>I classified question types manually. Capturing the topic on each ticket would make pre- and <x-nw>post-launch</x-nw> comparisons more accurate and less <x-nw>labor-intensive</x-nw>.</p></div>
-        <div class="card"><h4>Test <x-nw>dual-role</x-nw> workflows separately</h4><p>In the first round, two of three participants confused receivables and obligations. <x-nw>Post-launch</x-nw> calendar reach was lower for this segment than for others, but the underlying reasons still require investigation.</p></div>
+        <div class="card"><h4>Tag support tickets from the outset</h4><p>I classified question types manually. Capturing the topic on each ticket would make pre- and <x-nw>post-launch</x-nw> comparisons more accurate and less <x-nw>labor-intensive</x-nw>.</p></div>
+        <div class="card"><h4>Test <x-nw>dual-role</x-nw> workflows separately</h4><p>In the first round, two of three participants confused receivables and obligations. <x-nw>Post-launch</x-nw> calendar reach was lower for this segment than for others, but the underlying reasons still require investigation.</p></div>
       </div>
     </div>
   </section>
   </main>
 
-  <a class="next" href="orderbook.html"><div><p class="kicker">Next case study</p><h2>Order Book</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <footer><span>Eleonora, Senior Product Designer</span><nav class="fl" aria-label="Footer"><a href="index.html#cases">All case studies</a><a href="index.html#about">About</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
+  <a class="next" href="orderbook.html"><div><p class="kicker">Next case study</p><h2>Order Book</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <footer><span>© 2026 Eleonora, Senior Product Designer</span><nav class="fl" aria-label="Footer"><a href="index.html#cases">Case studies</a><a href="index.html#about">About</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
 </div>
 
 <nav class="fnav on" aria-label="Case sections"><div class="fnav-list"><div class="mode sm" data-m="short" role="group" aria-label="Case version"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="short" aria-pressed="true">Summary<small data-time="short"></small></button><button type="button" data-mode="long" aria-pressed="false">Full<small data-time="long"></small></button></div><div data-toc></div></div><button class="fnav-btn" type="button" aria-expanded="false"><svg class="fnav-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,.16)"/><circle class="rp" cx="10" cy="10" r="8" stroke="#C9C4F5" stroke-linecap="round" transform="rotate(-90 10 10)" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="cur">Sections</span><span class="cnt"></span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span></button></nav>
 
 <button class="totop" type="button"><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="roll" aria-hidden="true"><span>Back to top</span><span>Back to top</span></span><span class="sr">Back to top</span></button>
 <div class="cursor" aria-hidden="true"><span>Zoom in</span></div>
-<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="lb-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Click to zoom in. Press Esc to close</p></div>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="lb-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Click to zoom in. Press Esc to close</p></div>
 
 <script>
 (function(){
