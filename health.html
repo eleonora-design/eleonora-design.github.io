@@ -806,6 +806,30 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .cvline{display:flex;gap:32px;align-items:flex-start}
 .cvg.cmp img{box-shadow:none;outline:1.5px dashed #9747FF;outline-offset:0;border-radius:4px}
 .cvg.cmp .cv-tag{display:inline-flex;align-items:center;gap:6px;color:#9747FF}
+
+/* ---------- Мобильная доводка ---------- */
+/* Касание на телефоне не залипает в hover: стрелки не дергаются при прокрутке */
+@media (hover:none){.next:hover .arr,.back:hover svg,.totop:hover .roll span{transform:none}.next:hover{border-color:var(--line)}.totop:hover{background:rgba(32,32,35,.86);color:var(--text);border-color:var(--line-strong)}}
+.totop svg :is(path){vector-effect:non-scaling-stroke;stroke-width:1.75px}
+/* Макет роли: высота задается и в Safari без aspect-ratio */
+.stack img{top:0;left:0;right:0;bottom:0}
+/* Интервью: линия только между двумя блоками */
+.qa dl div:first-child{border-top:0;padding-top:0}
+/* Карусели: мягкая привязка, чтобы iOS не перескакивал на последнюю карточку */
+.car,.t-comp tbody{scroll-snap-type:x proximity}
+@media (max-width:760px){
+  .fnav,.totop{bottom:12px}
+  .stack{aspect-ratio:auto}.stack::before{content:"";display:block;padding-top:75%}
+  footer{flex-direction:column-reverse;align-items:flex-start;gap:24px;padding:32px 0 40px}
+  footer .fl{gap:20px;font-size:15px}
+  /* Структура файла: панели рядом, листаются вбок, списки обрезаны с растворением */
+  .fui{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  .fui::-webkit-scrollbar{display:none}
+  .fui-p{flex:0 0 80%;scroll-snap-align:start}
+  .fui-p ul{max-height:280px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+  /* Холсты с экранами: все секции одной высоты, без пустого серого */
+  .cv.scr .cvg img{width:auto!important;height:220px!important}
+}
 </style>
 <link rel="alternate" hreflang="ru" href="health.html">
 <link rel="alternate" hreflang="en" href="en/health.html">
@@ -945,7 +969,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Флоу</h3>
-        <div class="cv" style="--k:0.22;--km:0.14"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow 1 · Happy path</span><img class="zoom" srcset="assets/a56c1304081e79.webp 1x, assets/f4a31055b64de8.webp 2x" data-full="assets/30f44147e6467d.webp" style="--w:3744px;--h:3213px" alt="Холст Figma: Flow 1 · Happy path"></figure><figure class="cvg"><span class="cv-tag">Flow 2 · Flows</span><img class="zoom" srcset="assets/2618c3434d1654.webp 1x, assets/a6dd9b6d42af23.webp 2x" data-full="assets/e29f8852a9ad93.webp" style="--w:4407px;--h:2720px" alt="Холст Figma: Flow 2 · Flows"></figure><figure class="cvg"><span class="cv-tag">Flow 3 · Corner cases</span><img class="zoom" srcset="assets/894e5127310c72.webp 1x, assets/f100e93e0863a3.webp 2x" data-full="assets/676e7e41f6b1b3.webp" style="--w:1449px;--h:2593px" alt="Холст Figma: Flow 3 · Corner cases"></figure></div></div>
+        <div class="cv scr" style="--k:0.22;--km:0.14"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow 1 · Happy path</span><img class="zoom" srcset="assets/a56c1304081e79.webp 1x, assets/f4a31055b64de8.webp 2x" data-full="assets/30f44147e6467d.webp" style="--w:3744px;--h:3213px" alt="Холст Figma: Flow 1 · Happy path"></figure><figure class="cvg"><span class="cv-tag">Flow 2 · Flows</span><img class="zoom" srcset="assets/2618c3434d1654.webp 1x, assets/a6dd9b6d42af23.webp 2x" data-full="assets/e29f8852a9ad93.webp" style="--w:4407px;--h:2720px" alt="Холст Figma: Flow 2 · Flows"></figure><figure class="cvg"><span class="cv-tag">Flow 3 · Corner cases</span><img class="zoom" srcset="assets/894e5127310c72.webp 1x, assets/f100e93e0863a3.webp 2x" data-full="assets/676e7e41f6b1b3.webp" style="--w:1449px;--h:2593px" alt="Холст Figma: Flow 3 · Corner cases"></figure></div></div>
       </div>
       <div class="blk">
         <h3>Компоненты</h3>
@@ -1345,12 +1369,12 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 
   /* Лайтбокс */
   var lb=document.querySelector('.lb'),li=lb.querySelector('img'),z=false,dx=0,dy=0,sx=0,sy=0,drag=false,moved=false,fitS=1;
-  function layout(){var W=innerWidth,H=innerHeight,nw=li.naturalWidth,nh=li.naturalHeight;fitS=Math.min((W-96)/nw,(H-120)/nh,1);
+  function layout(){var W=innerWidth,H=innerHeight,nw=li.naturalWidth,nh=li.naturalHeight;fitS=W<=760?Math.min(W/nw,(H-112)/nh):Math.min((W-96)/nw,(H-120)/nh,1);
     var s=z?Math.max(1,fitS*2.2):fitS; li.style.width=nw+'px';li.style.height=nh+'px'; if(!z){dx=0;dy=0}
     var mx=Math.max(0,(nw*s-W)/2+48),my=Math.max(0,(nh*s-H)/2+48); dx=Math.max(-mx,Math.min(mx,dx)); dy=Math.max(-my,Math.min(my,dy));
     li.style.transform='translate('+(-nw*s/2+dx)+'px,'+(-nh*s/2+dy)+'px) scale('+s+')';
     /* углы у всех картинок скруглены одинаково на экране; у составных макетов радиус концентричен экранам внутри */
-    li.style.borderRadius=(lb.classList.contains('cmp')?0:24/s)+'px'}
+    li.style.borderRadius=(lb.classList.contains('cmp')||innerWidth<=760?0:24/s)+'px'}
   function open(src,alt,lilac,cmp){lb.classList.toggle('lilac',!!lilac);lb.classList.toggle('cmp',!!cmp);li.src=src;li.alt=alt||'';z=false;lb.classList.add('on');lb.classList.remove('zoomed');document.documentElement.style.overflow='hidden';
     (li.decode?li.decode():Promise.resolve()).then(layout).catch(layout); lb.querySelector('.lb-close').focus()}
   function close(){lb.classList.remove('on');document.documentElement.style.overflow=''}
@@ -1370,10 +1394,10 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   /* Навигация и «Наверх»: при прокрутке вниз уходят, при прокрутке вверх возвращаются. «Наверх» только ниже первого экрана */
   (function(){var fn=document.querySelector('.fnav'),tb=document.querySelector('.totop'),lastY=scrollY,up=false;
     function upd(){var y=scrollY,dy=y-lastY;if(Math.abs(dy)<6&&y>0)return;up=dy<0;lastY=y;
-      document.body.classList.toggle('bars-away',!up&&y>160&&!fn.classList.contains('open'));
+      document.body.classList.toggle('bars-away',!(up&&y>innerHeight*.6)&&!fn.classList.contains('open'));
       var end=document.querySelector('.next').getBoundingClientRect().top<=innerHeight*.9;
       tb.classList.toggle('on',up&&y>innerHeight*1.2&&!end)}
-    addEventListener('scroll',upd,{passive:true})})();
+    document.body.classList.add('bars-away');addEventListener('scroll',upd,{passive:true})})();
 
   /* Карусели на узком экране листаются и мышью: перетаскиванием */
   document.querySelectorAll('.car,.t-comp tbody').forEach(function(c){var down=false,sx=0,sl=0,moved=false;
@@ -1412,6 +1436,11 @@ var n=rows();if(n<2)return;var lo=0,hi=full;for(var i=0;i<14;i++){var m=(lo+hi)/
 var cs=[].slice.call(document.querySelectorAll('.chips')),t;function all(){clearTimeout(t);t=setTimeout(function(){cs.forEach(bal)},60)}
 if(window.ResizeObserver){var ro=new ResizeObserver(all);cs.forEach(function(c){ro.observe(c.parentElement);[].forEach.call(c.children,function(x){ro.observe(x)})})}
 addEventListener('resize',all);if(document.fonts){document.fonts.ready.then(all);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',all)}addEventListener('load',all);all()})();
+</script>
+<script>
+/* Карусели всегда начинаются с первой карточки: после загрузки и после смены версии кейса */
+(function(){function r(){[].forEach.call(document.querySelectorAll('.car'),function(c){c.scrollLeft=0})}
+addEventListener('load',function(){setTimeout(r,60)});[].forEach.call(document.querySelectorAll('.mode button,.xbtn'),function(b){b.addEventListener('click',function(){setTimeout(r,80);setTimeout(r,400)})})})();
 </script>
 </body>
 </html>
