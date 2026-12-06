@@ -793,12 +793,18 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 .st.ok svg,.opt.yes .ic svg{transform:translate(-.5px,.5px)}
 /* Состав команды: чипы раскладываются ровными рядами, без одного чипа на последней строке (см. скрипт balanceChips) */
 .chips{max-width:100%}
+.chips span{white-space:nowrap}
 .more summary svg{width:18px;height:18px}
 @media (max-width:760px){.chips span{font-size:14px;padding:8px 12px}}
 /* Подвал: те же переходы, что в шапке */
 footer .fl{display:flex;gap:24px}
 footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var(--text)}
 
+
+/* Компоненты на холсте, как в Figma: наборы с фиолетовой пунктирной рамкой */
+.cvcol{display:flex;flex-direction:column;gap:28px;flex:none}
+.cvg.cmp img{box-shadow:none;outline:1.5px dashed #9747FF;outline-offset:0;border-radius:4px}
+.cvg.cmp .cv-tag{display:inline-flex;align-items:center;gap:6px;color:#9747FF}
 </style>
 <link rel="alternate" hreflang="ru" href="../health.html">
 <link rel="alternate" hreflang="en" href="health.html">
@@ -942,11 +948,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Components</h3>
-        <div class="cstack">
-          <div class="cset"><p class="cset-h"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Card · Alert</p><figure class="cset-b"><img class="zoom" srcset="../assets/ad75eb71de4aa0.webp 420w, ../assets/beafb01f1a25f1.webp 580w, ../assets/957bb6c7b88436.webp 820w, ../assets/9e3025727614e0.webp 1150w, ../assets/6d6309ccca3560.webp 3849w" sizes="(max-width:760px) 100vw, 50vw" style="--w:1925px" alt="Card · Alert component"></figure><p class="cset-p">Kind: Urgent, <x-nw>Check-in</x-nw>, Watching, Not well, Pair</p></div>
-          <div class="cset"><p class="cset-h"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Card · Person</p><figure class="cset-b"><img class="zoom" srcset="../assets/4865bd9de82987.webp 420w, ../assets/aac8a5269074b5.webp 580w, ../assets/13d69caf6008a2.webp 820w, ../assets/f61456717c31f8.webp 1150w, ../assets/ec646432a467ff.webp 2309w" sizes="(max-width:760px) 100vw, 50vw" style="--w:1155px" alt="Card · Person component"></figure><p class="cset-p">Status: Steady, Attention, Urgent, Learning, No data, Not connected</p></div>
-          <div class="cset"><p class="cset-h"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Metric tile</p><figure class="cset-b"><img class="zoom" srcset="../assets/edae33275b9446.webp 420w, ../assets/19e3396e6f0bf5.webp 580w, ../assets/d11c92dd4fa6c9.webp 820w, ../assets/7df635a99b5434.webp 1150w, ../assets/7ddc2e01910385.webp 2418w" sizes="(max-width:760px) 100vw, 50vw" style="--w:1209px" alt="Metric tile component"></figure><p class="cset-p">Kind: Heart rate, Sleep, Steps · State: Default, Attention, Alert, Urgent, Stale, Learning</p></div>
-        </div>
+        <div class="cv" style="--k:0.5;--km:0.3"><div class="cv-row"><div class="cvcol"><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Card · Alert</span><img class="zoom" srcset="../assets/eddeb0952360bf.webp 1x, ../assets/5f35b44fca09f2.webp 2x" data-full="../assets/6d6309ccca3560.webp" style="--w:1925px;--h:196px" alt="Card · Alert component"></figure><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Card · Person</span><img class="zoom" srcset="../assets/642b27daba91b1.webp 1x, ../assets/834daa4d429f76.webp 2x" data-full="../assets/ec646432a467ff.webp" style="--w:1155px;--h:448px" alt="Card · Person component"></figure></div><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Metric tile</span><img class="zoom" srcset="../assets/48055e977797b4.webp 1x, ../assets/4f99a57a883be6.webp 2x" data-full="../assets/7ddc2e01910385.webp" style="--w:1209px;--h:659px" alt="Metric tile component"></figure></div></div>
       </div>
     </div>
   </section>
@@ -1296,11 +1298,11 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   links.forEach(function(a){a.addEventListener('click',function(){fnav.classList.remove('open');fbtn.setAttribute('aria-expanded','false')})});
   addEventListener('keydown',function(e){if(e.key==='Escape')fnav.classList.remove('open')});
   document.addEventListener('click',function(e){if(!fnav.contains(e.target))fnav.classList.remove('open')});
-  /* Время чтения по методике Medium: текст ~200 слов в минуту (на английском ~230), картинка 12 с, каждая следующая на 1 с меньше, но не меньше 3 с, таблица 20 с */
+  /* Время чтения для плотного профессионального текста: ~160 слов в минуту (на английском ~180), картинка 15 с, каждая следующая на 1 с меньше, но не меньше 5 с, таблица 30 с */
   function words(nodes){var w=0,n=0,t=0;nodes.forEach(function(x){var c=x.cloneNode(true);c.querySelectorAll('details .more-in,.xbar').forEach(function(y){y.remove()});
     w+=(c.textContent.match(/[A-Za-zА-Яа-яЁё0-9]+/g)||[]).length;n+=c.querySelectorAll('img').length;t+=c.querySelectorAll('table').length});
-    var s=0;for(var i=0;i<n;i++)s+=Math.max(3,12-i);var wpm=document.documentElement.lang=='en'?230:200;
-    return Math.max(1,Math.round(w/wpm+s/60+t/3))}
+    var s=0;for(var i=0;i<n;i++)s+=Math.max(5,15-i);var wpm=document.documentElement.lang=='en'?180:160;
+    return Math.max(1,Math.round(w/wpm+s/60+t/2))}
   function minutes(short){var c=main.cloneNode(true); if(short) c.querySelectorAll('.L').forEach(function(n){n.remove()}); return words([c])}
   var T={short:minutes(true),long:minutes(false)};
       document.querySelectorAll('[data-time]').forEach(function(s){s.textContent=T[s.dataset.time]+' min'});
@@ -1402,11 +1404,13 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 })();
 </script>
 <script>
-/* balanceChips: как text-wrap:balance, только для чипов. Сужаем контейнер, пока число рядов не меняется: ряды выходят ровными */
-(function(){function bal(c){c.style.maxWidth='';var full=c.getBoundingClientRect().width;function rows(){var t={};[].forEach.call(c.children,function(x){t[Math.round(x.offsetTop)]=1});return Object.keys(t).length}
-var n=rows();if(n<2)return;var lo=0,hi=full;for(var i=0;i<12;i++){var m=(lo+hi)/2;c.style.maxWidth=m+'px';if(rows()>n)lo=m;else hi=m}c.style.maxWidth=Math.ceil(hi)+1+'px'}
-function all(){[].forEach.call(document.querySelectorAll('.chips'),bal)}
-var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(all,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventListener('load',all);all()})();
+/* balanceChips: как text-wrap:balance, только для чипов. Сужаем контейнер, пока число рядов не меняется: ряды выходят ровными.
+   Пересчитываем, когда чипы меняют размер: подгрузился шрифт, открыли подробную версию, повернули экран */
+(function(){function bal(c){if(!c.offsetWidth)return;c.style.maxWidth='';var full=c.getBoundingClientRect().width;function rows(){var t={};[].forEach.call(c.children,function(x){t[Math.round(x.offsetTop)]=1});return Object.keys(t).length}
+var n=rows();if(n<2)return;var lo=0,hi=full;for(var i=0;i<14;i++){var m=(lo+hi)/2;c.style.maxWidth=m+'px';if(rows()>n)lo=m;else hi=m}c.style.maxWidth=Math.ceil(hi)+4+'px';if(rows()>n)c.style.maxWidth=''}
+var cs=[].slice.call(document.querySelectorAll('.chips')),t;function all(){clearTimeout(t);t=setTimeout(function(){cs.forEach(bal)},60)}
+if(window.ResizeObserver){var ro=new ResizeObserver(all);cs.forEach(function(c){ro.observe(c.parentElement);[].forEach.call(c.children,function(x){ro.observe(x)})})}
+addEventListener('resize',all);if(document.fonts){document.fonts.ready.then(all);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',all)}addEventListener('load',all);all()})();
 </script>
 </body>
 </html>
