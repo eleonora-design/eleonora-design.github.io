@@ -21,9 +21,9 @@
   .card,.vs,.mlist,.fui,.cv,.cset-b,.stat,.method,.story,.opt,.hyp,.obs,.rbtn,.nda,.ix,.metrics,.scene,.shot,.stack,.media:not(.cmp),.totop,.fig img,.concept,details.more,.next,.xbtn,.cover-media .case-stage{corner-shape:superellipse(1.5)}
 }
 :root{--r-card:20px;--r-sm:16px;
-  --bg:#000000; --tile:#141414; --tile-2:#1D1D1D; --line:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.14);
+  --bg:#121212; --tile:#1C1C1C; --tile-2:#252525; --line:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.14);
   --text:#F5F5F5; --body:#A3A3A3; --muted:#888888;
-  --primary:#F5F5F5; --on-primary:#000000;
+  --primary:#F5F5F5; --on-primary:#121212;
   --case:#D4F2E8; --case-ink:#9FE3C8; --ink:#0F3326; --ink-2:#3D6B5A;
   --sans:'Onest','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --page-x:clamp(16px,3vw,40px); --gap:16px;
@@ -79,7 +79,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;height:
 .mode button{position:relative;z-index:1;flex:none;display:flex;align-items:baseline;justify-content:center;gap:8px;height:48px;line-height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:500;color:var(--body);white-space:nowrap;transition:color .25s}
 .mode button small{font-size:14px;font-weight:400;color:var(--muted);transition:color .25s}
 .mode button[aria-pressed="true"]{color:var(--on-primary)}
-.mode button[aria-pressed="true"] small{color:rgba(0,0,0,.55)}
+.mode button[aria-pressed="true"] small{color:rgba(18,18,18,.55)}
 /* Ползунок по ширине активной кнопки: поля у текста одинаковые с обеих сторон */
 .mode .thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--primary);transition:transform .35s cubic-bezier(.3,.9,.3,1),width .35s cubic-bezier(.3,.9,.3,1)}
 .mode.sm{display:flex;width:100%;margin-bottom:8px;background:rgba(255,255,255,.05);border-color:transparent}
@@ -92,13 +92,13 @@ header.top{display:flex;justify-content:space-between;align-items:center;height:
 .fnav.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 /* Навигация и «Наверх» уходят вниз одинаково, пока листаешь вниз, и возвращаются при прокрутке вверх */
 body.bars-away .fnav.on{opacity:0;transform:translate(-50%,calc(100% + 40px));pointer-events:none}
-.fnav-btn{display:flex;align-items:center;gap:14px;height:52px;padding:0 10px 0 22px;border-radius:999px;background:rgba(30,30,30,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:15px;font-weight:500;white-space:nowrap}
+.fnav-btn{display:flex;align-items:center;gap:14px;height:52px;padding:0 10px 0 22px;border-radius:999px;background:rgba(38,38,38,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:15px;font-weight:500;white-space:nowrap}
 .fnav-btn .cnt{font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
 .fnav-btn .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:transform .3s}
 .fnav.open .fnav-btn .ic{transform:rotate(180deg)}
 .fnav-ring{width:18px;height:18px;flex:none}
 .fnav-ring circle{fill:none;stroke-width:2.5}
-.fnav-list{position:absolute;left:50%;bottom:64px;transform:translate(-50%,8px);width:320px;max-height:min(64vh,520px);overflow:hidden;display:flex;flex-direction:column;padding:8px;border-radius:20px;background:rgba(30,30,30,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.fnav-list{position:absolute;left:50%;bottom:64px;transform:translate(-50%,8px);width:320px;max-height:min(64vh,520px);overflow:hidden;display:flex;flex-direction:column;padding:8px;border-radius:20px;background:rgba(38,38,38,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .fnav.open .fnav-list{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .fnav-list [data-toc]{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 .fnav-list [data-toc]::-webkit-scrollbar{display:none}
@@ -296,7 +296,7 @@ details.more[open] summary svg{transform:rotate(180deg)}
 .sws{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 /* Оба состояния 51×31, как в iOS. Выключенный трек светлее, чтобы его край читался так же четко, как у включенного */
 .tg{width:51px;height:31px;border-radius:999px;background:#4A4A4A;position:relative;flex:none}
-.tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#FFF;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#F5F5F5;box-shadow:0 2px 4px rgba(0,0,0,.25)}
 .tg.on{background:#FF6A2B}.tg.on::after{left:22px}
 
 /* Гипотезы: каждая карточка верстается сама по себе, карточки одной высоты */
@@ -322,7 +322,7 @@ details.more[open] summary svg{transform:rotate(180deg)}
 /* Концепт карточкой, как гипотезы развития: макет сверху во всю ширину, текст внутри. Карточки одной высоты, поэтому низ ряда ровный */
 .concept{display:flex;flex-direction:column;gap:12px;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;padding:0 0 28px}
 .concept > :not(.cimg){padding:0 28px}
-.concept .cimg{border-radius:0;overflow:hidden;background:#FFF;margin-bottom:12px}
+.concept .cimg{border-radius:0;overflow:hidden;background:#F5F5F5;margin-bottom:12px}
 .concept .cimg img{width:100%;height:auto}
 .concept p{font-size:17px;line-height:1.55;color:var(--body);text-wrap:pretty}
 
@@ -353,17 +353,17 @@ details.more[open] summary svg{transform:rotate(180deg)}
 .idea .ui{height:220px;margin:0;border-radius:0;background:var(--case);display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
 .idea .ui::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(236,251,245,.8),transparent 75%)}
 .idea .tx{padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px}
-.mui{position:relative;width:100%;max-width:300px;background:#FFF;border-radius:16px;box-shadow:0 1px 2px rgba(15,51,38,.06),0 12px 28px -8px rgba(15,51,38,.22);color:#1A1A1A;font-size:13px;line-height:1.35}
+.mui{position:relative;width:100%;max-width:300px;background:#F5F5F5;border-radius:16px;box-shadow:0 1px 2px rgba(15,51,38,.06),0 12px 28px -8px rgba(15,51,38,.22);color:#222222;font-size:13px;line-height:1.35}
 .mui.push{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.92)}
-.mui .app{width:36px;height:36px;border-radius:8px;background:#FF6724;display:grid;place-items:center;color:#FFF;font-weight:700;font-size:16px}
+.mui .app{width:36px;height:36px;border-radius:8px;background:#FF6724;display:grid;place-items:center;color:#F5F5F5;font-weight:700;font-size:16px}
 .mui .hd{display:flex;justify-content:space-between;color:#707070;font-size:12px}
-.mui .hd b{color:#1A1A1A;font-weight:600;font-size:13px}
+.mui .hd b{color:#222222;font-weight:600;font-size:13px}
 .mui.list{padding:6px 14px}
 .mui .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #EFEFF2}
 .mui .r:last-child{border-bottom:0}
 .mui .r span{color:#707070;font-size:12px;display:block}
 .mui .r b{font-weight:500}
-.mui p,.mui b{color:#1A1A1A}.mui p{font-size:13px;line-height:1.4}
+.mui p,.mui b{color:#222222}.mui p{font-size:13px;line-height:1.4}
 .mui .r span,.mui .tot span{color:#707070}
 .chip{font-style:normal;font-size:11.5px;font-weight:500;padding:4px 8px;border-radius:999px;white-space:nowrap}
 .chip.ok{background:#E3F5E8;color:#1F7A3A}.chip.wait{background:#FFF1E0;color:#B25A00}.chip.no{background:#FDE7E7;color:#B42318}
@@ -407,7 +407,7 @@ main.reveal .L{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 footer{display:flex;justify-content:space-between;align-items:center;padding:48px 0 64px;font-size:14px;color:var(--muted)}
 
 /* Наверх: такая же стеклянная капсула, как навигация, на одной с ней линии. Без стрелки: при наведении слово уезжает вверх */
-.totop{position:fixed;right:var(--page-x);bottom:24px;z-index:55;height:52px;padding:0 22px;border-radius:999px;background:rgba(30,30,30,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);color:var(--text);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(calc(100% + 40px));pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
+.totop{position:fixed;right:var(--page-x);bottom:24px;z-index:55;height:52px;padding:0 22px;border-radius:999px;background:rgba(38,38,38,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);color:var(--text);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(calc(100% + 40px));pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
 .totop .arr{display:none}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
@@ -423,7 +423,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 .cursor.on{opacity:1}
 .cursor.link{width:44px;height:44px;margin:-22px 0 0 -22px}
 /* На светлых макетах круг темный, иначе он сливается с фоном картинки */
-.cursor.view{width:112px;height:112px;margin:-56px 0 0 -56px;mix-blend-mode:normal;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cursor.view{width:112px;height:112px;margin:-56px 0 0 -56px;mix-blend-mode:normal;background:rgba(18,18,18,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .cursor span{font-size:14px;font-weight:600;color:var(--text);opacity:0;transition:opacity .2s;white-space:nowrap}
 .cursor.view span{opacity:1}
 @media (hover:hover) and (pointer:fine){ html.has-cursor,html.has-cursor *{cursor:none!important} }
@@ -433,7 +433,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 .lb img{position:absolute;left:50%;top:50%;max-width:none;corner-shape:superellipse(1.5);transform-origin:0 0;user-select:none;-webkit-user-drag:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .lb.lilac img{background:#D4F2E8;padding:56px;box-sizing:content-box}
 .lb.zoomed{cursor:grab}.lb.drag{cursor:grabbing}.lb.drag img{transition:none}
-.lb-close{position:absolute;right:24px;top:24px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;z-index:2;cursor:pointer}
+.lb-close{position:absolute;right:24px;top:24px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);color:#F5F5F5;display:grid;place-items:center;z-index:2;cursor:pointer}
 .lb-close:hover{background:rgba(255,255,255,.18)}
 .lb-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:14px;color:rgba(255,255,255,.6);z-index:2;pointer-events:none}
 
@@ -497,17 +497,17 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 .fui{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#2C2C2C;border:1px solid rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden;font-family:Inter,system-ui,sans-serif}
 .fui-p{padding:16px 0 18px;min-width:0}
 .fui-p + .fui-p{border-left:1px solid rgba(255,255,255,.08)}
-.fui-h{font-size:12px;font-weight:600;color:#FFFFFF;padding:0 16px 10px}
+.fui-h{font-size:12px;font-weight:600;color:#F5F5F5;padding:0 16px 10px}
 .fui ul{list-style:none;margin:0;padding:0 8px}
 .fui li{display:flex;align-items:center;gap:8px;height:28px;padding:0 8px;border-radius:4px;font-size:12px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden}
 .fui li span{overflow:hidden;text-overflow:ellipsis}
 .fui-pages li.h{color:rgba(255,255,255,.45)}
 .fui-pages li.gap{height:10px}
-.fui li.sel{background:#0C8CE9;color:#FFFFFF}
+.fui li.sel{background:#0C8CE9;color:#F5F5F5}
 .fui-layers li{padding-left:calc(8px + var(--d) * 16px)}
 .fui-layers li svg{flex:none;color:rgba(255,255,255,.55)}
 .fui-layers li.i{color:#C4A1FF}.fui-layers li.i svg{color:#C4A1FF}
-.fui-layers li.sel,.fui-layers li.sel svg{background:#7B61FF;color:#FFFFFF}
+.fui-layers li.sel,.fui-layers li.sel svg{background:#7B61FF;color:#F5F5F5}
 /* Холст: листается вбок, масштаб общий для секций одной страницы */
 .cv{background:#D6D6DA;border-radius:var(--r);overflow:hidden;position:relative}
 .cv-row{display:flex;gap:32px;align-items:flex-start;overflow-x:auto;padding:24px 28px 28px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
@@ -515,7 +515,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 .cv-row.drag{cursor:grabbing;user-select:none}
 .cvg{flex:none;display:flex;flex-direction:column;gap:10px;margin:0}
 .cvg img{display:block;box-shadow:0 0 0 1px rgba(0,0,0,.14);width:calc(var(--k) * var(--w));height:calc(var(--k) * var(--h));max-width:none;border-radius:4px;-webkit-user-drag:none}
-.cv-tag{align-self:flex-start;font-size:13px;line-height:1;font-weight:500;color:#1E1E1E;background:#FFFFFF;border-radius:8px;padding:7px 10px;font-family:Inter,system-ui,sans-serif}
+.cv-tag{align-self:flex-start;font-size:13px;line-height:1;font-weight:500;color:#1E1E1E;background:#F5F5F5;border-radius:8px;padding:7px 10px;font-family:Inter,system-ui,sans-serif}
 .cv::after{content:"";position:absolute;top:0;right:0;bottom:0;width:48px;background:linear-gradient(90deg,rgba(214,214,218,0),#D6D6DA);pointer-events:none}
 /* Компоненты: набор вариантов в пунктирной рамке, как в Figma */
 .cset{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -809,7 +809,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 
 /* ---------- Мобильная доводка ---------- */
 /* Касание на телефоне не залипает в hover: стрелки не дергаются при прокрутке */
-@media (hover:none){.next:hover .arr,.back:hover svg,.totop:hover .roll span{transform:none}.next:hover{border-color:var(--line)}.totop:hover{background:rgba(30,30,30,.86);color:var(--text);border-color:var(--line-strong)}}
+@media (hover:none){.next:hover .arr,.back:hover svg,.totop:hover .roll span{transform:none}.next:hover{border-color:var(--line)}.totop:hover{background:rgba(38,38,38,.86);color:var(--text);border-color:var(--line-strong)}}
 .totop svg :is(path){vector-effect:non-scaling-stroke;stroke-width:1.75px}
 /* Макет роли: высота задается и в Safari без aspect-ratio */
 .stack img{top:0;left:0;right:0;bottom:0}
@@ -844,16 +844,14 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 :is(.st.bad,.opt.no .ic) svg :is(path,polyline){stroke-width:1.75px}
 
 /* ---------- Финальная чистка ---------- */
-/* Без линий над заголовками и подписями: группы разделяем отступом */
-.rows{border-top:0}
-.rows .row{border-bottom:0}.rows .row:first-child{padding-top:0}
-.mlist > div + div{border-top:0}
+/* Линия над первым элементом списка не нужна: список начинается сразу после заголовка. Разделители между элементами остаются */
+.rows{border-top:0}.rows .row:first-child{padding-top:0}
 .tok{border-top:0}
-.ix-foot{border-top:0}
-@media (max-width:760px){.hn{border-top:0}.t-comp td:nth-child(3){border-top:0!important}.t-met td + td + td{border-top:0!important;padding-top:0!important}.metric + .metric{border-top:0}.fui-p + .fui-p{border-top:0}}
+@media (max-width:760px){.fui-p + .fui-p{border-top:0}}
 /* Оптическое выравнивание по замеру центра масс глифа в кружке */
 .st.ok svg,.opt.yes .ic svg{transform:translateX(-.5px)}
 .opt.no .ic svg{transform:translateX(-.5px)}
+.opt .ic{margin-top:-1px}
 </style>
 <link rel="alternate" hreflang="ru" href="../health.html">
 <link rel="alternate" hreflang="en" href="health.html">
