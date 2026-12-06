@@ -824,6 +824,18 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .st.ok svg,.opt.yes .ic svg{transform:translateX(-.5px)}
 .opt.no .ic svg{transform:translateX(-.5px)}
 .opt .ic{margin-top:-1px}
+
+/* Блоки внутри карточки гипотезы разделены линией, как в интервью */
+.hyp > p + p{padding-top:24px;border-top:1px solid var(--line)}
+/* Пояснение к названию метрики в той же строке */
+.t-met td:first-child small{display:inline;margin:0 0 0 6px}
+@media (max-width:760px){.t-comp td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
+
+/* Хвост ленты: последний элемент не уходит под градиент края */
+.cv-row::after{content:"";flex:none;width:1px}
+
+/* Ровнее правый край абзацев: браузер избегает коротких строк */
+main p,main li,main dd{text-wrap:pretty}
 </style>
 <link rel="alternate" hreflang="ru" href="../orderbook.html">
 <link rel="alternate" hreflang="en" href="orderbook.html">
@@ -842,7 +854,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <p class="kicker">Tokeon, an investment platform within the PSB banking ecosystem</p>
     <h1>Order Book</h1>
     <div class="cover-meta">
-      <p class="lead">Investors couldn’t tell whether they were buying or selling. I identified the risks of an <x-nw>already-approved</x-nw> <x-nw>auto-matching</x-nw> plan and initiated a review. The order book that shipped follows a market model, so side, quantity and total are clear before confirmation.</p>
+      <p class="lead">Investors couldn’t tell whether they were buying or selling. I identified the risks of an <x-nw>already-approved</x-nw> <x-nw>auto-matching</x-nw> plan and initiated a review. The order book that shipped follows a market model, so side, quantity and total are clear before confirmation.</p>
       <div class="meta-r">
         <dl class="facts">
           <div><dt>Year</dt><dd>2025</dd></div>
@@ -909,7 +921,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       <div class="blk">
         <h3>Key decisions</h3>
         <div class="grid3 car">
-          <div class="card"><h4>Challenged an approved hypothesis</h4><p>I identified risks in automatic order matching and initiated a reassessment. During the design review, the team also identified a regulatory constraint and dropped <x-nw>auto-matching</x-nw> before development.</p></div>
+          <div class="card"><h4>Challenged an approved hypothesis</h4><p>I identified risks in automatic order matching and initiated a reassessment. During the design review, the team also identified a regulatory constraint and dropped <x-nw>auto-matching</x-nw> before development.</p></div>
           <div class="card"><h4>Shipped</h4><p>A <x-nw>market-oriented</x-nw> order book, a warning when an <x-nw>opposite-side</x-nw> order crosses the entered price, onboarding, and an updated <x-nw>order-acceptance</x-nw> flow.</p></div>
           <div class="card"><h4>Explored</h4><p><x-nw>Best-price</x-nw> indicators and highlighting of the user’s own orders, validated qualitatively through prototype testing.</p></div>
         </div>
@@ -937,14 +949,14 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       <div class="blk"><h3>My role</h3><div class="prose"><p>I owned the <x-nw>order-book</x-nw> user flows from discovery through release.</p></div></div>
       <div class="split">
         <div class="blk"><h3>Team</h3><div class="chips"><span>Product Designer (me)</span><span>Product Owner</span><span>Project Manager</span><span>Engineering</span><span>Business analysts</span><span>Stakeholders</span></div></div>
-        <div class="blk"><h3>Timeline</h3><div class="prose"><p>Three weeks of discovery and design for the shipped solution, followed by two weeks of usability testing and exploration of additional concepts.</p></div></div>
+        <div class="blk"><h3>Timeline</h3><div class="prose"><p>Three weeks of discovery and design for the shipped solution, followed by two weeks of usability testing and exploration of additional concepts.</p></div></div>
       </div>
       <div class="blk">
         <h3>Methods</h3>
         <div class="mlist">
           <div><h4>Support tickets</h4><p>Analysis of support requests</p></div>
           <div><h4>Audit</h4><p>Existing <x-nw>order-book</x-nw> interactions</p></div>
-          <div><h4>Competitive benchmarking</h4><p>Trading terminals, brokerages and DFA platforms</p></div>
+          <div><h4>Competitive benchmarking</h4><p>Trading terminals, brokerages and DFA platforms</p></div>
           <div><h4>Usability testing</h4><p>8 participants</p></div>
           <div><h4>Product analytics</h4><p>Order Abandonment Rate, Action Reversal Rate, Support Rate</p></div>
         </div>
@@ -956,8 +968,8 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   <section class="sec L" id="problem">
     <div class="sec-side"><div class="stick"><h2>The problem</h2></div></div>
     <div class="sec-body">
-      <p class="lead-l">Users struggled to understand the direction of a trade</p>
-      <div class="prose"><p>Users struggled to understand the direction of a trade when accepting orders, canceled some actions shortly afterward, and contacted support for clarification.</p></div>
+      <p class="lead-l">Users struggled to understand the direction of a trade</p>
+      <div class="prose"><p>Users struggled to understand the direction of a trade when accepting orders, canceled some actions shortly afterward, and contacted support for clarification.</p></div>
       <div class="blk">
         <h3>Business context</h3>
         <div class="prose"><p>Secondary trading is a core part of the investment experience: beyond participating in primary offerings and holding assets to maturity, investors need to manage positions after purchase. The usability of the order book therefore directly affects trading workflows and the <x-nw>secondary-market</x-nw> experience.</p></div>
@@ -1000,7 +1012,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <h3>How the original order book worked</h3>
         <div class="prose"><p>The original book was framed around the user’s action: accepting a sell order appeared as a sell action, while accepting a buy order appeared as a buy action.</p></div>
         <figure class="media cmp" style="--ar:52.00%"><img class="zoom" srcset="../assets/abd567e69cd5c4.webp 420w, ../assets/b077f9b8f7820d.webp 580w, ../assets/16762c5d45d70a.webp 820w, ../assets/8e264e3541d90a.webp 1150w, ../assets/974ce7f281628d.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Tapping the “Sell” column creates a sell order"></figure>
-        <p class="cap">MVP on the old UI kit</p>
+        <p class="cap">MVP on the old UI kit</p>
       </div>
       <div class="blk">
         <h3>Competitive benchmarking</h3>
@@ -1011,13 +1023,13 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Alternatives considered and rejected</h3>
-        <div class="prose"><p>Before adopting the <x-nw>market-oriented</x-nw> model, I evaluated simpler ways to clarify what happens when a user selects an order.</p></div>
+        <div class="prose"><p>Before adopting the <x-nw>market-oriented</x-nw> model, I evaluated simpler ways to clarify what happens when a user selects an order.</p></div>
         <figure class="media cmp" style="--ar:56.88%"><img class="zoom" srcset="../assets/692ab6575f8e55.webp 420w, ../assets/f297774cfcbd0c.webp 580w, ../assets/6c444a2677c1e8.webp 820w, ../assets/5c018c806b1166.webp 1150w, ../assets/d545c3945ecb93.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Option A: action labels on rows. Option B: separate bid and ask lists"></figure>
         <div class="grid2 car">
           <div class="card"><h4>Option A. Action labels on individual rows</h4><p>Label each order with “Buy” or “Sell” instead of relying on column semantics. This might clarify an individual tap but would leave the underlying <x-nw>user-action</x-nw> model unchanged, allowing the same inconsistency to resurface elsewhere. I rejected this option.</p></div>
           <div class="card"><h4>Option B. Separate bid and ask lists</h4><p>Without automatic matching, the best bid can equal or exceed the best ask, creating a crossed book. In this situation, a conventional spread visualization becomes misleading.</p></div>
         </div>
-        <div class="prose"><p>I chose a unified price ladder: crossed prices remain visible at the same level, and the layout is more compact on mobile.</p></div>
+        <div class="prose"><p>I chose a unified price ladder: crossed prices remain visible at the same level, and the layout is more compact on mobile.</p></div>
       </div>
       <div class="blk">
         <h3>Diagnostic metrics</h3>
@@ -1026,8 +1038,8 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
           <thead><tr><th>Metric</th><th>Definition</th><th>Baseline signal</th><th>Interpretation</th></tr></thead>
           <tbody>
             <tr><td>Order Abandonment Rate</td><td>Share of <x-nw>order-creation</x-nw> attempts abandoned between opening the form and submitting the order</td><td>A noticeable share of attempts</td><td>May indicate friction during order creation, but also includes abandonment for unrelated reasons.</td></tr>
-            <tr><td>Action Reversal Rate<small>internal metric name</small></td><td>Share of orders canceled within the first few minutes after creation</td><td>Some newly created orders</td><td>A quick cancellation may indicate an error or a change of mind.</td></tr>
-            <tr><td>Support Rate<small>among <x-nw>order-book</x-nw> users</small></td><td>Share of active <x-nw>order-book</x-nw> users contacting support about <x-nw>order-book</x-nw> functionality</td><td>A small share of users</td><td>Tracks the share of <x-nw>order-book</x-nw> users experiencing difficulties significant enough to contact support.</td></tr>
+            <tr><td>Action Reversal Rate</td><td>Share of orders canceled within the first few minutes after creation</td><td>Some newly created orders</td><td>A quick cancellation may indicate an error or a change of mind.</td></tr>
+            <tr><td>Support Rate</td><td>Share of active <x-nw>order-book</x-nw> users contacting support about <x-nw>order-book</x-nw> functionality</td><td>A small share of users</td><td>Tracks the share of <x-nw>order-book</x-nw> users experiencing difficulties significant enough to contact support.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1114,7 +1126,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Handling crossed prices</h3>
-        <div class="prose"><p>“Place order” opens a form where the user sets the side and limit price, with the current best price shown for reference. If an <x-nw>opposite-side</x-nw> order is already available at a crossing price, the platform cannot match them automatically, as that would accept an offer on the user’s behalf. Blocking the new order is not appropriate either: the available <x-nw>opposite-side</x-nw> volume may be insufficient, and the user should retain control over their limit price. Instead, the form highlights the opposing order and offers a direct response. This also surfaces potential <x-nw>price-entry</x-nw> mistakes, such as entering a sell price of ₽415 when a buy order exists at ₽4,130.</p></div>
+        <div class="prose"><p>“Place order” opens a form where the user sets the side and limit price, with the current best price shown for reference. If an <x-nw>opposite-side</x-nw> order is already available at a crossing price, the platform cannot match them automatically, as that would accept an offer on the user’s behalf. Blocking the new order is not appropriate either: the available <x-nw>opposite-side</x-nw> volume may be insufficient, and the user should retain control over their limit price. Instead, the form highlights the opposing order and offers a direct response. This also surfaces potential <x-nw>price-entry</x-nw> mistakes, such as entering a sell price of ₽415 when a buy order exists at ₽4,130.</p></div>
         <figure class="media cmp" style="--ar:56.80%"><img class="zoom" srcset="../assets/4005174a7b4d76.webp 420w, ../assets/6836ba78207e0c.webp 580w, ../assets/540b497dc7ba0a.webp 820w, ../assets/f0e879b676f0a0.webp 1150w, ../assets/3509e119430d57.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Crossed-price warning in the order-entry form"></figure>
         <p class="cap"><x-nw>Crossed-price</x-nw> warning in the <x-nw>order-entry</x-nw> form</p>
       </div>
@@ -1146,7 +1158,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <div class="card"><h4>Shipped outcome</h4><p>Corrected buy/sell order semantics, redesigned the <x-nw>order-acceptance</x-nw> flow, and added a warning when an <x-nw>opposite-side</x-nw> order crosses the entered price.</p></div>
         <div class="card"><h4><x-nw>Prototype-testing</x-nw> findings</h4><p>Visual cues helped participants identify the best price and recognize their own orders in prototype testing.</p></div>
         <div class="card"><h4>Expected impact</h4><p>Fewer rapid order cancellations (Action Reversal Rate) and fewer <x-nw>order-book</x-nw>-related support contacts (Support Rate). Order Abandonment Rate is assessed separately: <x-nw>crossed-price</x-nw> warnings may also prompt intentional abandonment of incorrect orders.</p></div>
-        <div class="card"><h4><x-nw>Post-release</x-nw> evaluation</h4><p>We will compare the metrics before and after the release, accounting for trading activity and market liquidity, and analyze abandonment after <x-nw>crossed-price</x-nw> warnings separately to distinguish error prevention from intentional decisions.</p></div>
+        <div class="card"><h4><x-nw>Post-release</x-nw> evaluation</h4><p>We will compare the metrics before and after the release, accounting for trading activity and market liquidity, and analyze abandonment after <x-nw>crossed-price</x-nw> warnings separately to distinguish error prevention from intentional decisions.</p></div>
       </div>
       <p class="callout"><b>Early feedback.</b> A small number of positive comments about the updated order book appeared in specialist DFA communities.</p>
     </div>
@@ -1175,10 +1187,10 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       <div class="prose"><p>For future improvements, I would use a phased rollout with a control group to assess product impact more rigorously.</p></div>
       <p class="callout"><b>Key learning.</b> Even an approved hypothesis should be revisited when new risks emerge. I now account for product, technical, and regulatory feasibility before finalizing a solution.</p>
       <div class="blk"><h3>Hypotheses for future <x-nw>order-book</x-nw> improvements</h3><div class="rows">
-        <div class="row"><h4>Trade price guidance</h4><p>Decision support for evaluating a trade price based on face value, yield, and time to maturity.</p></div>
+        <div class="row"><h4>Trade price guidance</h4><p>Decision support for evaluating a trade price based on face value, yield, and time to maturity.</p></div>
         <div class="row"><h4><x-nw>Price-entry</x-nw> error warning</h4><p>A warning about a possible <x-nw>price-entry</x-nw> error when an entered limit price differs substantially from the best available quote or the last traded price.</p></div>
         <div class="row"><h4><x-nw>Order-book</x-nw> depth</h4><p>Visualizing <x-nw>order-book</x-nw> depth through bid and ask volume at each price level.</p></div>
-        <div class="row"><h4>Sorting by yield</h4><p>Sorting <x-nw>secondary-market</x-nw> instruments by estimated yield to maturity using the current price and remaining cash flows.</p></div>
+        <div class="row"><h4>Sorting by yield</h4><p>Sorting <x-nw>secondary-market</x-nw> instruments by estimated yield to maturity using the current price and remaining cash flows.</p></div>
         <div class="row"><h4><x-nw>Opposite-side</x-nw> order alerts</h4><p>Notifications when a compatible <x-nw>opposite-side</x-nw> order appears, allowing users to return to the order book and respond.</p></div>
       </div></div>
     </div>
@@ -1193,7 +1205,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 
 <button class="totop" type="button"><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="roll" aria-hidden="true"><span>Back to top</span><span>Back to top</span></span><span class="sr">Back to top</span></button>
 <div class="cursor" aria-hidden="true"><span>Zoom in</span></div>
-<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="lb-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Click to zoom in. Press Esc to close</p></div>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="lb-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Click to zoom in. Press Esc to close</p></div>
 
 <script>
 (function(){

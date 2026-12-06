@@ -852,6 +852,18 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .st.ok svg,.opt.yes .ic svg{transform:translateX(-.5px)}
 .opt.no .ic svg{transform:translateX(-.5px)}
 .opt .ic{margin-top:-1px}
+
+/* Блоки внутри карточки гипотезы разделены линией, как в интервью */
+.hyp > p + p{padding-top:24px;border-top:1px solid var(--line)}
+/* Пояснение к названию метрики в той же строке */
+.t-met td:first-child small{display:inline;margin:0 0 0 6px}
+@media (max-width:760px){.t-comp td:nth-child(4){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}}
+
+/* Хвост ленты: последний элемент не уходит под градиент края */
+.cv-row::after{content:"";flex:none;width:1px}
+
+/* Ровнее правый край абзацев: браузер избегает коротких строк */
+main p,main li,main dd{text-wrap:pretty}
 </style>
 <link rel="alternate" hreflang="ru" href="health.html">
 <link rel="alternate" hreflang="en" href="en/health.html">
@@ -931,11 +943,11 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <div class="sec-body">
       <div class="prose"><p>Провела кабинетное исследование рынка и конкурентов с помощью Claude, проработала пользовательские сценарии и состояния, провела аудит доступности для аудитории 50+ с фокусом на контрастности и светлой теме.</p></div>
       <div class="mlist">
-        <div><h4>Кабинетное исследование</h4><p>Рынок и конкуренты, с помощью Claude</p></div>
-        <div><h4><x-nw>AI-анализ</x-nw></h4><p>Пользовательские отзывы и сообщества</p></div>
-        <div><h4>Синтетические интервью</h4><p>Инструмент генерации гипотез</p></div>
+        <div><h4>Кабинетное исследование</h4><p>Рынок и конкуренты, с помощью Claude</p></div>
+        <div><h4><x-nw>AI-анализ</x-nw></h4><p>Пользовательские отзывы и сообщества</p></div>
+        <div><h4>Синтетические интервью</h4><p>Инструмент генерации гипотез</p></div>
         <div><h4>Пятисекундный тест</h4><p>Главный экран</p></div>
-        <div><h4>Пользовательские интервью</h4><p>Детали не раскрываются до запуска продукта</p></div>
+        <div><h4>Пользовательские интервью</h4><p>Детали не раскрываются до запуска продукта</p></div>
         <div><h4>Аудит доступности</h4><p>Аудитория 50+, контрастность и светлая тема</p></div>
       </div>
       <p class="cap">Синтетические интервью не заменяют проверку решений на реальных пользователях.</p>
@@ -948,63 +960,42 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <div class="sec-body">
       <div class="blk">
         <h3>Статус вместо перегрузки графиками</h3>
-        <div class="prose"><p>Главная отвечает на вопрос о состоянии здоровья одной короткой формулировкой. Числовые показатели остаются доступными, но не конкурируют с главным сообщением. Одна структура главной поддерживает четыре сценария наблюдения за собой и близкими.</p></div>
+        <div class="prose"><p>Главная отвечает на вопрос о состоянии здоровья одной короткой формулировкой. Числовые показатели остаются доступными, но не конкурируют с главным сообщением. Одна структура главной поддерживает четыре сценария наблюдения за собой и близкими.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/a55b74e5fa9d81.webp 420w, assets/475e663a9697b5.webp 580w, assets/5faec5239b1aee.webp 820w, assets/f2bdab946db9c5.webp 1150w, assets/8959eff996f7e3.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Одна главная для четырех ролей"></figure>
       </div>
       <div class="blk">
         <h3>Тревога без паники</h3>
-        <div class="prose"><p>При тревожном показателе приложение сначала обращается к самому человеку. Если он не отвечает или сообщает о плохом самочувствии, близкие получают сигнал. Один участник семьи может взять ситуацию на себя, остальные видят статус. История событий сохраняет последовательность действий.</p></div>
+        <div class="prose"><p>При тревожном показателе приложение сначала обращается к самому человеку. Если он не отвечает или сообщает о плохом самочувствии, близкие получают сигнал. Один участник семьи может взять ситуацию на себя, остальные видят статус. История событий сохраняет последовательность действий.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/e3c7729f9b853c.webp 420w, assets/54e0c14fd8ea40.webp 580w, assets/541333a2b2840e.webp 820w, assets/5ac16ffb805be5.webp 1150w, assets/0eb6e5f0a6c4ee.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Тревожный показатель: человек, близкие, ответственный, история событий"></figure>
-        <p class="cap">Человек → близкие → ответственный → история событий.</p>
+        <p class="cap">Человек → близкие → ответственный → история событий</p>
       </div>
       <div class="blk">
         <h3>Семейный статус по самому тревожному событию</h3>
-        <div class="prose"><p>Общий заголовок отражает наиболее требующее внимания состояние: все спокойно, нужно проверить, нужна помощь или нет данных. Цвет поддерживает смысл статуса, но не заменяет текст. Карточки близких сохраняют заданный пользователем порядок.</p></div>
+        <div class="prose"><p>Общий заголовок отражает наиболее требующее внимания состояние: все спокойно, нужно проверить, нужна помощь или нет данных. Цвет поддерживает смысл статуса, но не заменяет текст. Карточки близких сохраняют заданный пользователем порядок.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/870ca7c447faf8.webp 420w, assets/c7676a6b38cc3b.webp 580w, assets/b4ec8f50ed0ba3.webp 820w, assets/15918e0928bbb7.webp 1150w, assets/a21f5e8ac77ca3.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Семейный статус: норма, внимание, помощь, нет данных"></figure>
-        <p class="cap">Норма → внимание → помощь → нет данных.</p>
+        <p class="cap">Норма → внимание → помощь → нет данных</p>
       </div>
       <div class="blk">
         <h3>Лекарства с минимальным числом действий</h3>
         <div class="prose"><p>Один пуш для группы назначенных на утро препаратов позволяет отметить прием сразу нескольких доз. Для отмены ошибочного действия предусмотрено уведомление с возможностью отмены. Пропуски видны в календаре. Близкие могут видеть статус, но не подтверждать прием вместо человека.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/311b9c4964b952.webp 420w, assets/6229200d505d3e.webp 580w, assets/cddee1cfd73d6a.webp 820w, assets/0ff89135958bda.webp 1150w, assets/d040a3fc46c17b.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Лекарства: напоминание, добавление, график и история приема"></figure>
-        <p class="cap">Напоминание, добавление, график и история приема.</p>
+        <p class="cap">Напоминание, добавление, график и история приема</p>
       </div>
       <div class="blk">
         <h3>Заметки и медицинские документы в общей истории</h3>
         <div class="prose"><p>Через одно действие можно добавить заметку о самочувствии, измерение или документ. Распознанные из скана поля доступны для проверки. Записи хранятся рядом с данными носимых устройств, чтобы историю было проще просмотреть перед приемом врача.</p></div>
         <figure class="shot wide" style="--pbg:#EAEEFB"><img class="zoom" srcset="assets/8283f03fcec0af.webp 420w, assets/862a65031cb8fa.webp 580w, assets/8c886ec6f3a8e1.webp 820w, assets/b04e58a09863f2.webp 1150w, assets/6b07bc2f0055a9.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Добавление записи, распознавание документа и история"></figure>
-        <p class="cap">Добавление записи, распознавание документа и история.</p>
+        <p class="cap">Добавление записи, распознавание документа и история</p>
       </div>
     </div>
   </section>
 
-  <!-- Макеты в Figma -->
-  <section class="sec" id="figma">
-    <div class="sec-side"><div class="stick"><h2>Макеты в Figma</h2></div></div>
-    <div class="sec-body">
-      <div class="blk">
-        <h3>Структура файла</h3>
-        <div class="fui">
-          <div class="fui-p"><p class="fui-h">Страницы</p><ul class="fui-pages"><li class=""><span>Cover</span></li><li class=""><span>Foundations</span></li><li class="h"><span>——— Core components ———</span></li><li class=""><span>Button</span></li><li class=""><span>Field</span></li><li class=""><span>Rows</span></li><li class=""><span>Tab bar</span></li><li class=""><span>Health patterns</span></li><li class=""><span>Charts</span></li><li class="h"><span>——— Screens ———</span></li><li class="sel"><span>Flow 1 · Happy path</span></li><li class=""><span>Flow 2 · Flows</span></li><li class=""><span>Flow 3 · Corner cases</span></li><li class=""><span>Flow 4 · Metric detail</span></li><li class=""><span>Flow 5 · Medications</span></li><li class=""><span>Flow 6 · History</span></li><li class=""><span>Flow 7 · Add entry</span></li><li class=""><span>Flow 10 · Circle</span></li><li class=""><span>Flow 12 · Onboarding</span></li><li class=""><span>Flow 13 · Notifications</span></li></ul></div>
-          <div class="fui-p"><p class="fui-h">Слои</p><ul class="fui-layers"><li class="" style="--d:0"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>2.1 · Me &amp; loved ones · Steady</span></li><li class="i" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Status light</span></li><li class="" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><rect x="1.8" y="1.8" width="8.4" height="8.4" rx="1" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Status light · veil</span></li><li class="" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Scroll content</span></li><li class="i" style="--d:2"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Hero zone</span></li><li class="" style="--d:2"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Section · Me</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>My metrics</span></li><li class="" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2v8M6 2v8M10 2v8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Header · Me</span></li><li class="i" style="--d:5"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Identity</span></li><li class="i" style="--d:5"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Button</span></li><li class="" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2v8M6 2v8M10 2v8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Bento</span></li><li class="i sel" style="--d:5"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Tile · Heart rate</span></li><li class="" style="--d:5"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Column</span></li><li class="i" style="--d:6"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Tile · Sleep</span></li><li class="i" style="--d:6"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Tile · Steps</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Section · Medications</span></li><li class="i" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Header · Medications</span></li><li class="" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2v8M6 2v8M10 2v8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Card · Medications summary</span></li><li class="i" style="--d:5"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Row · On track · 3 of 6 taken</span></li><li class="" style="--d:2"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Sheet · Loved ones</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2v8M6 2v8M10 2v8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Header</span></li><li class="" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2.5h8M6 2.5v7.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>People you care for</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>List</span></li><li class="i" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Person · Mom</span></li><li class="i" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Person · Grandpa</span></li><li class="i" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Glass icon button</span></li><li class="i" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Scroll edge</span></li><li class="i" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Status bar</span></li><li class="i" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Tab bar</span></li></ul></div>
-        </div>
-      </div>
-      <div class="blk">
-        <h3>Флоу</h3>
-        <div class="cv scr" style="--k:0.22;--km:0.14"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow 1 · Happy path</span><img class="zoom" srcset="assets/226a3d4bb9c6a7.webp 1x, assets/46b55b7b278599.webp 2x" data-full="assets/30f44147e6467d.webp" style="--w:3744px;--h:3213px" alt="Холст Figma: Flow 1 · Happy path"></figure><figure class="cvg"><span class="cv-tag">Flow 2 · Flows</span><img class="zoom" srcset="assets/20ae5d993dac63.webp 1x, assets/defeea0a6bff1e.webp 2x" data-full="assets/e29f8852a9ad93.webp" style="--w:4407px;--h:2720px" alt="Холст Figma: Flow 2 · Flows"></figure><figure class="cvg"><span class="cv-tag">Flow 3 · Corner cases</span><img class="zoom" srcset="assets/bc41b01f67cf40.webp 1x, assets/34ce95eadf329e.webp 2x" data-full="assets/676e7e41f6b1b3.webp" style="--w:1449px;--h:2593px" alt="Холст Figma: Flow 3 · Corner cases"></figure></div></div>
-      </div>
-      <div class="blk">
-        <h3>Компоненты</h3>
-        <div class="cv" style="--k:0.34;--km:0.22"><div class="cv-row"><div class="cvcol"><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Card · Alert</span><img class="zoom" srcset="assets/98619117835824.webp 1x, assets/027227adeb5c70.webp 2x" data-full="assets/41d3a64fad1a23.webp" style="--w:1856px;--h:164px" alt="Компонент Card · Alert"></figure><div class="cvline"><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Card · Person</span><img class="zoom" srcset="assets/251e902c6d13cf.webp 1x, assets/2fff936e74871c.webp 2x" data-full="assets/18de93f473223d.webp" style="--w:1163px;--h:456px" alt="Компонент Card · Person"></figure><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Metric tile</span><img class="zoom" srcset="assets/6fe7dbbc43c46f.webp 1x, assets/a5c27672ff43d1.webp 2x" data-full="assets/667021b90ffc10.webp" style="--w:1190px;--h:636px" alt="Компонент Metric tile"></figure></div></div></div></div>
-      </div>
-    </div>
-  </section>
 
   <!-- Статус проекта -->
   <section class="sec" id="status">
     <div class="sec-side"><div class="stick"><h2>Статус проекта</h2></div></div>
     <div class="sec-body">
-      <p class="callout">Дизайн MVP подготовлен. Продукт не запущен, поэтому в кейсе нет метрик использования и утверждений о достигнутом продуктовом эффекте.</p>
+      <p class="callout">Дизайн MVP готов. Продукт не запущен, поэтому в кейсе нет метрик использования и утверждений о достигнутом продуктовом эффекте.</p>
     </div>
   </section>
   </main>
@@ -1017,7 +1008,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 
 <button class="totop" type="button"><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="roll" aria-hidden="true"><span>Наверх</span><span>Наверх</span></span><span class="sr">Наверх</span></button>
 <div class="cursor" aria-hidden="true"><span>Увеличить</span></div>
-<div class="lb" role="dialog" aria-modal="true" aria-label="Изображение"><button class="lb-close" type="button" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Нажмите, чтобы приблизить. Esc, чтобы закрыть</p></div>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Изображение"><button class="lb-close" type="button" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Нажмите, чтобы приблизить. Esc, чтобы закрыть</p></div>
 
 <script>
 (function(){
