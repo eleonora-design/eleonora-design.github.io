@@ -1379,7 +1379,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     var was=body.classList.contains('short');
     body.classList.toggle('short',m==='short');
     boxes.forEach(function(x){x.dataset.m=m;x.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m)});place(x)});
-    try{localStorage.setItem('caseMode',m)}catch(e){}
+    try{sessionStorage.setItem('caseMode',m)}catch(e){}
     if(target){jump(scrollY+target.el.getBoundingClientRect().top-target.top)}
     else if(anchor){var a=anchor;if(getComputedStyle(a).display==='none'){var n=a.nextElementSibling;while(n&&!(n.matches('.sec')&&getComputedStyle(n).display!=='none'))n=n.nextElementSibling;a=n||a;top=Math.max(top,32)}
       if(a.getBoundingClientRect().top!==top) jump(scrollY+a.getBoundingClientRect().top-top)}
@@ -1392,7 +1392,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
        Переход в подробную версию как смена страницы: короткое затухание и сразу начало подробного текста, без прокрутки через всю страницу */
     var el=document.getElementById(b.dataset.open);main.style.transition='opacity .18s ease-out';main.style.opacity=0;
     setTimeout(function(){mode('long');jump(scrollY+el.getBoundingClientRect().top-24);main.style.opacity=1;setTimeout(function(){main.style.transition=''},250)},190)})});
-  try{mode(localStorage.getItem('caseMode')||'short')}catch(e){mode('short')}
+  try{mode(sessionStorage.getItem('caseMode')||'short')}catch(e){mode('short')}
   addEventListener('resize',function(){boxes.forEach(place)});
   var tt=document.querySelector('.totop');
   function ttOn(){}
