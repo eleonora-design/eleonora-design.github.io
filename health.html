@@ -1299,7 +1299,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   addEventListener('keydown',function(e){if(e.key==='Escape')fnav.classList.remove('open')});
   document.addEventListener('click',function(e){if(!fnav.contains(e.target))fnav.classList.remove('open')});
   /* Время чтения для плотного профессионального текста: ~160 слов в минуту (на английском ~180), картинка 15 с, каждая следующая на 1 с меньше, но не меньше 5 с, таблица 30 с */
-  function words(nodes){var w=0,n=0,t=0;nodes.forEach(function(x){var c=x.cloneNode(true);c.querySelectorAll('details .more-in,.xbar').forEach(function(y){y.remove()});
+  function words(nodes){var w=0,n=0,t=0;nodes.forEach(function(x){var c=x.cloneNode(true);c.querySelectorAll('.xbar').forEach(function(y){y.remove()});
     w+=(c.textContent.match(/[A-Za-zА-Яа-яЁё0-9]+/g)||[]).length;n+=c.querySelectorAll('img').length;t+=c.querySelectorAll('table').length});
     var s=0;for(var i=0;i<n;i++)s+=Math.max(5,15-i);var wpm=document.documentElement.lang=='en'?180:160;
     return Math.max(1,Math.round(w/wpm+s/60+t/2))}
