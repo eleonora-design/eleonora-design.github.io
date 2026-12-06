@@ -702,6 +702,19 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
   .totop{width:52px;padding:0}
   .totop .roll{display:none}.totop .arr{display:block}
 }
+
+/* Иконки: одна толщина линии на экране, 1.75 px, независимо от размера иконки.
+   Галочки и крестики в кружках 2 px; галочка смещена на полпикселя влево и вниз: у нее тяжелый длинный хвост справа сверху, и по геометрическому центру она выглядит выше и правее */
+:is(.back,.rbtn,.more summary,.next .arr,.fnav-btn,.nda .ic,.lic) svg :is(path,circle,rect,line,polyline){vector-effect:non-scaling-stroke;stroke-width:1.75px}
+:is(.st,.opt .ic) svg :is(path,polyline){vector-effect:non-scaling-stroke;stroke-width:2px}
+.st.ok svg,.opt.yes .ic svg{transform:translate(-.5px,.5px)}
+/* Состав команды: чипы раскладываются ровными рядами, без одного чипа на последней строке (см. скрипт balanceChips) */
+.chips{max-width:100%}
+.more summary svg{width:18px;height:18px}
+@media (max-width:760px){.chips span{font-size:14px;padding:8px 12px}}
+/* Подвал: те же переходы, что в шапке */
+footer .fl{display:flex;gap:24px}
+footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var(--text)}
 </style>
 <link rel="alternate" hreflang="ru" href="../calendar.html">
 <link rel="alternate" hreflang="en" href="calendar.html">
@@ -1087,7 +1100,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
   </section>
 
   <!-- Макеты в Figma -->
-  <section class="sec" id="figma">
+  <section class="sec L" id="figma">
     <div class="sec-side"><div class="stick"><h2>Mockups in Figma</h2></div></div>
     <div class="sec-body">
       <div class="blk">
@@ -1158,7 +1171,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
   </main>
 
   <a class="next" href="orderbook.html"><div><p class="kicker">Next case study</p><h2>Order Book Redesign</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <footer><span>Eleonora · Senior Product Designer</span><a class="back" href="index.html#cases">All case studies</a></footer>
+  <footer><span>Eleonora · Senior Product Designer</span><nav class="fl" aria-label="Footer"><a href="index.html#cases">All case studies</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
 </div>
 
 <nav class="fnav on" aria-label="Case sections"><div class="fnav-list"><div class="mode sm" data-m="short" role="group" aria-label="Case version"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="short" aria-pressed="true">Brief<small data-time="short"></small></button><button type="button" data-mode="long" aria-pressed="false">Full<small data-time="long"></small></button></div><div data-toc></div></div><button class="fnav-btn" type="button" aria-expanded="false"><svg class="fnav-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,.16)"/><circle class="rp" cx="10" cy="10" r="8" stroke="#C9C4F5" stroke-linecap="round" transform="rotate(-90 10 10)" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="cur">Sections</span><span class="cnt"></span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span></button></nav>
@@ -1394,6 +1407,13 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
     (function cf(){var k=rdc?1:.22;ccx+=(cx0-ccx)*k;ccy+=(cy0-ccy)*k;cu.style.transform='translate3d('+ccx+'px,'+ccy+'px,0)';requestAnimationFrame(cf)})();
   }
 })();
+</script>
+<script>
+/* balanceChips: как text-wrap:balance, только для чипов. Сужаем контейнер, пока число рядов не меняется: ряды выходят ровными */
+(function(){function bal(c){c.style.maxWidth='';var full=c.getBoundingClientRect().width;function rows(){var t={};[].forEach.call(c.children,function(x){t[Math.round(x.offsetTop)]=1});return Object.keys(t).length}
+var n=rows();if(n<2)return;var lo=0,hi=full;for(var i=0;i<12;i++){var m=(lo+hi)/2;c.style.maxWidth=m+'px';if(rows()>n)lo=m;else hi=m}c.style.maxWidth=Math.ceil(hi)+1+'px'}
+function all(){[].forEach.call(document.querySelectorAll('.chips'),bal)}
+var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(all,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);addEventListener('load',all);all()})();
 </script>
 </body>
 </html>
