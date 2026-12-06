@@ -842,6 +842,18 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .rows .row:last-child{border-bottom:0;padding-bottom:0}
 /* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
 :is(.st.bad,.opt.no .ic) svg :is(path,polyline){stroke-width:1.75px}
+
+/* ---------- Финальная чистка ---------- */
+/* Без линий над заголовками и подписями: группы разделяем отступом */
+.rows{border-top:0}
+.rows .row{border-bottom:0}.rows .row:first-child{padding-top:0}
+.mlist > div + div{border-top:0}
+.tok{border-top:0}
+.ix-foot{border-top:0}
+@media (max-width:760px){.hn{border-top:0}.t-comp td:nth-child(3){border-top:0!important}.t-met td + td + td{border-top:0!important;padding-top:0!important}.metric + .metric{border-top:0}.fui-p + .fui-p{border-top:0}}
+/* Оптическое выравнивание по замеру центра масс глифа в кружке */
+.st.ok svg,.opt.yes .ic svg{transform:translateX(-.5px)}
+.opt.no .ic svg{transform:translateX(-.5px)}
 </style>
 <link rel="alternate" hreflang="ru" href="health.html">
 <link rel="alternate" hreflang="en" href="en/health.html">
@@ -1441,12 +1453,20 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 })();
 </script>
 <script>
-/* balanceChips: как text-wrap:balance, только для чипов. Сужаем контейнер, пока число рядов не меняется: ряды выходят ровными.
-   Пересчитываем, когда чипы меняют размер: подгрузился шрифт, открыли подробную версию, повернули экран */
-(function(){function bal(c){if(!c.offsetWidth)return;c.style.maxWidth='';var full=c.getBoundingClientRect().width;function rows(){var t={};[].forEach.call(c.children,function(x){t[Math.round(x.offsetTop)]=1});return Object.keys(t).length}
-var n=rows();if(n<2)return;var lo=0,hi=full;for(var i=0;i<14;i++){var m=(lo+hi)/2;c.style.maxWidth=m+'px';if(rows()>n)lo=m;else hi=m}c.style.maxWidth=Math.ceil(hi)+4+'px';if(rows()>n)c.style.maxWidth=''}
+/* balanceChips: чипы команды занимают как можно меньше строк. Первый чип («я») всегда первый, остальные при необходимости
+   переставляются с минимальным отступлением от исходного порядка. Потом ряды выравниваются, как text-wrap:balance.
+   Пересчитываем, когда меняется размер: подгрузился шрифт, открыли подробную версию, повернули экран */
+(function(){
+function perms(a){if(a.length<2)return[a];var r=[];a.forEach(function(x,i){perms(a.slice(0,i).concat(a.slice(i+1))).forEach(function(p){r.push([x].concat(p))})});return r}
+function pack(ws,W,g){var rows=1,cur=0;ws.forEach(function(w){if(cur&&cur+g+w>W){rows++;cur=w}else cur=cur?cur+g+w:w});return rows}
+function bal(c){if(!c.offsetWidth)return;var ch=[].slice.call(c.children);c.style.maxWidth='';ch.forEach(function(x){x.style.order=''});
+var W=c.getBoundingClientRect().width,g=parseFloat(getComputedStyle(c).columnGap)||8,ws=ch.map(function(x){return x.getBoundingClientRect().width});
+var best=null;if(ch.length<=8){var idx=ch.map(function(_,i){return i}).slice(1);perms(idx).forEach(function(p){var o=[0].concat(p),r=pack(o.map(function(i){return ws[i]}),W-1,g),d=0;o.forEach(function(v,k){d+=Math.abs(v-k)});if(!best||r<best.r||(r==best.r&&d<best.d))best={o:o,r:r,d:d}})}
+if(best)best.o.forEach(function(v,k){ch[v].style.order=k});
+function rows(){var t={};ch.forEach(function(x){t[Math.round(x.offsetTop)]=1});return Object.keys(t).length}
+var n=rows();if(n<2)return;var lo=0,hi=W;for(var i=0;i<14;i++){var m=(lo+hi)/2;c.style.maxWidth=m+'px';if(rows()>n)lo=m;else hi=m}c.style.maxWidth=Math.ceil(hi)+4+'px';if(rows()>n)c.style.maxWidth=''}
 var cs=[].slice.call(document.querySelectorAll('.chips')),t;function all(){clearTimeout(t);t=setTimeout(function(){cs.forEach(bal)},60)}
-if(window.ResizeObserver){var ro=new ResizeObserver(all);cs.forEach(function(c){ro.observe(c.parentElement);[].forEach.call(c.children,function(x){ro.observe(x)})})}
+if(window.ResizeObserver){var ro=new ResizeObserver(all);cs.forEach(function(c){ro.observe(c.parentElement)})}
 addEventListener('resize',all);if(document.fonts){document.fonts.ready.then(all);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',all)}addEventListener('load',all);all()})();
 </script>
 <script>
