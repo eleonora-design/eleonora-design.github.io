@@ -64,7 +64,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;height:
 .scene::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(237,246,253,.85),transparent 72%);pointer-events:none}
 /* Десктоп максимально крупно при равных полях сверху и снизу */
 .scene.web{container-type:size}
-.scene.web img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92cqw,calc((100cqh - 64px) * 1.3393));max-width:none;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(15,42,64,.05),0 1px 3px rgba(15,42,64,.04),0 24px 64px -24px rgba(15,42,64,.16)}
+.scene.web img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92cqw,calc((100cqh - 64px) * 1.3393));max-width:none;height:auto;border-radius:16px;box-shadow:0 0 0 1px rgba(15,42,64,.05),0 1px 3px rgba(15,42,64,.04),0 24px 64px -24px rgba(15,42,64,.16)}
 /* NDA: заметная плашка рядом с фактами, видна на первом экране */
 .nda{display:flex;gap:16px;align-items:center;background:rgba(174,214,245,.11);border:1px solid rgba(174,214,245,.32);border-radius:var(--r-sm);padding:16px 20px;font-size:15px;line-height:1.5;color:#D3E1EC}
 .nda .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--case-ink);color:var(--ink)}
@@ -350,9 +350,9 @@ details.more[open] summary svg{transform:rotate(180deg)}
 .idea .ui{height:220px;margin:0;border-radius:0;background:var(--case);display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
 .idea .ui::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(237,246,253,.8),transparent 75%)}
 .idea .tx{padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px}
-.mui{position:relative;width:100%;max-width:300px;background:#FFF;border-radius:18px;box-shadow:0 1px 2px rgba(15,42,64,.06),0 12px 28px -8px rgba(15,42,64,.22);color:#1B1B1F;font-size:13px;line-height:1.35}
+.mui{position:relative;width:100%;max-width:300px;background:#FFF;border-radius:16px;box-shadow:0 1px 2px rgba(15,42,64,.06),0 12px 28px -8px rgba(15,42,64,.22);color:#1B1B1F;font-size:13px;line-height:1.35}
 .mui.push{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.92)}
-.mui .app{width:36px;height:36px;border-radius:9px;background:#FF6724;display:grid;place-items:center;color:#FFF;font-weight:700;font-size:16px}
+.mui .app{width:36px;height:36px;border-radius:8px;background:#FF6724;display:grid;place-items:center;color:#FFF;font-weight:700;font-size:16px}
 .mui .hd{display:flex;justify-content:space-between;color:#6E6E76;font-size:12px}
 .mui .hd b{color:#1B1B1F;font-weight:600;font-size:13px}
 .mui.list{padding:6px 14px}
