@@ -1460,9 +1460,11 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
   links.forEach(function(a){a.addEventListener('click',function(){fnav.classList.remove('open');fbtn.setAttribute('aria-expanded','false')})});
   addEventListener('keydown',function(e){if(e.key==='Escape')fnav.classList.remove('open')});
   document.addEventListener('click',function(e){if(!fnav.contains(e.target))fnav.classList.remove('open')});
-  /* Время чтения: ~180 слов в минуту и ~6 секунд на картинку */
-  function words(nodes){var w=0,p=0;nodes.forEach(function(n){var c=n.cloneNode(true);c.querySelectorAll('details .more-in,.xbar').forEach(function(x){x.remove()});
-    w+=(c.textContent.match(/[A-Za-zА-Яа-яЁё0-9]+/g)||[]).length;p+=c.querySelectorAll('img').length*15+c.querySelectorAll('table').length*30});return Math.max(1,Math.round(w/150+p/60))}
+  /* Время чтения по методике Medium: текст ~200 слов в минуту (на английском ~230), картинка 12 с, каждая следующая на 1 с меньше, но не меньше 3 с, таблица 20 с */
+  function words(nodes){var w=0,n=0,t=0;nodes.forEach(function(x){var c=x.cloneNode(true);c.querySelectorAll('details .more-in,.xbar').forEach(function(y){y.remove()});
+    w+=(c.textContent.match(/[A-Za-zА-Яа-яЁё0-9]+/g)||[]).length;n+=c.querySelectorAll('img').length;t+=c.querySelectorAll('table').length});
+    var s=0;for(var i=0;i<n;i++)s+=Math.max(3,12-i);var wpm=document.documentElement.lang=='en'?230:200;
+    return Math.max(1,Math.round(w/wpm+s/60+t/3))}
   function minutes(short){var c=main.cloneNode(true); if(short) c.querySelectorAll('.L').forEach(function(n){n.remove()}); return words([c])}
   var T={short:minutes(true),long:minutes(false)};
       document.querySelectorAll('[data-time]').forEach(function(s){s.textContent=T[s.dataset.time]+' мин'});
