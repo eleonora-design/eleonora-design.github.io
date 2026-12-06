@@ -806,6 +806,11 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   /* Холсты с экранами: все секции одной высоты, без пустого серого */
   .cv.scr .cvg img{width:auto!important;height:220px!important}
 }
+
+/* Списки строк: линии только между строками */
+.rows .row:last-child{border-bottom:0;padding-bottom:0}
+/* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
+:is(.st.bad,.opt.no .ic) svg :is(path,polyline){stroke-width:1.75px}
 </style>
 <link rel="alternate" hreflang="ru" href="../orderbook.html">
 <link rel="alternate" hreflang="en" href="orderbook.html">

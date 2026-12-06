@@ -478,7 +478,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 .tp{width:36px;height:36px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:grid;place-items:center;font-style:normal}
 .tp.t{background:var(--tile-2);color:var(--case-ink);font-size:14px;font-weight:500}
 @media (max-width:1100px){.cgrid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){.fui{grid-template-columns:minmax(0,1fr)}.fui-p + .fui-p{border-left:0;border-top:1px solid rgba(255,255,255,.08)}.cv{--k:var(--km)!important;margin:0 calc(-1 * var(--page-x));border-radius:0}.cv-row{padding:16px 20px 20px;gap:20px}.cset-b{padding:14px}.toks{padding:18px 20px 4px}.tok{padding:12px 0}}
+@media (max-width:760px){.fui{grid-template-columns:minmax(0,1fr)}.fui-p + .fui-p{border-left:0;border-top:1px solid rgba(255,255,255,.08)}.cv{--k:var(--km)!important}.cv-row{padding:16px 20px 20px;gap:20px}.cset-b{padding:14px}.toks{padding:18px 20px 4px}.tok{padding:12px 0}}
 /* Сцена: отдельная плитка, приглушённый цвет кейса, прототип из Figma */
 .case-stage{--stage:#DCD7F9;--glow:rgba(240,238,254,.9);--shd:rgba(60,44,150,.22);position:relative;border-radius:var(--r);overflow:hidden;min-height:720px;background:var(--stage)}
 .case-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 40%,var(--glow),transparent 70%)}
@@ -730,7 +730,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 .cvg.cmp .cv-tag{display:inline-flex;align-items:center;gap:6px;color:#9747FF}
 .toks.wide{margin-top:var(--gap);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
 .toks.wide .cap{grid-column:1/-1}
-@media (max-width:760px){.toks.wide{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.toks.wide .tok{grid-template-columns:28px minmax(0,1fr);gap:10px}.toks.wide .tp{width:28px;height:28px;border-radius:8px;font-size:12px}.toks.wide .tok b{font-size:13px;word-break:break-word}.toks.wide .tok span{font-size:12px}}
+@media (max-width:760px){.toks.wide{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.toks.wide .tok{grid-template-columns:28px minmax(0,1fr);gap:10px}.toks.wide .tp{width:28px;height:28px;border-radius:8px;font-size:12px}.toks.wide .tok b{font-size:13px}.toks.wide .tok span{font-size:12px}}
 
 /* ---------- Мобильная доводка ---------- */
 /* Касание на телефоне не залипает в hover: стрелки не дергаются при прокрутке */
@@ -755,6 +755,13 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   /* Холсты с экранами: все секции одной высоты, без пустого серого */
   .cv.scr .cvg img{width:auto!important;height:220px!important}
 }
+
+/* Компоненты на телефоне: столбиком, без пустого серого под ними */
+@media (max-width:760px){.cvline{flex-direction:column;gap:28px}}
+/* Списки строк: линии только между строками */
+.rows .row:last-child{border-bottom:0;padding-bottom:0}
+/* Крестик тоньше галочки на четверть пикселя: диагонали с круглыми концами визуально тяжелее */
+:is(.st.bad,.opt.no .ic) svg :is(path,polyline){stroke-width:1.75px}
 </style>
 <link rel="alternate" hreflang="ru" href="../calendar.html">
 <link rel="alternate" hreflang="en" href="calendar.html">
@@ -985,7 +992,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         </div>
       </div>
       <div class="blk">
-        <h3>Validating discoverability: <x-nw>first-click</x-nw> test</h3>
+        <h3>Validating discoverability: first&#8209;click&nbsp;test</h3>
         <div class="prose"><p>The calendar card sits among promotional content on the home screen and is partially visible above the fold. We ran an unmoderated <x-nw>first-click</x-nw> test with over 100 participants to evaluate discoverability.</p><p><b>Task.</b> From the home screen, find where you can see the dates and amounts of upcoming payments for several assets over the next month.</p></div>
         <div class="aside fill">
           <div class="col stats3">
@@ -1158,7 +1165,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       <div class="blk">
         <h3>Components and tokens</h3>
         <div class="cv" style="--k:0.44;--km:0.3"><div class="cv-row"><div class="cvline"><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Payments Calendar</span><img class="zoom" srcset="../assets/70e5500e42da2a.webp 1x, ../assets/7dd28c80039c0e.webp 2x" data-full="../assets/3e0bd069da4b1b.webp" style="--w:1053px;--h:448px" alt="Payments Calendar component"></figure><div class="cvcol"><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Day cell</span><img class="zoom" srcset="../assets/aebd996bb97133.webp 1x, ../assets/b877d8c2181ca8.webp 2x" data-full="../assets/5f6284720b6219.webp" style="--w:535px;--h:72px" alt="Day cell component"></figure><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Section Header</span><img class="zoom" srcset="../assets/d4f781c8ec4f99.webp 1x, ../assets/deb93ca4b5c243.webp 2x" data-full="../assets/9fffd0a4bcb8f4.webp" style="--w:680px;--h:33px" alt="Section Header component"></figure><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Event Card</span><img class="zoom" srcset="../assets/0cf998eea9ada1.webp 1x, ../assets/4714fe0754639c.webp 2x" data-full="../assets/d651cdd2f92f30.webp" style="--w:771px;--h:80px" alt="Event Card component"></figure><figure class="cvg cmp"><span class="cv-tag"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Search Field</span><img class="zoom" srcset="../assets/5ae0603881c929.webp 1x, ../assets/e3ee8f6fc08329.webp 2x" data-full="../assets/1f5d7ddc1a9738.webp" style="--w:760px;--h:60px" alt="Search Field component"></figure></div></div></div></div>
-        <div class="toks wide"><p class="cap">Tokens used in the module</p><div class="tok"><i class="tp" style="background:#FFFFFF"></i><div><b>Neutral/neutral100</b><span>calendar and chip background</span></div></div><div class="tok"><i class="tp" style="background:#ECECEE"></i><div><b>Neutral/neutral95</b><span>search field</span></div></div><div class="tok"><i class="tp" style="background:#3A3941"></i><div><b>Neutral/neutral20</b><span>headings and dates</span></div></div><div class="tok"><i class="tp t">R</i><div><b>shape/large</b><span>calendar, module padding</span></div></div><div class="tok"><i class="tp t">R</i><div><b>shape/medium</b><span>search field</span></div></div><div class="tok"><i class="tp t">R</i><div><b>shape/<x-nw>extra-large</x-nw></b><span>filter chips</span></div></div><div class="tok"><i class="tp t">Aa</i><div><b>M3/headline/small</b><span>list heading</span></div></div><div class="tok"><i class="tp t">Aa</i><div><b>M3/title/medium</b><span>group date</span></div></div><div class="tok"><i class="tp t">Aa</i><div><b>M3/body/large</b><span>captions and labels</span></div></div></div>
+        <div class="toks wide"><p class="cap">Tokens used in the module</p><div class="tok"><i class="tp" style="background:#FFFFFF"></i><div><b>Neutral/<wbr>neutral100</b><span>calendar and chip background</span></div></div><div class="tok"><i class="tp" style="background:#ECECEE"></i><div><b>Neutral/<wbr>neutral95</b><span>search field</span></div></div><div class="tok"><i class="tp" style="background:#3A3941"></i><div><b>Neutral/<wbr>neutral20</b><span>headings and dates</span></div></div><div class="tok"><i class="tp t">R</i><div><b>shape/<wbr>large</b><span>calendar, module padding</span></div></div><div class="tok"><i class="tp t">R</i><div><b>shape/<wbr>medium</b><span>search field</span></div></div><div class="tok"><i class="tp t">R</i><div><b>shape/<wbr><x-nw>extra-large</x-nw></b><span>filter chips</span></div></div><div class="tok"><i class="tp t">Aa</i><div><b>M3/<wbr>headline/<wbr>small</b><span>list heading</span></div></div><div class="tok"><i class="tp t">Aa</i><div><b>M3/<wbr>title/<wbr>medium</b><span>group date</span></div></div><div class="tok"><i class="tp t">Aa</i><div><b>M3/<wbr>body/<wbr>large</b><span>captions and labels</span></div></div></div>
       </div>
     </div>
   </section>
