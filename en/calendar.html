@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment Calendar · Eleonora, Senior Product Designer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
+<style>
+/* Шкала отступов: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 160.
+   Между разделами 160 (мобилка 112), между блоками раздела 64 (мобилка 48), заголовок блока → текст 16,
+   текст → карточки и макеты 32, между карточками 12–16. Разделы отделены заметно сильнее, чем блоки внутри. */
+/* Скругления те же, что на главной: крупные блоки 28, карточки 20, мелкие 16.
+   Где браузер умеет corner-shape, кривая как в iOS и радиусы 36 / 26 / 20, тоже как на главной. */
+@supports (corner-shape:superellipse(1.5)){
+  :root{--r:36px;--r-card:26px;--r-sm:20px}
+  .card,.toks,.fui,.cv,.cset-b,.stat,.method,.story,.opt,.hyp,.obs,.rbtn,.nda,.ix,.metrics,.scene,.shot,.stack,.media:not(.cmp),.totop,.fig img,.concept,details.more,.next,.xbtn,.cover-media .case-stage{corner-shape:superellipse(1.5)}
+}
+:root{--r-card:20px;--r-sm:16px;
+  --bg:#0A0A0B; --tile:#151516; --tile-2:#1E1E20; --line:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.14);
+  --text:#F5F5F5; --body:#A3A3A8; --muted:#85858B;
+  --primary:#F5F5F5; --on-primary:#0A0A0B;
+  --case:#DCD7F9; --case-ink:#C9C4F5; --ink:#1D1840; --ink-2:#4A4573;
+  --sans:'Onest','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --page-x:clamp(16px,3vw,40px); --gap:16px;
+}
+:root{--r:28px}
+@supports (corner-shape:superellipse(1.5)){:root{--r:36px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1600px;margin:0 auto;padding:0 var(--page-x)}
+a:focus-visible,button:focus-visible,summary:focus-visible,img:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;height:88px}
+.back{display:inline-flex;align-items:center;gap:10px;font-size:16px;color:var(--body);padding:10px 0;transition:color .2s}
+.back:hover{color:var(--text)}
+.back svg{position:relative;top:1px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.back:hover svg{transform:translateX(-3px)}
+.hr{display:flex;align-items:center;gap:24px}
+.btn-secondary{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid var(--line-strong);transition:background .25s}
+.btn-secondary:hover{background:var(--tile)}
+.lang{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500}
+.lang a{display:flex;align-items:center;height:40px;padding:0 6px;color:var(--muted)}
+.lang a.on{color:var(--text)}
+.lang i{width:1px;height:12px;background:var(--line-strong)}
+
+/* ---------- Обложка: заголовок в строку, под ним итог и факты, ниже приложение и веб рядом ---------- */
+.cover{padding:24px 0 48px}
+.cover h1{font-size:clamp(64px,8.4vw,136px);font-weight:600;letter-spacing:-.055em;line-height:.92;margin-top:20px;white-space:nowrap}
+.cover-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;margin-top:48px}
+.cover .lead{font-size:22px;line-height:1.45;letter-spacing:-.012em;color:#DEDEE2;text-wrap:pretty;max-width:600px}
+.meta-r{display:flex;flex-direction:column;gap:28px;min-width:0}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{font-size:17px;margin-top:8px;white-space:nowrap}
+.cover-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);height:clamp(600px,calc(min(100vw,1600px) * .48),880px)}
+.cover-media .device{height:calc(100% - 64px);max-height:840px}
+.scene{position:relative;border-radius:var(--r);overflow:hidden;background:var(--case)}
+.scene::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(244,242,255,.85),transparent 72%);pointer-events:none}
+/* Десктоп максимально крупно при равных полях сверху и снизу */
+.scene.web{container-type:size}
+.scene.web img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92cqw,calc((100cqh - 64px) * 1.3393));max-width:none;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(29,24,64,.05),0 1px 3px rgba(29,24,64,.04),0 24px 64px -24px rgba(29,24,64,.16)}
+/* NDA: заметная плашка рядом с фактами, видна на первом экране */
+.nda{display:flex;gap:16px;align-items:center;background:rgba(201,196,245,.11);border:1px solid rgba(201,196,245,.32);border-radius:var(--r-sm);padding:16px 20px;font-size:15px;line-height:1.5;color:#D6D3EC}
+.nda .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--case-ink);color:var(--ink)}
+
+/* ---------- Версия кейса: кратко или подробно ---------- */
+/* Переключатель версии: узкая капсула по центру, между обложкой и текстом. Он же есть в меню навигации */
+.readrow{display:flex;justify-content:center;margin-top:64px}
+.mode{display:inline-flex;padding:4px;border-radius:999px;background:var(--tile);border:1px solid var(--line-strong);position:relative}
+.mode button{position:relative;z-index:1;flex:none;display:flex;align-items:baseline;justify-content:center;gap:8px;height:48px;line-height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:500;color:var(--body);white-space:nowrap;transition:color .25s}
+.mode button small{font-size:14px;font-weight:400;color:var(--muted);transition:color .25s}
+.mode button[aria-pressed="true"]{color:var(--on-primary)}
+.mode button[aria-pressed="true"] small{color:rgba(10,10,11,.55)}
+/* Ползунок по ширине активной кнопки: поля у текста одинаковые с обеих сторон */
+.mode .thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--primary);transition:transform .35s cubic-bezier(.3,.9,.3,1),width .35s cubic-bezier(.3,.9,.3,1)}
+.mode.sm{display:flex;width:100%;margin-bottom:8px;background:rgba(255,255,255,.05);border-color:transparent}
+.mode.sm button{flex:1 1 auto;height:40px;line-height:40px;padding:0 12px;font-size:15px;gap:6px}
+.mode.sm button small{font-size:13px}
+.readrow p{font-size:15px;line-height:1.45;color:var(--muted)}
+
+/* ---------- Плавающая навигация по разделам ---------- */
+.fnav{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.fnav.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+/* Навигация и «Наверх» уходят вниз одинаково, пока листаешь вниз, и возвращаются при прокрутке вверх */
+body.bars-away .fnav.on{opacity:0;transform:translate(-50%,calc(100% + 40px));pointer-events:none}
+.fnav-btn{display:flex;align-items:center;gap:14px;height:52px;padding:0 10px 0 22px;border-radius:999px;background:rgba(32,32,35,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:15px;font-weight:500;white-space:nowrap}
+.fnav-btn .cnt{font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.fnav-btn .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:transform .3s}
+.fnav.open .fnav-btn .ic{transform:rotate(180deg)}
+.fnav-ring{width:18px;height:18px;flex:none}
+.fnav-ring circle{fill:none;stroke-width:2.5}
+.fnav-list{position:absolute;left:50%;bottom:64px;transform:translate(-50%,8px);width:320px;max-height:min(64vh,520px);overflow:hidden;display:flex;flex-direction:column;padding:8px;border-radius:20px;background:rgba(32,32,35,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.fnav.open .fnav-list{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.fnav-list [data-toc]{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.fnav-list [data-toc]::-webkit-scrollbar{display:none}
+/* Вместо полосы прокрутки: край списка растворяется, пока за ним есть пункты */
+.fnav-list [data-toc].fb{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+.fnav-list [data-toc].ft{-webkit-mask-image:linear-gradient(transparent,#000 40px);mask-image:linear-gradient(transparent,#000 40px)}
+.fnav-list [data-toc].ft.fb{-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 56px),transparent)}
+.fnav-list a{display:block;padding:11px 14px;border-radius:12px;font-size:15px;line-height:1.3;color:var(--body);transition:background .15s,color .15s}
+.fnav-list a:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.fnav-list a.on{color:var(--text);background:rgba(201,196,245,.12)}
+body.short .L{display:none!important}
+
+/* ---------- Отступы ----------
+   Шаг 8. Шкала: 8 · 12 · 16 · 24 · 28 · 32 · 48 · 80 · 128.
+   Между разделами 128. Между смысловыми блоками раздела 80, от вводного абзаца раздела до первого блока 48.
+   Внутри блока: заголовок → то, что под ним, 16; текст → таблица, карточки или макет и обратно 32; абзац → абзац 16;
+   подгруппа со своими заголовками (пара макетов) 48.
+   Сетки: карточки через 16, текст и макет рядом через 32, колонка заголовков 300, до содержимого 96.
+   Карточка: поля 28, заголовок → текст 12, подпись → значение 8, смысловые части карточки через 24. */
+/* ---------- Шрифтовая шкала ----------
+   Заголовки: 36 раздел · 30 вводная фраза · 26 блок · 22 акцент · 18 карточка.
+   Текст: 19 основной · 17 в карточках, таблицах и подписях к цифрам · 15 служебный · 13 мета.
+   Цифры: 72 главные · 56 в карточках · 36 малые. */
+/* ---------- Разделы: заголовок слева прилипает, содержание справа ---------- */
+main{margin-top:32px}
+.sec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:96px;padding:80px 0}
+.sec + .sec{padding-top:80px}
+.sec-side .stick{position:sticky;top:32px}
+h2{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+.sec-body{display:flex;flex-direction:column;gap:32px;min-width:0}
+/* 64 только между смысловыми блоками; внутри блока 16 и 32 */
+.sec-body > .blk + *,.sec-body > * + .blk{margin-top:32px}
+/* Вводный абзац раздела («Цель») ближе к первому блоку: 48, а не 64 */
+.sec-body > .prose:first-child + .blk{margin-top:16px}
+/* Заголовок привязан к тому, что под ним: 16. Текст → таблица, карточки, макет: 32 */
+.blk > h3 + *,.sec-body > .lead-l + *{margin-top:-16px}
+.blk > .grid3 + .cap{margin-top:-16px}
+.blk{display:flex;flex-direction:column;gap:32px}
+h3{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.2;text-wrap:balance}
+h4{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.lead-l{font-size:30px;line-height:1.25;letter-spacing:-.025em;font-weight:500;color:var(--text);text-wrap:balance}
+.prose{display:flex;flex-direction:column;gap:16px}
+.prose p,.prose li{font-size:19px;line-height:1.6;color:var(--body)}
+.prose b,.card b,.tbl b,.obs b,.hyp b,.callout b{color:var(--text);font-weight:500}
+.prose ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.prose li{padding-left:24px;position:relative}
+.prose li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.callout{font-size:22px;line-height:1.5;color:var(--text);padding:4px 0 4px 24px;border-left:2px solid var(--case-ink)}
+x-nw{white-space:nowrap}
+.cap{font-size:15px;line-height:1.5;color:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+.card{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:12px}
+.card p{font-size:17px;line-height:1.55;color:var(--body)}
+.card .lbl{font-size:15px;color:var(--muted)}
+/* Интервью: роль, затем два вопроса. Подпись вопроса мелкая и приглушенная, ответ основным цветом */
+/* Строки карточек выровнены между собой: вопросы начинаются на одной высоте во всех трех */
+.qa-grid{grid-template-rows:auto auto auto}
+.qa{padding:0 28px;gap:0;display:grid;grid-row:span 3;grid-template-rows:subgrid}
+.qa h4{padding:28px 0 24px}
+.qa dl{display:contents}
+.qa dl div{padding:24px 0;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+.qa dl div:last-child{padding-bottom:28px}
+.qa dt{font-size:15px;color:var(--muted)}
+.qa dd{font-size:17px;line-height:1.5;color:var(--text);text-wrap:pretty}
+.card.key{padding:28px;gap:12px}
+.card.key h3{font-size:26px}
+.card.key p{font-size:19px;line-height:1.55}
+
+/* Картинки: углы макетов залиты фоном, у всех одинаковое скругление; ширина колонки, не выше экрана */
+.fig{display:flex;flex-direction:column;align-items:center;min-width:0}
+.fig img{max-width:100%;max-height:min(86vh,820px);width:auto;height:auto;border-radius:var(--r-card)}
+.fig .cap{align-self:stretch}
+.zoom{cursor:zoom-in}
+/* Блок: заголовок → текст → карточки → макет. Все по одной левой границе, сверху вниз, без колонок рядом с картинкой.
+   Макет лежит на подложке цвета своего фона во всю ширину колонки: если картинку ограничивает высота экрана,
+   по бокам продолжается тот же фон, и блок не становится уже. */
+.shot{position:relative;display:flex;justify-content:center;background:var(--pbg,#F3F3F3);border-radius:var(--r);overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+/* Пример рядом с текстом: слева пояснения и карточки столбиком, справа макет. Макет остается на виду, пока читаешь левую колонку */
+.aside{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.aside > .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.aside > .shot{position:sticky;top:96px}
+.aside .opt{flex-direction:row;align-items:flex-start;gap:16px}
+.aside .opt > div{display:flex;flex-direction:column;gap:12px}
+.aside .stat .big{font-size:44px}
+/* Карточки слева растягиваются до высоты макета, если он выше */
+.aside.fill{align-items:stretch}
+.aside.fill > .col > *{flex:1 1 auto}
+.aside.fill > .media{position:relative;top:auto}
+.aside.fill:has(> .media.cmp){align-items:start}
+.aside.fill:has(> .media.cmp) > .col{align-self:stretch}
+/* Большое решение: во всю колонку, но целиком помещается в экран */
+.shot.wide img{width:100%;height:auto;max-height:calc(100vh - 160px);object-fit:contain}
+/* Макет рядом с карточками. Высота по пропорции картинки (--ar), а если карточки слева выше, макет растягивается до них.
+   Скриншот с ровным фоном обрезается по краям (cover), мозаика из нескольких экранов добирает высоту фоном плиток */
+.media{position:relative;min-width:0;border-radius:var(--r-card);overflow:hidden}
+.media::before{content:"";display:block;padding-top:var(--ar,75%)}
+.media > img,.media > .mosaic{position:absolute;inset:0;width:100%;height:100%}
+.media > img{object-fit:cover;background:var(--pbg,#F3F3F3)}
+.media.crop::before{padding-top:0}
+.aside > .media{position:sticky;top:96px}
+/* Составные макеты (несколько экранов на светлой подложке). Скругление подложки считается от ширины картинки,
+   поэтому оно всегда концентрично скруглениям экранов внутри: (радиус экрана + поле) / ширина = 4,75% */
+.media.cmp{border-radius:0;overflow:visible;container-type:inline-size;background:none}
+.media.cmp > img{object-fit:fill;background:none;border-radius:0}
+.aside.fill > .media.cmp{align-self:start}
+.pair .media{align-self:end}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.shots .shot img{max-height:none;width:100%}
+.shotw{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* Пара макетов: заголовок, пояснение и картинка каждого в своей колонке, картинки на одной линии */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:12px;margin-top:16px}
+.pair p{font-size:17px;line-height:1.5;color:var(--body);margin-bottom:12px}
+.pair .shot{align-self:end}
+.shotw .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
+.shotw .ic.no{background:#F2B8B5;color:#7A1F1A}.shotw .ic.yes{background:#A8DDB5;color:#14532D}
+.shotw h4{display:flex;align-items:center;gap:10px}
+.opts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts .opt{padding:28px}
+.stats3 .stat{padding:28px}
+.stats3 .stat .big{font-size:56px}
+.sw2 .card{padding:28px;gap:12px}
+/* Три колонки одинаковой ширины, средняя цифра ровно по центру блока. Цифры и подписи по центру колонки, между колонками тонкие разделители */
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--tile-2);border-radius:var(--r-card);padding:36px 0}
+.metric{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.metric + .metric{border-left:1px solid var(--line-strong)}
+.metric b,.big{display:block;font-size:72px;font-weight:500;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:1360px){.metric b{font-size:60px}}
+.metric p{font-size:14px;line-height:1.55;color:var(--body);margin-top:12px;white-space:nowrap}
+@media (max-width:1360px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:0 16px}.metric p{white-space:normal}}
+.stat{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px}
+.stat .big{font-size:56px}
+.stat p{font-size:17px;line-height:1.55;color:var(--body);margin-top:12px}
+
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.method{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px}
+.method b{display:block;font-size:36px;font-weight:500;letter-spacing:-.035em;line-height:1}
+.method b small,.stat .big small{font-size:.5em;font-weight:500;letter-spacing:-.01em;margin-left:.25em;color:var(--body)}
+.method p{font-size:17px;line-height:1.45;color:var(--body);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:15px;line-height:1.3;color:var(--text);padding:9px 14px;border-radius:12px;background:var(--tile-2)}
+.role i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.r-inv{background:#F4B740}.r-iss{background:#8E87F0}
+/* Смешанный тип: два маркера внахлест */
+.role i.r-mix{position:relative;width:18px;background:none}
+.r-mix::before,.r-mix::after{content:"";position:absolute;top:0;width:10px;height:10px;border-radius:50%}
+.r-mix::before{left:0;background:#F4B740}
+.r-mix::after{left:8px;background:#8E87F0;box-shadow:0 0 0 2px var(--ring,var(--tile))}
+.tbl .r-mix,.rbtn[aria-selected="true"] .r-mix{--ring:var(--bg)}
+.rbtn[aria-selected="true"] .r-mix{--ring:var(--tile-2)}
+.tbl .r-mix{--ring:var(--bg)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:17px;line-height:1.5}
+.tbl th{font-size:13px;font-weight:400;color:var(--muted);text-align:left;padding:0 24px 14px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:18px 24px 18px 0;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+.tbl td:first-child{color:var(--text)}
+.tbl.vals td{color:var(--text)}
+.tbl.vals td:first-child{color:var(--body)}
+.tbl.vals td:nth-child(2),.tbl.vals td:nth-child(3){font-weight:500}
+.tbl tr:last-child td{border-bottom:0}
+.tbl.req td{width:50%}.tbl.req td:last-child{color:var(--text)}
+.freq{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;color:var(--text)}
+.freq i{display:inline-flex;gap:3px}
+.freq i s{width:6px;height:16px;border-radius:2px;background:var(--line-strong)}
+.freq i s.on{background:var(--case-ink)}
+
+details.more{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+details.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;font-size:18px;font-weight:500}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary span{font-size:15px;font-weight:400;color:var(--muted);margin-left:12px}
+details.more summary svg{flex:none;transition:transform .3s cubic-bezier(.2,.7,.2,1);color:var(--muted)}
+details.more[open] summary svg{transform:rotate(180deg)}
+.more-in{padding:0 28px 28px}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.more-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.more-grid .card{background:var(--tile-2);border-color:transparent}
+
+.story{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:12px}
+.story p{font-size:17px;line-height:1.55;color:var(--text);text-wrap:pretty}
+.story .who{font-size:15px;color:var(--muted)}
+
+.opt{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:12px}
+.opt .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:#3A3A41;color:#D9D9DF}
+.opt.yes{border-color:rgba(201,196,245,.45);background:linear-gradient(180deg,rgba(201,196,245,.08),rgba(201,196,245,0) 60%),var(--tile)}
+.opt.yes .ic{background:var(--case);color:#1E1A4A}
+.opt h4{font-size:18px}
+.opt p{font-size:17px;line-height:1.5;color:var(--body)}
+.opt.no h4{color:var(--body)}
+
+/* Свитчеры: только переключатели, в одну строку */
+.sws{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+/* Оба состояния 51×31, как в iOS. Выключенный трек светлее, чтобы его край читался так же четко, как у включенного */
+.tg{width:51px;height:31px;border-radius:999px;background:#4A4A50;position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#FFF;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.tg.on{background:#FF6A2B}.tg.on::after{left:22px}
+
+/* Гипотезы: каждая карточка верстается сама по себе, карточки одной высоты */
+.hyp{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:24px}
+
+.hyp-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hyp-top .lbl{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.st.ok{background:var(--case);color:#1E1A4A}
+.st.bad{background:#3A3A41;color:#D9D9DF}
+.hyp p{font-size:17px;line-height:1.55;color:var(--body)}
+.dots{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.dots .d{display:flex;gap:6px}
+.dots s{display:block;width:14px;height:14px;border-radius:50%;background:var(--tile-2);box-shadow:inset 0 0 0 1px var(--line-strong);transition:background .3s,box-shadow .3s}
+.dots.go s.on{background:var(--case-ink);box-shadow:none}
+.dots em{font-style:normal;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dots.lg s{width:22px;height:22px}
+.dots.lg em{font-size:22px;color:var(--text);font-weight:500}
+.obs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px}
+.obs p{font-size:17px;line-height:1.55;color:var(--body)}
+
+/* Концепты: картинка концепта в карточке, подпись под ней по той же левой границе */
+/* Концепт карточкой, как гипотезы развития: макет сверху во всю ширину, текст внутри. Карточки одной высоты, поэтому низ ряда ровный */
+.concept{display:flex;flex-direction:column;gap:12px;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;padding:0 0 28px}
+.concept > :not(.cimg){padding:0 28px}
+.concept .cimg{border-radius:0;overflow:hidden;background:#FFF;margin-bottom:12px}
+.concept .cimg img{width:100%;height:auto}
+.concept p{font-size:17px;line-height:1.55;color:var(--body);text-wrap:pretty}
+
+/* Роли */
+.roles{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:var(--gap);align-items:stretch}
+.rlist{display:flex;flex-direction:column;gap:var(--gap)}
+.rbtn{position:relative;text-align:left;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;overflow:hidden;transition:border-color .25s,background .25s}
+.rbtn:hover{border-color:var(--line-strong)}
+.rbtn h4{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rbtn h4 svg{flex:none;color:var(--muted);transition:transform .25s,color .25s}
+.rbtn p{font-size:17px;line-height:1.5;color:var(--body);max-width:236px}
+.rbtn[aria-selected="true"]{background:var(--tile-2);border-color:var(--line-strong)}
+.rbtn[aria-selected="true"] h4 svg{color:var(--text);transform:translateX(3px)}
+/* Линия прогресса в потоке карточки: поля сверху и снизу одинаковые, трек виден у всех ролей */
+.rbtn .bar{display:block;margin-top:12px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.rbtn .bar i{display:block;height:100%;width:0;background:var(--case-ink)}
+.rbtn[aria-selected="true"] .bar i{width:100%}
+.roles.auto .rbtn[aria-selected="true"] .bar i{width:0;animation:fill var(--t,4s) linear forwards}
+@keyframes fill{to{width:100%}}
+/* Макет роли: высота как у списка ролей слева, ширина колонки. Картинка целиком и по центру; низ макета мягко растворяется в фон, поэтому поля сверху и снизу ровные */
+.stack{position:relative;min-height:420px;cursor:zoom-in;background:var(--pbg,#F6F6F6);border-radius:var(--r);overflow:hidden}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;opacity:0;transition:opacity .22s ease-in}
+.stack img.on{opacity:1;transition:opacity .38s ease-out .18s}
+.role-desc{display:none;font-size:17px;line-height:1.55;color:var(--body)}
+
+/* Гипотезы развития: у каждой маленькое превью того, как это могло бы выглядеть в продукте */
+.idea{padding:0;gap:0;overflow:hidden}
+.idea .ui{height:220px;margin:0;border-radius:0;background:var(--case);display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+.idea .ui::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(244,242,255,.8),transparent 75%)}
+.idea .tx{padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px}
+.mui{position:relative;width:100%;max-width:300px;background:#FFF;border-radius:18px;box-shadow:0 1px 2px rgba(29,24,64,.06),0 12px 28px -8px rgba(29,24,64,.22);color:#1B1B1F;font-size:13px;line-height:1.35}
+.mui.push{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.92)}
+.mui .app{width:36px;height:36px;border-radius:9px;background:#FF6724;display:grid;place-items:center;color:#FFF;font-weight:700;font-size:16px}
+.mui .hd{display:flex;justify-content:space-between;color:#6E6E76;font-size:12px}
+.mui .hd b{color:#1B1B1F;font-weight:600;font-size:13px}
+.mui.list{padding:6px 14px}
+.mui .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #EFEFF2}
+.mui .r:last-child{border-bottom:0}
+.mui .r span{color:#6E6E76;font-size:12px;display:block}
+.mui .r b{font-weight:500}
+.mui p,.mui b{color:#1B1B1F}.mui p{font-size:13px;line-height:1.4}
+.mui .r span,.mui .tot span{color:#6E6E76}
+.chip{font-style:normal;font-size:11.5px;font-weight:500;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:#E3F5E8;color:#1F7A3A}.chip.wait{background:#FFF1E0;color:#B25A00}.chip.no{background:#FDE7E7;color:#B42318}
+.mui .tot{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0 7px}
+.mui .tot b{font-size:15px;font-weight:600}
+.rows{border-top:1px solid var(--line)}
+.rows .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;padding:28px 0;border-bottom:1px solid var(--line)}
+.rows .row p{font-size:17px;line-height:1.6;color:var(--body);text-wrap:pretty}
+.ix{display:flex;flex-direction:column;gap:24px;background:var(--tile-2);border-radius:var(--r-card);padding:40px}
+.ix-row{display:grid;grid-template-columns:160px minmax(0,1fr) 120px;align-items:center;gap:24px}
+.ix-row span{font-size:15px;color:var(--body)}
+.ix-row b{font-size:36px;font-weight:500;letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums}
+.ix-bar{position:relative;height:40px;border-radius:12px;background:rgba(255,255,255,.04);overflow:hidden}
+.ix-bar i{display:block;height:100%;width:0;border-radius:12px;background:var(--line-strong);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.ix-row.before .ix-bar i{background:rgba(201,196,245,.34)}
+.ix-row.after .ix-bar i{background:var(--case-ink)}
+
+.ix.go .ix-bar i{width:var(--w)}
+.ix-foot{display:flex;justify-content:space-between;align-items:baseline;padding-top:24px;border-top:1px solid var(--line)}
+.ix-foot p{font-size:15px;color:var(--body)}
+.ix-foot b{font-size:36px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--case-ink)}
+
+/* Краткая версия: скрытые разделы свернуты прямо на своем месте. Нажатие раскрывает их здесь же, страница не прыгает */
+.xbar{display:none;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:96px;padding:64px 0}
+body.short .xbar{display:grid}
+.xbtn{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;background:var(--tile);border:1px solid var(--line-strong);border-radius:var(--r-card);padding:24px 28px;text-align:left;transition:border-color .25s,background .25s}
+.xbtn:hover{border-color:rgba(255,255,255,.3);background:var(--tile-2)}
+.xbtn b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.xbtn span{display:block;font-size:15px;line-height:1.45;color:var(--body);margin-top:6px}
+.xbtn .go{flex:none;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted);white-space:nowrap}
+.xbtn .go i{width:44px;height:44px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+main.reveal .L{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:48px;margin-top:128px;transition:border-color .3s}
+.next:hover{border-color:var(--line-strong)}
+.next .kicker{margin-bottom:16px}
+.next h2{font-size:56px}
+.next .arr{width:88px;height:88px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.next:hover .arr{transform:translateX(6px)}
+footer{display:flex;justify-content:space-between;align-items:center;padding:48px 0 64px;font-size:14px;color:var(--muted)}
+
+/* Наверх: такая же стеклянная капсула, как навигация, на одной с ней линии. Без стрелки: при наведении слово уезжает вверх */
+.totop{position:fixed;right:var(--page-x);bottom:24px;z-index:55;height:52px;padding:0 22px;border-radius:999px;background:rgba(32,32,35,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);color:var(--text);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(calc(100% + 40px));pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
+.totop .arr{display:none}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.totop .roll{display:block;height:20px;line-height:20px;overflow:hidden}
+.totop .roll span{display:block;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.totop:hover .roll span,.totop.go .roll span{transform:translateY(-100%)}
+.totop.go{transform:translateY(-12px);opacity:0;transition:opacity .35s .15s,transform .5s cubic-bezier(.4,0,.2,1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Курсор как на главной: точка, на ссылках круг, на макетах «Увеличить» */
+.cursor{position:fixed;left:0;top:0;z-index:300;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:999px;background:var(--text);mix-blend-mode:difference;
+  transition:width .25s cubic-bezier(.2,.7,.2,1),height .25s cubic-bezier(.2,.7,.2,1),margin .25s cubic-bezier(.2,.7,.2,1),opacity .2s;display:flex;align-items:center;justify-content:center;opacity:0}
+.cursor.on{opacity:1}
+.cursor.link{width:44px;height:44px;margin:-22px 0 0 -22px}
+/* На светлых макетах круг темный, иначе он сливается с фоном картинки */
+.cursor.view{width:112px;height:112px;margin:-56px 0 0 -56px;mix-blend-mode:normal;background:rgba(10,10,11,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cursor span{font-size:14px;font-weight:600;color:var(--text);opacity:0;transition:opacity .2s;white-space:nowrap}
+.cursor.view span{opacity:1}
+@media (hover:hover) and (pointer:fine){ html.has-cursor,html.has-cursor *{cursor:none!important} }
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,10,.94);display:none;overflow:hidden;cursor:zoom-in}
+.lb.on{display:block}
+.lb img{position:absolute;left:50%;top:50%;max-width:none;corner-shape:superellipse(1.5);transform-origin:0 0;user-select:none;-webkit-user-drag:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.lb.lilac img{background:#DCD7F9;padding:56px;box-sizing:content-box}
+.lb.zoomed{cursor:grab}.lb.drag{cursor:grabbing}.lb.drag img{transition:none}
+.lb-close{position:absolute;right:24px;top:24px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;z-index:2;cursor:pointer}
+.lb-close:hover{background:rgba(255,255,255,.18)}
+.lb-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:14px;color:rgba(255,255,255,.6);z-index:2;pointer-events:none}
+
+
+/* Макеты в Figma: интерфейс Figma, холсты и компоненты */
+.fui{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#2C2C2C;border:1px solid rgba(255,255,255,.08);border-radius:var(--r-card);overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.fui-p{padding:16px 0 18px;min-width:0}
+.fui-p + .fui-p{border-left:1px solid rgba(255,255,255,.08)}
+.fui-h{font-size:12px;font-weight:600;color:#FFFFFF;padding:0 16px 10px}
+.fui ul{list-style:none;margin:0;padding:0 8px}
+.fui li{display:flex;align-items:center;gap:8px;height:28px;padding:0 8px;border-radius:5px;font-size:12px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden}
+.fui li span{overflow:hidden;text-overflow:ellipsis}
+.fui-pages li.h{color:rgba(255,255,255,.45)}
+.fui-pages li.gap{height:10px}
+.fui li.sel{background:#0C8CE9;color:#FFFFFF}
+.fui-layers li{padding-left:calc(8px + var(--d) * 16px)}
+.fui-layers li svg{flex:none;color:rgba(255,255,255,.55)}
+.fui-layers li.i{color:#C4A1FF}.fui-layers li.i svg{color:#C4A1FF}
+.fui-layers li.sel,.fui-layers li.sel svg{background:#7B61FF;color:#FFFFFF}
+/* Холст: листается вбок, масштаб общий для секций одной страницы */
+.cv{background:#D6D6DA;border-radius:var(--r-card);overflow:hidden;position:relative}
+.cv-row{display:flex;gap:32px;align-items:flex-start;overflow-x:auto;padding:24px 28px 28px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.cv-row::-webkit-scrollbar{display:none}
+.cv-row.drag{cursor:grabbing;user-select:none}
+.cvg{flex:none;display:flex;flex-direction:column;gap:10px;margin:0}
+.cvg img{display:block;box-shadow:0 0 0 1px rgba(0,0,0,.14);width:calc(var(--k) * var(--w));height:calc(var(--k) * var(--h));max-width:none;border-radius:6px;-webkit-user-drag:none}
+.cv-tag{align-self:flex-start;font-size:13px;line-height:1;font-weight:500;color:#1E1E1E;background:#FFFFFF;border-radius:6px;padding:7px 10px;font-family:Inter,system-ui,sans-serif}
+.cv::after{content:"";position:absolute;top:0;right:0;bottom:0;width:48px;background:linear-gradient(90deg,rgba(214,214,218,0),#D6D6DA);pointer-events:none}
+/* Компоненты: набор вариантов в пунктирной рамке, как в Figma */
+.cset{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cset-h{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#C4A1FF;font-family:Inter,system-ui,sans-serif}
+.cset-b{margin:0;background:#F5F5F5;border:1.5px dashed #9747FF;border-radius:10px;padding:20px;overflow:hidden}
+.cset-b img{display:block;width:min(100%,var(--w));height:auto}
+.cset-p{font-size:14px;line-height:1.45;color:var(--muted)}
+.cgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:start}
+.ccol{display:flex;flex-direction:column;gap:24px;min-width:0}
+.toks{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:24px 28px 8px}
+.toks > .cap{margin-bottom:8px}
+.tok{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.tok b{display:block;font-size:16px;font-weight:500;color:var(--text);line-height:1.3}
+.tok span{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px}
+.tp{width:36px;height:36px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:grid;place-items:center;font-style:normal}
+.tp.t{background:var(--tile-2);color:var(--case-ink);font-size:14px;font-weight:500}
+@media (max-width:1100px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.fui{grid-template-columns:minmax(0,1fr)}.fui-p + .fui-p{border-left:0;border-top:1px solid rgba(255,255,255,.08)}.cv{--k:var(--km)!important;margin:0 calc(-1 * var(--page-x));border-radius:0}.cv-row{padding:16px 20px 20px;gap:20px}.cset-b{padding:14px}.toks{padding:18px 20px 4px}.tok{padding:12px 0}}
+/* Сцена: отдельная плитка, приглушённый цвет кейса, прототип из Figma */
+.case-stage{--stage:#DCD7F9;--glow:rgba(240,238,254,.9);--shd:rgba(60,44,150,.22);position:relative;border-radius:var(--r);overflow:hidden;min-height:720px;background:var(--stage)}
+.case-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 40%,var(--glow),transparent 70%)}
+.device{position:absolute;left:50%;top:50%;height:calc(100% - 96px);max-height:720px;width:auto;aspect-ratio:886/1840;transform:translate(-50%,-50%) translateY(24px);opacity:0;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s;isolation:isolate}
+/* Тень корпуса обычным box-shadow по форме телефона: filter:drop-shadow в Chrome теряет куски при ресайзе */
+.device::before{content:"";position:absolute;inset:.6% 1%;border-radius:13%/6.3%;box-shadow:0 32px 48px var(--shd),0 8px 16px rgba(20,20,40,.08);z-index:-1;pointer-events:none}
+.case-stage.seen .device{transform:translate(-50%,-50%);opacity:1}
+.bezel{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.screen{position:absolute;left:3.792%;top:1.826%;width:92.434%;height:96.33%;overflow:hidden;background:#F2F2F3;border-radius:7%/3.3%}
+.canvas{position:absolute;left:0;top:0;width:780px;height:1688px;transform-origin:0 0}
+.layer{position:absolute;left:0;top:0;width:780px;height:1688px;overflow:hidden;background:#F2F2F3}
+.layer img,.fixed{position:absolute;left:0;width:780px;display:block}
+.scroll{position:absolute;left:0;top:0;width:780px;will-change:transform}
+.scroll img{position:static}
+.top0{top:0}.bot0{bottom:0}
+.cal{transform:translateX(100%)}
+.cal-sel{position:absolute;inset:0;opacity:0;transition:opacity .2s}
+.cal-sel.on{opacity:1}
+.layer .pick{position:absolute;left:255px;top:980.5px;width:82px;height:82px;opacity:0;transform:scale(.6);transition:transform .28s cubic-bezier(.3,1.35,.5,1),opacity .15s}
+.layer .pick.on{opacity:1;transform:none}
+.press-hl{position:absolute;left:31px;top:1402px;width:718px;height:152px;border-radius:36px;background:rgba(20,20,40,.07);opacity:0;transition:opacity .18s}
+.press-hl.on{opacity:1}
+.layer .nav{z-index:2;opacity:0;transition:opacity .22s}
+.layer .nav.on{opacity:1}
+.tap{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(20,20,40,.16);opacity:0;pointer-events:none;z-index:9}
+.tap.go{animation:tap .55s ease-out}
+@keyframes tap{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.15)}}
+.fixed{z-index:8}
+.screen{border-radius:13% / 6%;background:#EEF1F6}
+
+
+.cover-media .case-stage{min-height:0;height:100%}
+.cover-media .case-stage{border-radius:var(--r)}
+/* Телефон вписывается и по высоте, и по ширине колонки, чтобы на планшете не обрезался */
+.cover-media .case-stage{container-type:size}
+.cover-media .case-stage .device{height:min(calc(100cqh - 64px),calc((100cqw - 48px) * 1840 / 886),840px)}
+@media (max-width:1100px) and (min-width:761px){ .cover-media{height:clamp(440px,60vw,600px)} }
+
+/* ================= Планшет и мобилка =================
+   Шкала та же, шаг 8, но мельче: разделы 96, блоки 64, текст → макет 24, заголовок → текст 12, карточки через 12, поля карточки 20. */
+@media (max-width:1100px){
+  .sec,.xbar{grid-template-columns:minmax(0,1fr);gap:24px}
+  .sec-side .stick{position:static}
+  .xbtn{grid-column:1}
+  /* Итоговое решение: роли переключателем над макетом, макет на всю ширину 4:3, описание роли под ним, без авто-смены */
+  .roles{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rlist{flex-direction:row;gap:0;padding:4px;border-radius:999px;background:var(--tile);border:1px solid var(--line-strong);justify-self:start;max-width:100%}
+  .rlist::-webkit-scrollbar{display:none}
+  .rbtn{flex:1 1 auto;padding:9px 12px;border:0;border-radius:999px;gap:0;justify-content:center;background:transparent}
+  .rbtn:hover{border:0}
+  .rbtn .role{white-space:nowrap}
+  .rbtn .role i{margin-right:6px}
+  .rbtn h4{font-size:15px;font-weight:500;justify-content:center}
+  .rbtn[aria-selected="false"]{color:var(--body)}
+  .rbtn h4 svg,.rbtn p,.rbtn .bar{display:none}
+  .rbtn[aria-selected="true"]{background:var(--text);color:var(--on-primary)}
+  .rbtn[aria-selected="true"] .r-mix{--ring:var(--text)}
+  .stack{min-height:0;aspect-ratio:4/3}
+  .role-desc{display:block}
+  .cover-meta{grid-template-columns:minmax(0,1fr);gap:32px}
+  .aside{grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+  .aside > .media,.aside > .shot{position:relative;top:auto}
+  .aside.fill > .col > *{flex:none}
+  .media.crop::before{padding-top:var(--ar,75%)}
+  .grid3,.methods,.concepts,.hyp-grid,.qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics{padding:28px 0}.metric b{font-size:52px}
+}
+@media (max-width:760px){
+  :root{--page-x:20px;--gap:12px;--r:24px;--r-card:20px;--r-sm:16px}
+  header.top{height:72px}
+  .back{font-size:15px}
+  .hr{gap:12px}.btn-secondary{height:36px;padding:0 14px;font-size:14px}
+  /* обложка */
+  .cover{padding:8px 0 32px}
+  .cover .kicker{font-size:14px;line-height:1.4}
+  .cover h1{font-size:44px;line-height:1;letter-spacing:-.045em;white-space:normal;margin-top:12px}
+  .cover-meta{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+  .cover .lead{font-size:18px;line-height:1.5}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:16px 24px}
+  .nda{padding:14px 16px;font-size:14px;gap:12px}.nda .ic{width:36px;height:36px}
+  .cover-media{grid-template-columns:minmax(0,1fr);height:auto;gap:12px}
+  .cover-media .case-stage{height:540px}
+  .scene.web{height:auto;aspect-ratio:4/3.3}
+  .scene.web img{width:calc(100% - 32px);border-radius:8px}
+  .readrow{margin-top:40px}
+  .mode button{height:44px;line-height:44px;padding:0 18px;font-size:15px}
+  /* разделы и блоки */
+  main{margin-top:16px}
+  .sec,.xbar{padding:56px 0;gap:20px}
+  .sec + .sec{padding-top:56px}
+  h2{font-size:30px}
+  h3{font-size:22px}
+  h4{font-size:17px}
+  .sec-body{gap:24px}
+  .sec-body > .blk + *,.sec-body > * + .blk{margin-top:24px}
+  .sec-body > .prose:first-child + .blk{margin-top:16px}
+  .blk{gap:24px}
+  .blk > h3 + *,.sec-body > .lead-l + *,.blk > .grid3 + .cap{margin-top:-12px}
+  .lead-l{font-size:24px}
+  .prose p,.prose li{font-size:17px;line-height:1.6}
+  .callout{font-size:19px;padding-left:20px}
+  /* сетки в одну колонку */
+  .grid2,.grid3,.grid4,.split,.more-grid,.more-grid.c3,.opts,.aside,.concepts,.hyp-grid,.qa-grid{grid-template-columns:minmax(0,1fr)}
+  .split{gap:40px}
+  .methods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card,.stat,.method,.story,.opt,.hyp,.obs,.sw2 .card,.opts .opt,.stats3 .stat{padding:20px}
+  .concept{padding-bottom:20px}.concept > :not(.cimg){padding:0 20px}
+  .card p,.stat p,.method p,.opt p,.hyp p,.obs p,.story p,.concept p,.rows .row p{font-size:16px}
+  .stat .big,.stats3 .stat .big,.aside .stat .big{font-size:40px}
+  .method b{font-size:30px}
+  /* методы: компактный список, цифра слева, подпись справа */
+  .methods{grid-template-columns:minmax(0,1fr);gap:0}
+  .method{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;border-radius:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .method:first-child{padding-top:0}.method:last-child{border-bottom:0;padding-bottom:0}
+  .method b{font-size:26px}
+  .method p{margin-top:0;font-size:15px}
+  .card.key{padding:20px;gap:12px}.card.key h3{font-size:22px}.card.key p{font-size:16px}
+  /* интервью: без общей сетки строк */
+  .qa{display:flex;flex-direction:column;padding:0 20px}
+  .qa h4{padding:20px 0 16px}
+  .qa dl{display:block}.qa dl div{padding:16px 0}.qa dl div:last-child{padding-bottom:20px}
+  /* рядом с макетом → под ним */
+  .aside{gap:12px}
+  .aside > .media,.aside > .shot{position:relative;top:auto}
+  .aside.fill > .col > *{flex:none}
+  .media.crop::before{padding-top:var(--ar,75%)}
+  .shot.wide img{max-height:none;width:100%}
+  /* пара макетов: заголовок, текст и макет друг под другом */
+  .pair{grid-template-columns:minmax(0,1fr);row-gap:0;margin-top:16px}
+  .pair > :nth-child(1){order:1}.pair > :nth-child(3){order:2}.pair > :nth-child(5){order:3}
+  .pair > :nth-child(2){order:4;margin-top:40px}.pair > :nth-child(4){order:5}.pair > :nth-child(6){order:6}
+  .pair h4{margin-bottom:8px}.pair p{margin-bottom:16px}
+  /* цифры результата столбиком */
+  .metrics{grid-template-columns:minmax(0,1fr);padding:8px 20px}
+  .metric{padding:24px 0}
+  .metric + .metric{border-left:0;border-top:1px solid var(--line-strong)}
+  .metric b{font-size:52px}
+  .metric p{white-space:normal}
+  /* Таблицы на телефоне: каждая строка становится карточкой со своей иерархией, без шапки */
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl td{display:block;width:auto!important}
+  .tbl tbody{display:flex;flex-direction:column;gap:var(--gap)}
+  .tbl tr{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:20px;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);corner-shape:superellipse(1.5)}
+  .tbl tr:last-child td,.tbl td{padding:0;border:0;font-size:16px;line-height:1.5}
+  .tbl td:first-child{grid-column:1/-1;font-size:17px;font-weight:500;color:var(--text)}
+  .tbl .lbl-v::before,.tbl td.lb::before{content:attr(data-label);display:block;font-size:13px;line-height:1.4;color:var(--muted);font-weight:400;margin-bottom:4px}
+  /* обращения: тема и частота в строку, пример вопроса ниже */
+  .t-faq tr{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}
+  .t-faq td:first-child{grid-column:1;grid-row:1}
+  .t-faq td:nth-child(3){grid-column:2;grid-row:1;align-self:center}
+  .t-faq td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--body);font-size:15px}
+  .freq{font-size:15px;color:var(--body)}
+  /* конкуренты: класс, примеры мелко под ним, ниже возможности и ограничения */
+  .t-comp tr{gap:0}
+  .t-comp td:nth-child(2){font-size:15px;color:var(--muted);margin-top:4px}
+  .t-comp td:nth-child(3){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .t-comp td:nth-child(4){margin-top:12px}
+  .t-comp td:nth-child(3)::before,.t-comp td:nth-child(4)::before{content:attr(data-label);display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  /* требования: что выяснили мелко, требование крупнее */
+  .tbl.req tr{gap:8px}
+  .tbl.req td:first-child{font-size:15px;font-weight:400;color:var(--muted)}
+  .tbl.req td:last-child{font-size:17px;font-weight:500;color:var(--text)}
+  /* результат и разбивка по ролям: значения в колонках с подписями */
+  .tbl.vals tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+  .t-roles tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .tbl.vals td:not(:first-child)::before,.t-roles td:not(:first-child)::before{content:attr(data-label);display:block;font-size:13px;line-height:1.35;color:var(--muted);font-weight:400;margin-bottom:6px}
+  .tbl.vals td:not(:first-child),.t-roles td:not(:first-child){font-size:17px;font-weight:500;color:var(--text)}
+  .t-roles td:first-child .role i{vertical-align:1px}
+  .tbl.vals td:first-child{color:var(--text)}
+  .tbl.vals tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tbl.vals td:nth-child(4){grid-column:1/-1;font-size:15px;font-weight:400;color:var(--muted)}
+  .tbl.vals td:nth-child(4)::before{display:inline;content:attr(data-label) ": ";font-size:15px;margin:0}
+  /* подписи разной длины: значения все равно на одной линии */
+  .tbl.vals td:nth-child(2),.tbl.vals td:nth-child(3),.t-roles td:not(:first-child){display:flex;flex-direction:column;justify-content:space-between}
+  /* наблюдение и гипотезы */
+  .obs{grid-template-columns:minmax(0,1fr);gap:16px}
+  .dots.lg s{width:18px;height:18px}.dots.lg em{font-size:19px}
+  /* итоговое решение */
+  /* результат после запуска */
+  .ix{padding:20px;gap:16px}
+  .ix-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}
+  .ix-row span{grid-column:1/-1}
+  .ix-bar{height:28px;border-radius:8px}.ix-bar i{border-radius:8px}
+  .ix-row b,.ix-foot b{font-size:28px}
+  .ix-foot{flex-direction:column;align-items:flex-start;gap:8px;padding-top:16px}
+  details.more summary{padding:18px 20px;font-size:17px;align-items:flex-start}
+  details.more summary span{display:block;margin:4px 0 0}
+  .more-in{padding:0 20px 20px}
+  .rows{border-top:0}
+  .rows .row{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}
+  .rows .row:first-child{padding-top:0}
+  .card.idea{padding:0}
+  .idea .ui{height:200px}
+  .idea .tx{padding:20px}
+  /* краткая версия, следующий кейс, подвал */
+  .xbtn{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}
+  .next{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px;margin-top:80px}
+  .next h2{font-size:36px}
+  .next .arr{width:64px;height:64px}
+  footer{flex-direction:column;align-items:flex-start;gap:12px;padding:32px 0 120px}
+  /* Горизонтальные карусели вместо длинных стопок: карточки листаются вбок, видно край следующей */
+  .car,.t-comp tbody{display:flex!important;flex-direction:row!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1 * var(--page-x));margin-right:calc(-1 * var(--page-x));padding:0 var(--page-x);scroll-padding-left:var(--page-x);scrollbar-width:none;overscroll-behavior-x:contain;align-items:stretch}
+  .car::-webkit-scrollbar,.t-comp tbody::-webkit-scrollbar{display:none}
+  .car.drag,.t-comp tbody.drag{scroll-snap-type:none;cursor:grabbing}
+  .car img{-webkit-user-drag:none}.car.drag,.t-comp tbody.drag{user-select:none}
+  .car > *,.t-comp tr{flex:0 0 82%!important;min-width:0;scroll-snap-align:start}
+  .rlist{width:100%;justify-self:stretch;gap:2px}.rbtn{padding:8px 10px}.rbtn h4{font-size:14px}
+  .car > .qa{display:flex}
+  @media (max-width:400px){.rbtn{padding:8px 6px}.rbtn h4{font-size:13px}.rbtn .role i{margin-right:5px}}
+  /* навигация прячется, пока листаешь вниз, и возвращается при прокрутке вверх */
+  /* навигация слева, «Наверх» справа, не пересекаются */
+  .fnav{left:var(--page-x);transform:translate(0,calc(100% + 40px))}
+  .fnav.on{transform:none}
+  body.bars-away .fnav.on{transform:translate(0,calc(100% + 40px))}
+  .fnav-btn{max-width:calc(100vw - 2 * var(--page-x) - 112px);padding:0 8px 0 16px;gap:10px}
+  .fnav-btn .cnt{display:none}
+  .fnav-btn .cur{min-width:0;overflow:hidden;text-overflow:ellipsis}.fnav-btn .cnt,.fnav-btn .ic,.fnav-ring{flex:none}
+  .fnav-list{left:0;transform:translate(0,8px);width:calc(100vw - 2 * var(--page-x))}
+  .fnav.open .fnav-list{transform:none}
+  /* на телефоне «Наверх» круглой кнопкой со стрелкой, той же высоты, что навигация */
+  .totop{width:52px;padding:0}
+  .totop .roll{display:none}.totop .arr{display:block}
+}
+</style>
+<link rel="alternate" hreflang="ru" href="../calendar.html">
+<link rel="alternate" hreflang="en" href="calendar.html">
+</head>
+<body class="short">
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="index.html#cases"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All case studies</a>
+    <div class="hr">
+      <a class="btn-secondary" href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a>
+      <div class="lang" role="group" aria-label="Language"><a href="../calendar.html" hreflang="ru" lang="ru">RU</a><i aria-hidden="true"></i><a class="on" href="calendar.html" aria-current="true" hreflang="en">EN</a></div>
+    </div>
+  </header>
+
+  <section class="cover" aria-label="Payment Calendar">
+    <p class="kicker">Tokeon, an investment platform within the PSB banking ecosystem</p>
+    <h1>Payment Calendar</h1>
+    <div class="cover-meta">
+      <p class="lead">Investors calculated payments by hand for each asset issue, while issuers tracked schedules in Excel. I brought every payment into one calendar with amounts based on each portfolio and separated incoming payments from obligations.</p>
+      <div class="meta-r">
+        <dl class="facts">
+          <div><dt>Year</dt><dd>2025</dd></div>
+          <div><dt>Domain</dt><dd>B2B/B2C</dd></div>
+          <div><dt>Timeline</dt><dd>≈6 weeks</dd></div>
+          <div><dt>Status</dt><dd>Launched</dd></div>
+        </dl>
+        <p class="nda"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>To comply with the company’s NDA and confidentiality requirements, some information has been withheld and selected metrics are presented in relative terms.</span></p>
+      </div>
+    </div>
+  </section>
+  <div class="cover-media">
+    <div class="case-stage scene" data-proto="cal" aria-hidden="true">
+        <div class="device">
+          <div class="screen"><div class="canvas">
+            <div class="layer home">
+              <div class="scroll"><img src="../assets/e044714f544998.webp" alt=""><div class="press-hl"></div></div>
+              <img class="nav top0" src="../assets/da33f5b5bee95e.webp" alt="">
+            </div>
+            <div class="layer cal">
+              <img class="top0" src="../assets/57e41a69482e9f.webp" alt="">
+              <img class="pick" src="../assets/179c42be289f93.png" alt="">
+              <div class="cal-sel">
+                <div class="scroll"><img src="../assets/6c1c14d738e9e1.webp" alt=""></div>
+                <img class="top0" src="../assets/44047d89a1705f.webp" alt="">
+              </div>
+            </div>
+            <img class="fixed top0" src="../assets/7827c50f45f24b.webp" alt="">
+            <img class="fixed bot0" src="../assets/f9cdb8f3e7fee9.webp" alt="">
+            <i class="tap"></i>
+          </div></div>
+          <img class="bezel" src="../assets/2755b42a05fd38.webp" alt="">
+        </div>
+      </div>
+    
+    <figure class="scene web"><img class="zoom" srcset="../assets/6969d426d3d2b5.webp 420w, ../assets/d4697a6de0334a.webp 580w, ../assets/879e5863afca36.webp 820w, ../assets/f62f896001fd74.webp 1150w, ../assets/3eb8ede1e3d430.webp 1492w" sizes="(max-width:760px) 100vw, 50vw" alt="Payment calendar, web version"></figure>
+  </div>
+
+  <div class="readrow">
+    <div class="mode" data-m="short" role="group" aria-label="Case version"><span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-mode="short" aria-pressed="true">Brief<small data-time="short"></small></button>
+      <button type="button" data-mode="long" aria-pressed="false">Full<small data-time="long"></small></button>
+    </div>
+  </div>
+  <main>
+  <!-- Главное -->
+  <section class="sec" id="main">
+    <div class="sec-side"><div class="stick"><h2>At a glance</h2></div></div>
+    <div class="sec-body">
+      <div class="grid2">
+        <div class="card key"><h3>Problem</h3><p>Payment information was scattered across individual asset issues. Investors calculated expected portfolio cash flows manually, while issuers tracked payment obligations in Excel.</p></div>
+        <div class="card key"><h3>Insight</h3><p>Most <x-nw>payment-related</x-nw> questions concerned upcoming cash flows rather than historical payments. We therefore approached the problem as <x-nw>cash-flow</x-nw> planning, not reporting.</p></div>
+        <div class="card key"><h3>Challenge</h3><p>The calendar had to serve investors, issuers, and users holding both roles. For <x-nw>dual-role</x-nw> accounts, incoming payments and obligations needed to be clearly separated, with obligations given priority.</p></div>
+        <div class="card key"><h3>Solution</h3><p>Of the concepts considered, a calendar best supported payment planning. After two rounds of usability testing, we shipped a payment calendar with distinct event types, search by asset issue, and <x-nw>date-range</x-nw> selection.</p></div>
+      </div>
+      <div class="blk">
+        <h3>Results</h3>
+        <div class="metrics">
+          <div class="metric"><b data-count="-53" data-suf="%">−53%</b><p>share of <x-nw>payment-related</x-nw> support tickets<br>in the first 3 months after launch</p></div>
+          <div class="metric"><b data-count="50" data-pre="≥" data-suf="%">≥50%</b><p>of active users opened<br>the calendar within 3 months</p></div>
+          <div class="metric"><b data-count="50" data-pre="≈" data-suf="%">≈50%</b><p>of sessions included viewing future months</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- О проекте -->
+  <section class="sec L" id="about">
+    <div class="sec-side"><div class="stick"><h2>Project overview</h2></div></div>
+    <div class="sec-body">
+      <div class="split">
+        <div class="blk"><h3>Product</h3><div class="prose"><p>Tokeon, a PSB Group platform for issuing and trading digital financial assets (DFAs). Companies can raise capital directly from investors, with payments processed through smart contracts.</p></div></div>
+        <div class="blk"><h3>My role</h3><div class="prose"><p>I framed the problem, conducted research and usability tests, developed concepts, prototypes, and the calendar’s information architecture, and supported implementation. A product analyst owned metric tracking.</p></div></div>
+      </div>
+      <div class="blk">
+        <h3>User segments</h3>
+        <div class="grid3">
+          <div class="card role"><h4><i class="r-inv"></i>Investors</h4><p>receive distributions on their holdings and plan incoming cash flows.</p></div>
+          <div class="card role"><h4><i class="r-iss"></i>Issuers</h4><p>track payment deadlines and amounts across their asset issues.</p></div>
+          <div class="card role"><h4><i class="r-mix"></i><x-nw>Dual-role</x-nw> users</h4><p>are both investors and issuers within a single account, so they need a clear distinction between receivables and obligations.</p></div>
+        </div>
+        <p class="cap">Most users access the platform on mobile devices.</p>
+      </div>
+      <div class="split">
+        <div class="blk"><h3>Team</h3><div class="chips"><span>Product Designer (me)</span><span>Product Manager</span><span>Project Manager</span><span>Analyst</span><span>Engineers</span><span>QA engineer</span><span>Stakeholders</span></div></div>
+        <div class="blk"><h3>Timeline</h3><div class="prose"><p>Approximately six weeks for discovery, design, two rounds of usability testing, and iteration.</p></div></div>
+      </div>
+      <div class="blk">
+        <h3>Methods</h3>
+        <div class="methods">
+          <div class="method"><b>12<small>months</small></b><p>of support tickets and the Customer Satisfaction Index (CSI) analyzed</p></div>
+          <div class="method"><b>13</b><p>products in competitive benchmarking: exchanges, brokerages, aggregators, trackers</p></div>
+          <div class="method"><b>12</b><p><x-nw>in-depth</x-nw> interviews</p></div>
+          <div class="method"><b>2<small>rounds</small></b><p>of moderated usability tests</p></div>
+          <div class="method"><b>100+</b><p>participants in an unmoderated <x-nw>first-click</x-nw> test</p></div>
+          <div class="method"><b>3<small>months</small></b><p>of <x-nw>post-launch</x-nw> product analytics</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Проблема -->
+  <section class="sec L" id="problem">
+    <div class="sec-side"><div class="stick"><h2>The problem</h2></div></div>
+    <div class="sec-body">
+      <p class="lead-l">Manual payment tracking</p>
+      <div class="prose"><p>The individual asset page helped investors evaluate an instrument, but not track payments after purchase. Initially, the payment schedule was available only in a <x-nw>smart-contract</x-nw> PDF. Later, the page displayed the amount payable per unit. There was still no consolidated portfolio schedule or <x-nw>pre-calculated</x-nw> amounts for each holding.</p></div>
+      <p class="callout"><x-nw>Per-asset</x-nw> payment details were not enough: users needed a consolidated view of payments by date.</p>
+      <div class="aside fill">
+        <div class="col">
+          <div class="stat"><b class="big">1 in 6</b><p>Over 12 months, roughly one in six support inquiries concerned payments, making it one of the three most common topics.</p></div>
+          <div class="stat"><p style="margin-top:0">Issuers sometimes overlooked email reminders and failed to fund the account in time. Support then had to call an accountant or business owner to help prevent a missed payment.</p></div>
+        </div>
+        <figure class="media crop" style="--pbg:#F5F5F5"><img class="zoom" srcset="../assets/b6f9fbf9fb585e.webp 420w, ../assets/03838c2da7f7f8.webp 580w, ../assets/1c6393bb571ea1.webp 820w, ../assets/1e18f546276801.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/98793d7a65246d.webp" alt="Asset page: payments per unit of the asset by date"></figure>
+      </div>
+      <div class="prose"><p><b>The cost of failure differs by role.</b> Investors struggle to forecast incoming cash flows, while an issuer missing a payment deadline risks overdue obligations and reputational damage. This is why obligations take priority in the interface.</p></div>
+    </div>
+  </section>
+
+  <!-- Исследование -->
+  <section class="sec L" id="research">
+    <div class="sec-side"><div class="stick"><h2>Research</h2></div></div>
+    <div class="sec-body">
+      <div class="prose"><p><b>Objective.</b> Understand users’ <x-nw>payment-related</x-nw> questions, how they currently track payments, and where the process breaks down.</p></div>
+      <div class="blk">
+        <h3>1. Support tickets and CSI</h3>
+        <table class="tbl t-faq">
+          <thead><tr><th>Question category</th><th>Example</th><th>Frequency</th></tr></thead>
+          <tbody>
+            <tr><td>Payment date</td><td>When is the next payment for this asset issue?</td><td><span class="freq"><i><s class="on"></s><s class="on"></s><s class="on"></s></i>Most frequent</span></td></tr>
+            <tr><td>Payment amount</td><td>How much will I receive this month?</td><td><span class="freq"><i><s class="on"></s><s class="on"></s><s></s></i>Frequent</span></td></tr>
+            <tr><td>Past payments</td><td>Why was my payment lower than expected?</td><td><span class="freq"><i><s class="on"></s><s></s><s></s></i>Less frequent</span></td></tr>
+          </tbody>
+        </table>
+        <div class="prose"><p><b>Finding.</b> Support inquiries focused primarily on upcoming rather than historical payments. <x-nw>Payment-related</x-nw> issues were also among the three most common themes in the annual CSI survey.</p></div>
+      </div>
+      <div class="blk">
+        <h3>2. Competitive analysis</h3>
+        <div class="prose"><p>I benchmarked four product categories: exchanges, brokerages, <x-nw>market-data</x-nw> aggregators, and portfolio trackers.</p></div>
+        <table class="tbl t-comp">
+              <thead><tr><th>Category</th><th>Examples</th><th>Strengths</th><th>Limitations</th></tr></thead>
+              <tbody>
+                <tr><td>Exchanges</td><td>Moscow Exchange, SPB Exchange</td><td><x-nw>Market-wide</x-nw> event calendar</td><td>No <x-nw>portfolio-specific</x-nw> amounts</td></tr>
+                <tr><td>Brokerages</td><td><x-nw>T-Investments</x-nw>, VTB, BCS, Finam, Sber</td><td>Some provide calendars for held securities; others also offer a portfolio payment forecast in a separate section</td><td>Dates and amounts may be split across screens; calendar entries often show a <x-nw>per-security</x-nw> payment</td></tr>
+                <tr><td>Aggregators</td><td>RBC Investments, <x-nw>Smart-Lab</x-nw>, Investing</td><td>Market overviews and payment calendars</td><td>No direct link to the investor’s holdings</td></tr>
+                <tr><td>Portfolio trackers</td><td>Snowball, Dividend.watch, Sharesight</td><td>Forecasts of portfolio income based on quantities held</td><td>Holdings must be entered manually or imported</td></tr>
+              </tbody>
+            </table>
+        <div class="prose"><p><b>Design implication.</b> I combined payment dates with projected amounts per asset issue, calculated from the user’s holdings. This shows the payment for the user’s own position, not just the amount per unit.</p></div>
+      </div>
+      <div class="blk">
+        <h3>3. <x-nw>In-depth</x-nw> interviews</h3>
+        <div class="prose"><p>Twelve <x-nw>45-minute</x-nw> interviews, four per user segment. Participants were recruited through account managers among clients with at least two asset issues or investments.</p></div>
+        <div class="grid3 qa-grid car">
+          <div class="card role qa"><h4><i class="r-inv"></i>Investor</h4><dl><div><dt>How they track payments today</dt><dd>Opens each asset issue and calculates the amounts manually</dd></div><div><dt>Pain points</dt><dd>Cannot readily predict monthly cash inflows</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-iss"></i>Issuer</h4><dl><div><dt>How they track payments today</dt><dd>Maintains an Excel spreadsheet for all asset issues and <x-nw>cross-checks</x-nw> email reminders</dd></div><div><dt>Pain points</dt><dd>A missed email can lead to a missed payment deadline</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-mix"></i><x-nw>Dual-role</x-nw> user</h4><dl><div><dt>How they track payments today</dt><dd>Maintains two separate views: incoming payments and obligations</dd></div><div><dt>Pain points</dt><dd>Can confuse incoming and outgoing payments</dd></div></dl></div>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Job stories</h3>
+        <div class="grid2 car">
+          <div class="story"><span class="who role"><i class="r-inv"></i>Investor</span><p>When I hold several assets with payments due on different dates, I want to know when and how much I will receive, so I can plan spending and reinvestment without calculating each asset issue manually.</p></div>
+          <div class="story"><span class="who role"><i class="r-iss"></i>Issuer</span><p>When payments on several asset issues are approaching, I want to see all upcoming obligations and amounts so I can ensure sufficient funds are available by the deadline.</p></div>
+          <div class="story"><span class="who role"><i class="r-iss"></i>Issuer</span><p>When payment responsibilities are shared across colleagues, I want the schedule to live in the product rather than someone’s inbox, so no deadline depends on a single email.</p></div>
+          <div class="story"><span class="who role"><i class="r-mix"></i><x-nw>Dual-role</x-nw> user</span><p>When I invest and issue assets through the same account, I want to see incoming payments and outgoing obligations separately so I do not confuse money I receive with money I owe.</p></div>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Design requirements</h3>
+        <table class="tbl req">
+          <thead><tr><th>Research finding</th><th>Design requirement</th></tr></thead>
+          <tbody>
+            <tr><td>Most questions concern upcoming payments</td><td>Display payments by date</td></tr>
+            <tr><td>Users calculate payment amounts manually</td><td>Calculate amounts based on units held in the portfolio</td></tr>
+            <tr><td>Issuers learn about payment dates only from emails</td><td>Consolidate all asset issues and deadlines in the product so they no longer depend on emails</td></tr>
+            <tr><td><x-nw>Dual-role</x-nw> users confuse incoming payments and obligations</td><td>Separate receivables from obligations</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Концепты -->
+  <section class="sec L" id="concepts">
+    <div class="sec-side"><div class="stick"><h2>Concepts explored</h2></div></div>
+    <div class="sec-body">
+      <div class="grid3 concepts car"><div class="concept"><figure class="cimg"><img class="zoom" srcset="../assets/fb85e682fc5ceb.webp 420w, ../assets/f26fb99449edfc.webp 580w, ../assets/6463a8f0a7bf7a.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/0cdc5913190336.webp" alt="Concept 1: payment history table"></figure><h4>Payment history table</h4><p>Useful for reconciling past payments, but does not address users’ main question: when and how much they will receive in the future.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="../assets/72247beba09f2e.webp 420w, ../assets/371ca9d3d7a7e5.webp 580w, ../assets/8c777e81f212f1.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/fe2ea7971d4514.webp" alt="Concept 2: period summary report"></figure><h4>Period summary report</h4><p>Shows the total amount but not individual payment dates. Investors cannot plan cash inflows, while issuers cannot prepare funds for specific deadlines.</p></div><div class="concept"><figure class="cimg"><img class="zoom" srcset="../assets/08a6ad5a671e46.webp 420w, ../assets/f69db154850296.webp 580w, ../assets/896d75265f67f1.webp 760w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/2ea6f27e64ed93.webp" alt="Concept 3: calendar"></figure><h4>Payment calendar</h4><p>Combines dates and amounts by asset issue within a selected period, supporting both <x-nw>cash-flow</x-nw> planning and the tracking of obligations. <x-nw>Role-specific</x-nw> scenarios were evaluated with prototypes before release.</p></div></div>
+    </div>
+  </section>
+
+  <!-- Проектирование -->
+  <section class="sec L" id="design">
+    <div class="sec-side"><div class="stick"><h2>Design process</h2></div></div>
+    <div class="sec-body">
+      <div class="prose"><p><b><x-nw>First-release</x-nw> scope.</b> We prioritized the core calendar experience: payment dates and amounts per asset issue, calculated from the user’s holdings. We deferred the total for a selected period to a later iteration, aiming to validate demand for the core calendar first.</p></div>
+      <div class="blk">
+        <h3>Choosing the entry point</h3>
+        <div class="prose"><p>Users need to review payment dates and amounts periodically, so a dedicated tab in the primary navigation was not essential.</p></div>
+        <div class="aside fill">
+          <div class="col">
+          <div class="opt no"><span class="ic"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><h4>Primary navigation tab</h4><p>Would take space away from the platform’s main recurring tasks.</p></div></div>
+          <div class="opt no"><span class="ic"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><h4>Individual asset page</h4><p>Would fragment the overview across separate asset issues.</p></div></div>
+          <div class="opt no"><span class="ic"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><div><h4><x-nw>Role-specific</x-nw> sections</h4><p>The calendar also supports an “All platform payments” view, so separate entry points for each role would create duplication.</p></div></div>
+          <div class="opt yes"><span class="ic"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><h4><x-nw>Home-screen</x-nw> entry point</h4><p>The home screen is shared by all three roles, making the calendar accessible in one tap.</p></div></div>
+          </div>
+          <figure class="media crop" style="--pbg:#F3F3F3"><img class="zoom" srcset="../assets/b70df224f1c83d.webp 420w, ../assets/b777d3be8e3c63.webp 580w, ../assets/73c186a8f44d39.webp 820w, ../assets/1d008246f8f198.webp 1150w, ../assets/031d3619a2a6c7.webp 1800w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/1fe6bf7a42c7ea.webp" alt="Home screen: the payment calendar card is partially visible above the fold"></figure>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Validating discoverability: <x-nw>first-click</x-nw> test</h3>
+        <div class="prose"><p>The calendar card sits among promotional content on the home screen and is partially visible above the fold. We ran an unmoderated <x-nw>first-click</x-nw> test with over 100 participants to evaluate discoverability.</p><p><b>Task.</b> From the home screen, find where you can see the dates and amounts of upcoming payments for several assets over the next month.</p></div>
+        <div class="aside fill">
+          <div class="col stats3">
+          <div class="stat"><b class="big" data-count="66" data-suf="%">66%</b><p>of participants selected the calendar on their first click</p></div>
+          <div class="stat"><b class="big" data-count="8.7" data-dec="1" data-suf=" s">8.7 s</b><p>median time to first click</p></div>
+          <div class="stat"><b class="big" data-count="100" data-suf="+">100+</b><p>participants in the unmoderated test</p></div>
+          </div>
+          <figure class="media cmp" style="--ar:95%"><img class="zoom" srcset="../assets/ae8bff64598d4e.webp 420w, ../assets/5408ae40d8ae5b.webp 580w, ../assets/e8981298631a00.webp 820w, ../assets/ff8c91ea4ae1fa.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/25b711a460a259.webp" alt="Click heatmap of the home screen and participant comments"></figure>
+        </div>
+        <div class="prose"><p><b>Decision.</b> We kept a shared <x-nw>home-screen</x-nw> entry point for all three roles. However, 34% clicked elsewhere first, so alternative entry points remain a hypothesis worth testing.</p></div>
+      </div>
+      <div class="blk">
+        <h3>Segmented control instead of independent toggles</h3>
+        <div class="prose"><p>For <x-nw>dual-role</x-nw> users, I considered two independent toggles: “My portfolio” and “My issuances.” Mapping the resulting states revealed two problems.</p></div>
+        <div class="aside">
+          <div class="col sw2">
+          <div class="card"><div class="sws" aria-hidden="true"><i class="tg on"></i><i class="tg on"></i></div><h4>Both enabled</h4><p>Receivables and obligations appear in the same feed, recreating the original ambiguity.</p></div>
+          <div class="card"><div class="sws" aria-hidden="true"><i class="tg"></i><i class="tg"></i></div><h4>Both disabled</h4><p>The user sees all payments on the platform: turning filters off unexpectedly adds more data instead of removing it.</p></div>
+          <div class="card"><div class="sws" aria-hidden="true"><i class="tg on"></i><i class="tg"></i></div><h4>Linked</h4><p>Automatically turning one off when the other is enabled violates users’ expectations of independent switches.</p></div>
+          </div>
+          <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="../assets/6882db5b6724ed.webp 420w, ../assets/730e7df767809b.webp 580w, ../assets/4587b3cca4a7fc.webp 820w, ../assets/5bc0863dfcd343.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/9aafc1800b1031.webp" alt="Rejected: two toggles. Selected: the “My issuances / My portfolio” segmented control"></figure>
+        </div>
+        <div class="prose"><p>A segmented control makes receivables and obligations mutually exclusive and explicit. Portfolio scope is controlled separately.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UX-тесты, раунд 1 -->
+  <section class="sec L" id="test1">
+    <div class="sec-side"><div class="stick"><h2>Usability testing: round 1</h2></div></div>
+    <div class="sec-body">
+      <div class="prose"><p><b>Objective.</b> Evaluate whether investors, issuers, and <x-nw>dual-role</x-nw> users can find the payments they need without guidance.</p><p>Moderated prototype testing with nine participants, three per role. Given the small sample, findings are qualitative rather than estimates of <x-nw>population-level</x-nw> performance.</p></div>
+      <div class="grid3 hyp-grid car">
+        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Hypothesis 1</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 of 3</em></span></div>
+          <p><b>Hypothesis.</b> Showing payment amounts by asset issue for a selected period will let investors find expected distributions without opening asset pages or calculating totals from their holdings.</p>
+          <p><b>Task.</b> “How much will you receive between August 17 and 24?”</p>
+          <p><b>Finding.</b> All three investors found <x-nw>per-issue</x-nw> amounts in the list below the calendar. We did not separately test calculating a total for the period.</p></div>
+        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Hypothesis 2</span><span class="dots" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s></span><em>3 of 3</em></span></div>
+          <p><b>Hypothesis.</b> Consolidating obligations across asset issues in one calendar will help issuers locate upcoming payments and amounts without consulting Excel.</p>
+          <p><b>Task.</b> “Which payments are due by the end of the month, and for what amounts?”</p>
+          <p><b>Finding.</b> All three issuers identified the obligations, dates, and amounts. We did not measure whether they stopped using Excel in their actual workflows.</p></div>
+        <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st bad"><svg width="11" height="11" viewBox="4.5 4.5 15 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Hypothesis 3</span><span class="dots" data-dots><span class="d"><s class="on"></s><s></s><s></s></span><em>1 of 3</em></span></div>
+          <p><b>Hypothesis.</b> Separating payment directions with a segmented control will help <x-nw>dual-role</x-nw> users distinguish receivables from obligations without explanation.</p>
+          <p><b>Task.</b> “Which payments will you receive, and which do you need to make?”</p>
+          <p><b>Finding.</b> Only one of three participants completed the task. Both views looked too similar; after switching, participants struggled to identify the current context and relied on asset names and amounts instead.</p></div>
+      </div>
+      <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span><em>4 of 9</em></span><p><b>Additional observation.</b> Long payment lists were cumbersome for participants with larger portfolios: four of nine asked for search by asset issue name.</p></div>
+      <p class="callout"><b>Takeaway.</b> Strengthen the visual distinction between incoming and outgoing payments and add search by asset issue.</p>
+    </div>
+  </section>
+
+  <!-- Доработка -->
+  <section class="sec L" id="test2">
+    <div class="sec-side"><div class="stick"><h2>Iteration and <x-nw>second-round</x-nw> testing</h2></div></div>
+    <div class="sec-body">
+      <div class="blk">
+        <h3>Distinguishing payment types</h3>
+        <div class="aside">
+          <div class="col"><div class="prose"><p>Receivables and obligations use distinct marker colors, section labels, and filters. This helps users recognize payment direction before examining the asset issue and amount.</p></div></div>
+          <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="../assets/8682e73b853fb0.webp 420w, ../assets/d8a8d278d2f591.webp 580w, ../assets/ce4a60f98e2be5.webp 820w, ../assets/84c4007bbdeada.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/ce7cfefdccee3f.webp" alt="Before and after: obligations received distinct labels and marker colors for dual-role users"></figure>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Search by asset issue</h3>
+        <div class="prose"><p>With more than 200 asset issues on the platform, I added search by name or ticker. The selected issue filters results immediately and appears as a chip beside the field.</p></div>
+        <figure class="shot wide" style="--pbg:#F3F3F3"><img class="zoom" srcset="../assets/4fba5bb446ccde.webp 420w, ../assets/a76c1c929bab78.webp 580w, ../assets/e31462c59aed86.webp 820w, ../assets/442cfd2c4c3c59.webp 1150w, ../assets/cdbbe132bb131c.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Search flow: field, recent searches, selected asset issue as a chip"></figure>
+      </div>
+      <div class="blk">
+        <h3>Why I removed <x-nw>multi-select</x-nw> from search</h3>
+        <div class="prose"><p>I initially designed search to support selecting multiple asset issues, but later removed that capability.</p></div>
+        <div class="grid2">
+          <div class="card"><h4>No validated use case</h4><p>Research revealed two recurring needs: viewing all payments or finding a specific asset issue. We did not observe demand for arbitrary <x-nw>multi-issue</x-nw> selections.</p></div>
+          <div class="card"><h4>Ambiguous empty states</h4><p>Combining <x-nw>multi-select</x-nw> with other filters made it difficult to tell whether no payments existed or results were hidden by filters.</p></div>
+        </div>
+        <div class="pair">
+          <h4>Empty state</h4><h4><x-nw>Date-range</x-nw> selection</h4>
+          <p>Instead of a generic “No data” message, the empty state explains that the asset issue has no scheduled payments in this period.</p><p>Tapping the month opens a month and year picker, so users do not have to scroll through the calendar.</p>
+          <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="../assets/7638ce22cdca5d.webp 420w, ../assets/89c1d9b2a94a87.webp 580w, ../assets/7f18edabfd0ded.webp 820w, ../assets/2154d1fc36974d.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/ef97f66a94b781.webp" alt="Empty state with an explanation"></figure>
+          <figure class="media cmp" style="--ar:75%"><img class="zoom" srcset="../assets/1dea82b897c72d.webp 420w, ../assets/1676412953c965.webp 580w, ../assets/c5896f9873dd34.webp 820w, ../assets/5e4bd8bf314a17.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/73eb91083f4eb0.webp" alt="Date-range selection: month and year"></figure>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Usability testing: round 2</h3>
+        <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span><em>5 of 5</em></span><p>Five new <x-nw>dual-role</x-nw> participants took part in round two. <b>All correctly identified payment direction and found the requested asset issue via search on the first attempt.</b> The small sample supports a qualitative assessment of prototype usability, not an estimate of <x-nw>post-launch</x-nw> error rates.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Итоговое решение -->
+  <section class="sec" id="solution">
+    <div class="sec-side"><div class="stick"><h2>Final solution</h2></div></div>
+    <div class="sec-body">
+      <figure class="shot wide" style="--pbg:#F3F3F3"><img class="zoom" srcset="../assets/cc4932d126df40.webp 420w, ../assets/6eb36ff7dc6e37.webp 580w, ../assets/ddc99c13b18a7b.webp 820w, ../assets/76d7b2f0d0376e.webp 1150w, ../assets/2ffd1aa326013b.webp 2400w" sizes="(max-width:760px) 100vw, 50vw" alt="Path to the payment calendar from the home screen"></figure>
+      <div class="roles" data-roles>
+        <div class="rlist" role="tablist" aria-label="Role">
+          <button class="rbtn" role="tab" aria-selected="true" data-i="0"><h4><span class="role"><i class="r-inv"></i>Investor</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Payments by date, with amounts based on the number of units held in the portfolio.</p><span class="bar"><i></i></span></button>
+          <button class="rbtn" role="tab" aria-selected="false" data-i="1"><h4><span class="role"><i class="r-iss"></i>Issuer</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>Payment obligations across the user’s asset issues, with dates and amounts.</p><span class="bar"><i></i></span></button>
+          <button class="rbtn" role="tab" aria-selected="false" data-i="2"><h4><span class="role"><i class="r-mix"></i><x-nw>Dual-role</x-nw> user</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></h4><p>“My issuances / My portfolio” segmented control, with obligations shown first.</p><span class="bar"><i></i></span></button>
+        </div>
+        <div class="stack" style="--pbg:#F3F3F3">
+          <img class="on" src="../assets/9bae6c3644f3d7.webp" data-full="../assets/bb4da9c4b4b86d.webp" alt="Investor calendar">
+          <img src="../assets/d6451eac8eba8a.webp" data-full="../assets/d9448c59c75241.webp" alt="Issuer calendar">
+          <img src="../assets/b8f7fd813ba724.webp" data-full="../assets/714dabba1de1e3.webp" alt="Dual-role user calendar">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Результат после запуска -->
+  <section class="sec" id="result">
+    <div class="sec-side"><div class="stick"><h2><x-nw>Post-launch</x-nw> results</h2></div></div>
+    <div class="sec-body">
+      <div class="prose L"><p>We evaluated changes over the first three months after launch against a <x-nw>pre-release</x-nw> baseline. Comparing the share of support tickets helps account for changes in total support volume, but not for seasonality or the number of scheduled payments. Without normalization by payment activity or a control group, the entire change cannot be attributed to the calendar.</p></div>
+      <div class="ix" data-ix>
+        <div class="ix-row before"><span>Before launch</span><div class="ix-bar"><i style="--w:100%"></i></div><b>100%</b></div>
+        <div class="ix-row after"><span>After launch</span><div class="ix-bar"><i style="--w:47%"></i></div><b data-count="47" data-from="100" data-suf="%">47%</b></div>
+        <div class="ix-foot"><p>Share of <x-nw>payment-related</x-nw> support tickets relative to the <x-nw>pre-launch</x-nw> baseline, 3 months</p><b data-count="-53" data-suf="%">−53%</b></div>
+      </div>
+      <table class="tbl vals">
+        <thead><tr><th>Metric</th><th>Before launch</th><th>After launch</th><th>Period</th></tr></thead>
+        <tbody>
+          <tr><td>Index of <x-nw>payment-related</x-nw> support ticket share</td><td>100%</td><td>47%</td><td>3 months</td></tr>
+          <tr><td>Active users who opened the calendar</td><td>No data</td><td>More than half</td><td>3 months</td></tr>
+        </tbody>
+      </table>
+      <details class="more">
+        <summary><div>Measurement methodology<span>metric, reach, <x-nw>scenario-based</x-nw> estimate, limitations</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="more-in"><div class="more-grid">
+          <div class="card"><h4>Ticket share</h4><p><x-nw>Payment-related</x-nw> tickets divided by all support tickets in the period. The baseline index was set to 100; the <x-nw>post-launch</x-nw> value was 47, a relative change of (47 / 100 − 1) × 100% = −53%. This reflects a decrease in the share of tickets, not a proven reduction in absolute ticket counts or support handling time.</p></div>
+          <div class="card"><h4>Feature reach</h4><p>Share of active users who opened the calendar at least once during the same <x-nw>three-month</x-nw> period.</p></div>
+          <div class="card"><h4><x-nw>Scenario-based</x-nw> workload estimate</h4><p>If overall support volume increased by 10–30%, an indexed <x-nw>payment-ticket</x-nw> share of 47 versus a baseline of 100 would imply 0.47 × (1.1–1.3) = 0.52–0.61 times the baseline number of <x-nw>payment-related</x-nw> tickets, or a reduction of approximately 40–50%. This assumes unchanged handling time and is not a measured reduction in workload. The cited data do not verify an actual increase in total support volume.</p></div>
+          <div class="card"><h4>Limitations</h4><p>There was no control group; the comparison periods may differ in scheduled payment counts and <x-nw>support-ticket</x-nw> composition.</p></div>
+        </div></div>
+      </details>
+      <div class="blk L">
+          <h3>Breakdown by user segment</h3>
+          <p class="cap">Share of active users within each role over three months.</p>
+          <table class="tbl t-roles">
+            <thead><tr><th>Role</th><th>Opened at least once</th><th>Opened at least twice</th></tr></thead>
+            <tbody>
+              <tr><td><span class="role"><i class="r-inv"></i></span>Investors</td><td>More than half</td><td>More than <x-nw>one-third</x-nw></td></tr>
+              <tr><td><span class="role"><i class="r-iss"></i></span>Issuers</td><td>More than half</td><td>Around <x-nw>one-third</x-nw></td></tr>
+              <tr><td><span class="role"><i class="r-mix"></i></span><x-nw>Dual-role</x-nw> users</td><td>Less than half</td><td>Around <x-nw>one-quarter</x-nw></td></tr>
+            </tbody>
+          </table>
+      </div>
+      <div class="blk L">
+          <h3>How people use the calendar</h3>
+          <div class="prose"><p>Users navigate to future months in almost half of calendar sessions. Custom date ranges and asset issue search are used less frequently. <x-nw>Dual-role</x-nw> users sometimes switch between obligations and receivables.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Макеты в Figma -->
+  <section class="sec" id="figma">
+    <div class="sec-side"><div class="stick"><h2>Mockups in Figma</h2></div></div>
+    <div class="sec-body">
+      <div class="blk">
+        <h3>File structure</h3>
+        <div class="fui">
+          <div class="fui-p"><p class="fui-h">Pages</p><ul class="fui-pages"><li class=""><span>Calendar · Cover</span></li><li class=""><span>Calendar · Flows</span></li><li class="sel"><span>Calendar · Mobile</span></li><li class=""><span>Calendar · Desktop</span></li><li class=""><span>Calendar · Archive</span></li><li class="gap"></li><li class=""><span>✔️Chip</span></li><li class=""><span>✔️SearchBar</span></li><li class=""><span>✔️Switch</span></li><li class=""><span>✔️Payments calendar</span></li><li class=""><span>✔️Bottom Sheet</span></li></ul></div>
+          <div class="fui-p"><p class="fui-h">Layers</p><ul class="fui-layers"><li class="" style="--d:0"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Calendar / Investor / Default</span></li><li class="i" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Status bar</span></li><li class="i" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>App Bar</span></li><li class="" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Content</span></li><li class="i" style="--d:2"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Search Field</span></li><li class="" style="--d:2"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2v8M6 2v8M10 2v8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Container</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2.5h8M6 2.5v7.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Label</span></li><li class="i" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Switch</span></li><li class="" style="--d:2"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Calendar Section</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2v8M6 2v8M10 2v8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Filter Chips</span></li><li class="i" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Chip Payment</span></li><li class="i" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Chip Redemption</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2v8M6 2v8M10 2v8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Payments Calendar</span></li><li class="i sel" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Payments Calendar</span></li><li class="" style="--d:2"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Date Section</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2.5h8M6 2.5v7.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Header</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Date Group</span></li><li class="" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2.5h8M6 2.5v7.5" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Date Header</span></li><li class="" style="--d:4"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Event Groups</span></li><li class="" style="--d:3"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2h8M2 6h8M2 10h8" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Date Group</span></li><li class="i" style="--d:1"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span>Bottom Menu</span></li></ul></div>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Flows</h3>
+        <div class="cv" style="--k:0.3;--km:0.2"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Flow · Payments calendar</span><img class="zoom" srcset="../assets/e855fddd2853e1.webp 1x, ../assets/af48d7db2fe0d4.webp 2x" data-full="../assets/040981e06d654e.webp" style="--w:4365px;--h:1751px" alt="Figma canvas: Flow · Payments calendar section"></figure></div></div>
+      </div>
+      <div class="blk">
+        <h3>Mobile</h3>
+        <div class="cv" style="--k:0.2;--km:0.15"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Entry</span><img class="zoom" srcset="../assets/1c2484cef136fd.webp 1x, ../assets/859c706bec072a.webp 2x" data-full="../assets/3e13159d79b95f.webp" style="--w:1020px;--h:2882px" alt="Figma canvas: Entry section"></figure><figure class="cvg"><span class="cv-tag">Calendar</span><img class="zoom" srcset="../assets/2b3c5e8b769a2c.webp 1x, ../assets/56d2fd6018e11d.webp 2x" data-full="../assets/f504c61edf6f19.webp" style="--w:3936px;--h:3134px" alt="Figma canvas: Calendar section"></figure><figure class="cvg"><span class="cv-tag">Search &amp; filter</span><img class="zoom" srcset="../assets/9a6118062b035b.webp 1x, ../assets/802b75fc104683.webp 2x" data-full="../assets/50eb31705e9aad.webp" style="--w:3936px;--h:2526px" alt="Figma canvas: Search &amp; filter section"></figure><figure class="cvg"><span class="cv-tag">States</span><img class="zoom" srcset="../assets/e61c8b0a8b80a9.webp 1x, ../assets/76c2cda614e4de.webp 2x" data-full="../assets/5cb9b982c4cf58.webp" style="--w:4908px;--h:2706px" alt="Figma canvas: States section"></figure></div></div>
+        <p class="cap">The “Calendar · Mobile” page: entry point, calendar for all three roles, search and filter, states. Scroll the canvas sideways and click a section to open it.</p>
+      </div>
+      <div class="blk">
+        <h3>Desktop</h3>
+        <div class="cv" style="--k:0.27;--km:0.16"><div class="cv-row"><figure class="cvg"><span class="cv-tag">Calendar</span><img class="zoom" srcset="../assets/18922d73d0d35d.webp 1x, ../assets/e54149f1f9647f.webp 2x" data-full="../assets/48d5661c3f0a9b.webp" style="--w:9360px;--h:1890px" alt="Figma canvas: Calendar section"></figure><figure class="cvg"><span class="cv-tag">Search &amp; filter</span><img class="zoom" srcset="../assets/f043ed9474a02e.webp 1x, ../assets/6788d73677f60b.webp 2x" data-full="../assets/98f19b2f9a8e71.webp" style="--w:4680px;--h:1794px" alt="Figma canvas: Search &amp; filter section"></figure></div></div>
+      </div>
+      <div class="blk">
+        <h3>Components and tokens</h3>
+        <div class="cset"><p class="cset-h"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Payments Calendar</p><figure class="cset-b"><img class="zoom" srcset="../assets/ced8c508d31470.webp 420w, ../assets/a45f0bf1cfc398.webp 580w, ../assets/8595853cc3e808.webp 820w, ../assets/2e4b0aea44699d.webp 1150w, ../assets/3e0bd069da4b1b.webp 2107w" sizes="(max-width:760px) 100vw, 50vw" style="--w:1053px" alt="Payments Calendar component"></figure><p class="cset-p">View: Month Grid, Year Grid, Year List</p></div>
+        <div class="cgrid">
+          <div class="ccol">
+            <div class="cset"><p class="cset-h"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Day cell</p><figure class="cset-b"><img class="zoom" srcset="../assets/d3a296ee7e3607.webp 420w, ../assets/8a5cd0aaff64ae.webp 580w, ../assets/b42a61f8260888.webp 820w, ../assets/5f6284720b6219.webp 1069w" sizes="(max-width:760px) 100vw, 50vw" style="--w:535px" alt="Day cell component"></figure><p class="cset-p">State: Default, Today, Selected, <x-nw>Range-Start</x-nw>, <x-nw>In-Range</x-nw>, <x-nw>Range-End</x-nw>, Disabled</p></div>
+            <div class="cset"><p class="cset-h"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Section Header</p><figure class="cset-b"><img class="zoom" srcset="../assets/7eacbdf21fa1c9.webp 420w, ../assets/5a63027ff9c28b.webp 580w, ../assets/eb5fa323b1a045.webp 820w, ../assets/94314309db1084.webp 1150w, ../assets/9fffd0a4bcb8f4.webp 1361w" sizes="(max-width:760px) 100vw, 50vw" style="--w:680px" alt="Section Header component"></figure><p class="cset-p">Status: Payment, Redemption, Obligation Payment, Obligation Redemption</p></div>
+            <div class="cset"><p class="cset-h"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Event Card</p><figure class="cset-b"><img class="zoom" srcset="../assets/ab6935761a5213.webp 420w, ../assets/bfff03222bc8ed.webp 580w, ../assets/0d83f5091d4f2e.webp 820w, ../assets/59118aed1cf298.webp 1150w, ../assets/d651cdd2f92f30.webp 1543w" sizes="(max-width:760px) 100vw, 50vw" style="--w:771px" alt="Event Card component"></figure><p class="cset-p">State: Default, Pressed</p></div>
+            <div class="cset"><p class="cset-h"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.2 10.8 6 6 10.8 1.2 6z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Search Field</p><figure class="cset-b"><img class="zoom" srcset="../assets/df4a37914a456c.webp 420w, ../assets/1c41673ce1fe1a.webp 580w, ../assets/3f2219b2946bda.webp 820w, ../assets/58f85a2525182f.webp 1150w, ../assets/1f5d7ddc1a9738.webp 1519w" sizes="(max-width:760px) 100vw, 50vw" style="--w:760px" alt="Search Field component"></figure><p class="cset-p">State: Enabled, Focused · Text: Placeholder, Input</p></div>
+          </div>
+          <div class="toks"><p class="cap">Tokens used in the module</p><div class="tok"><i class="tp" style="background:#FFFFFF"></i><div><b>Neutral/neutral100</b><span>calendar and chip background</span></div></div><div class="tok"><i class="tp" style="background:#ECECEE"></i><div><b>Neutral/neutral95</b><span>search field</span></div></div><div class="tok"><i class="tp" style="background:#3A3941"></i><div><b>Neutral/neutral20</b><span>headings and dates</span></div></div><div class="tok"><i class="tp t">R</i><div><b>shape/large</b><span>calendar, module padding</span></div></div><div class="tok"><i class="tp t">R</i><div><b>shape/medium</b><span>search field</span></div></div><div class="tok"><i class="tp t">R</i><div><b>shape/<x-nw>extra-large</x-nw></b><span>filter chips</span></div></div><div class="tok"><i class="tp t">Aa</i><div><b>M3/headline/small</b><span>list heading</span></div></div><div class="tok"><i class="tp t">Aa</i><div><b>M3/title/medium</b><span>group date</span></div></div><div class="tok"><i class="tp t">Aa</i><div><b>M3/body/large</b><span>captions and labels</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="xbar"><button class="xbtn" type="button" data-open="about"><div><b>Full version</b><span>Project overview, problem, research, concepts, design process, 2 rounds of usability testing, opportunities and reflection</span></div><span class="go"><small data-time="long"></small><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></button></div>
+
+  <!-- Гипотезы развития -->
+  <section class="sec L" id="next">
+    <div class="sec-side"><div class="stick"><h2>Opportunities for future iterations</h2></div></div>
+    <div class="sec-body">
+      <div class="grid3 car">
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui push"><span class="app" aria-hidden="true">T</span><div><div class="hd"><b>Tokeon</b><span>now</span></div><p>Payment on <x-nw>Semena-1</x-nw> due in 3 days: ₽16,450.00</p></div></div></div><div class="tx"><h4>Payment reminders</h4><p>Notifications about upcoming distributions and obligations could help issuers meet deadlines and investors plan reinvestments.</p></div></div>
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><div><b><x-nw>Semena-1</x-nw></b><span>₽16,450.00</span></div><i class="chip ok">Completed</i></div><div class="r"><div><b><x-nw>PFB-5</x-nw></b><span>₽3,000,000.00</span></div><i class="chip wait">Delayed</i></div><div class="r"><div><b><x-nw>Salyuty-4</x-nw></b><span>₽1,000,000.00</span></div><i class="chip no">Not paid</i></div></div></div><div class="tx"><h4>Payment status</h4><p>Add “Completed,” “Delayed,” and “Not paid” states, with a link to the issuer’s notice.</p></div></div>
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><span><x-nw>Semena-1</x-nw></span><b>₽16,450.00</b></div><div class="r"><span><x-nw>PFB-5</x-nw></span><b>₽3,000,000.00</b></div><div class="r"><span><x-nw>Salyuty-4</x-nw></span><b>₽1,000,000.00</b></div><div class="tot"><span>Total for the period</span><b>₽4,016,450.00</b></div></div></div><div class="tx"><h4>Total for a selected period</h4><p>The first release shows amounts by asset issue but no overall total. A <x-nw>follow-up</x-nw> hypothesis is to calculate total receivables or obligations for the selected period, eliminating manual addition.</p></div></div>
+      </div>
+      <div class="blk"><h3>Open questions</h3><div class="rows">
+          <div class="row"><h4>Remaining support issues</h4><p>Ticket share decreased, but we have not yet analyzed how the composition of <x-nw>payment-related</x-nw> questions changed after launch.</p></div>
+          <div class="row"><h4>Replacing Excel for issuers</h4><p>Prototype tests showed that users could locate obligations, but we did not measure adoption as a spreadsheet replacement or fewer missed account <x-nw>top-ups</x-nw> after launch. Investigate whether finance teams need an exportable schedule.</p></div>
+          <div class="row"><h4>Changes in annual CSI feedback</h4><p>Compare topic distribution before and after launch to see whether <x-nw>payment-related</x-nw> concerns declined. Review requests about payment statuses and period totals to prioritize <x-nw>follow-up</x-nw> improvements.</p></div>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- Рефлексия -->
+  <section class="sec L" id="reflection">
+    <div class="sec-side"><div class="stick"><h2>Reflection</h2></div></div>
+    <div class="sec-body">
+      <div class="grid2">
+        <div class="card"><h4>Tag support tickets from the outset</h4><p>I classified question types manually. Capturing the topic on each ticket would make pre- and <x-nw>post-launch</x-nw> comparisons more accurate and less <x-nw>labor-intensive</x-nw>.</p></div>
+        <div class="card"><h4>Test <x-nw>dual-role</x-nw> workflows separately</h4><p>In the first round, two of three participants confused receivables and obligations. <x-nw>Post-launch</x-nw> calendar reach was lower for this segment than for others, but the underlying reasons still require investigation.</p></div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <a class="next" href="orderbook.html"><div><p class="kicker">Next case study</p><h2>Order Book Redesign</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <footer><span>Eleonora · Senior Product Designer</span><a class="back" href="index.html#cases">All case studies</a></footer>
+</div>
+
+<nav class="fnav on" aria-label="Case sections"><div class="fnav-list"><div class="mode sm" data-m="short" role="group" aria-label="Case version"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="short" aria-pressed="true">Brief<small data-time="short"></small></button><button type="button" data-mode="long" aria-pressed="false">Full<small data-time="long"></small></button></div><div data-toc></div></div><button class="fnav-btn" type="button" aria-expanded="false"><svg class="fnav-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,.16)"/><circle class="rp" cx="10" cy="10" r="8" stroke="#C9C4F5" stroke-linecap="round" transform="rotate(-90 10 10)" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="cur">Sections</span><span class="cnt"></span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span></button></nav>
+
+<button class="totop" type="button"><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="roll" aria-hidden="true"><span>Back to top</span><span>Back to top</span></span><span class="sr">Back to top</span></button>
+<div class="cursor" aria-hidden="true"><span>Zoom in</span></div>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="lb-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Click to zoom in. Press Esc to close</p></div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  var E='cubic-bezier(.45,0,.2,1)';
+  function fit(dev){var c=dev.querySelector('.canvas'),s=dev.querySelector('.screen');var w=s.getBoundingClientRect().width;if(!w)return;/* экран берется с запасом в 1px с каждой стороны: без этого при дробном масштабе у края остается светлая полоса */c.style.transform='translate(-1px,-1px) scale('+((w+2)/780)+')'}
+  function Proto(st){
+    var q=function(s){return st.querySelector(s)};
+    this.home=q('.home');this.hs=q('.home .scroll');this.hl=q('.press-hl');
+    this.nav=q('.home .nav');this.cal=q('.cal');this.sel=q('.cal-sel');this.cs=q('.cal-sel .scroll');this.pick=q('.pick');this.t=q('.tap');
+    this.run=false;this.id=0;
+  }
+  Proto.prototype.mv=function(el,tr,ms){el.style.transition=ms?('transform '+ms+'ms '+E+', filter '+ms+'ms '+E):'none';el.style.transform=tr};
+  Proto.prototype.tap=function(x,y){var t=this.t;t.style.left=x+'px';t.style.top=y+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')};
+  Proto.prototype.reset=function(){
+    this.mv(this.hs,'translateY(0)');this.mv(this.home,'none');this.home.style.filter='none';
+    this.mv(this.cal,'translateX(100%)');this.mv(this.cs,'translateY(0)');
+    this.sel.classList.remove('on');this.pick.classList.remove('on');this.nav.classList.remove('on');this.hl.classList.remove('on');
+  };
+  Proto.prototype.loop=async function(){
+    var id=++this.id,me=this,ok=function(){return me.run&&me.id===id};
+    while(ok()){
+      this.reset(); await wait(300); if(!ok())return;
+      // главная: скролл до календаря
+      this.mv(this.hs,'translateY(-560px)',1500); await wait(260); this.nav.classList.add('on'); await wait(1640); if(!ok())return;
+      // тап по карточке календаря
+      this.tap(390,917); this.hl.classList.add('on'); await wait(300); this.hl.classList.remove('on'); if(!ok())return;
+      this.mv(this.cal,'translateX(0)',500); this.mv(this.home,'translateX(-30%)',500); this.home.style.filter='brightness(.88)'; await wait(1300); if(!ok())return;
+      // выбор периода
+      this.tap(296,1021); this.pick.classList.add('on'); await wait(900); if(!ok())return;
+      this.tap(296,1117); await wait(80); this.sel.classList.add('on'); await wait(1300); if(!ok())return;
+      // выплаты по периоду: до конца и обратно
+      this.mv(this.cs,'translateY(-1174px)',2200); await wait(3200); if(!ok())return;
+      this.mv(this.cs,'translateY(0)',1600); await wait(2000); if(!ok())return;
+      // назад на главную
+      this.tap(55,157); await wait(220);
+      this.mv(this.cal,'translateX(100%)',480); this.mv(this.home,'none',480); this.home.style.filter='none'; await wait(1000); if(!ok())return;
+      this.mv(this.hs,'translateY(0)',1300); await wait(1080); this.nav.classList.remove('on'); await wait(720);
+    }
+  };
+
+  document.querySelectorAll('.case-stage').forEach(function(st){
+    var dev=st.querySelector('.device'); fit(dev);
+    if('ResizeObserver' in window) new ResizeObserver(function(){fit(dev)}).observe(dev);
+    var p=new Proto(st);
+    if(reduce){st.classList.add('seen');p.mv(p.cal,'none');p.sel.classList.add('on');return}
+    var imgs=[].slice.call(st.querySelectorAll('img'));
+    var ready=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):0}));
+    var tok=0; p.reset();
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.intersectionRatio>0) st.classList.add('seen');
+      if(e.intersectionRatio>=.5&&!p.run){p.run=true;var my=++tok;ready.then(function(){if(p.run&&tok===my)p.loop()})}
+      else if(e.intersectionRatio<.2&&p.run){p.run=false;p.id++;tok++;p.reset()}
+    })},{threshold:[0,.2,.5,.8]}).observe(st);
+  });
+
+
+
+  // Холсты Figma: перетаскивание мышью вбок; клик без сдвига открывает секцию
+  document.querySelectorAll('.cv-row').forEach(function(r){var down=false,x0=0,s0=0,moved=false;
+    r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=r.scrollLeft});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-x0;if(Math.abs(dx)>4){moved=true;r.classList.add('drag')}r.scrollLeft=s0-dx});
+    addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){r.classList.remove('drag')},0)});
+    r.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)});
+  // Картинки: браузер берет вариант под реальную ширину показа, уменьшенный заранее (Lanczos), а не ужимает большой сам
+  if('ResizeObserver' in window){var szo=new ResizeObserver(function(es){es.forEach(function(e){var w=e.contentRect.width;if(w>0)e.target.sizes=Math.ceil(w)+'px'})});document.querySelectorAll('img[srcset]').forEach(function(i){szo.observe(i)})}
+  // Оглавление: растворение краев вместо полосы прокрутки
+  (function(){var l=document.querySelector('.fnav-list [data-toc]'),fn=document.querySelector('.fnav');if(!l||!fn)return;
+    function u(){var m=l.scrollHeight-l.clientHeight;l.classList.toggle('ft',l.scrollTop>2);l.classList.toggle('fb',m-l.scrollTop>2)}
+    l.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);
+    new MutationObserver(function(){requestAnimationFrame(u)}).observe(fn,{attributes:true,attributeFilter:['class']});setTimeout(u,300)})();
+  function fmt(v,dec){var s=Math.abs(v).toFixed(dec);return (v<0?'−':'')+s}
+  function count(el){
+    var to=parseFloat(el.dataset.count),from=el.dataset.from?parseFloat(el.dataset.from):0,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',dur=1500,t0=null;
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4),v=from+(to-from)*e;
+      el.textContent=pre+fmt(k<1?(dec?v:Math.round(v)):to,dec)+suf; if(k<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  var nums=[].slice.call(document.querySelectorAll('[data-count]'));
+  function arm(){nums.forEach(function(el){if(el.dataset.done||el.style.minWidth)return; if(getComputedStyle(el).display!=='inline'&&el.offsetWidth){var t=el.textContent;el.textContent=(el.dataset.pre||'')+fmt(parseFloat(el.dataset.count),+(el.dataset.dec||0))+(el.dataset.suf||'');el.style.minWidth=el.getBoundingClientRect().width+'px';el.textContent=t}})}
+  if(!reduce){
+    nums.forEach(function(el){var from=el.dataset.from?parseFloat(el.dataset.from):0;el.textContent=(el.dataset.pre||'')+fmt(from,+(el.dataset.dec||0))+(el.dataset.suf||'')});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);e.target.dataset.done=1;count(e.target)}})},{threshold:.6});
+    nums.forEach(function(el){io.observe(el)});
+  }
+  arm();
+  var once=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){once.unobserve(e.target);var t=e.target;
+    if(t.hasAttribute('data-dots')){t.querySelectorAll('s').forEach(function(s,i){s.style.transitionDelay=(i*90)+'ms'})}
+    t.classList.add('go')}})},{threshold:.5});
+  document.querySelectorAll('[data-dots],[data-ix]').forEach(function(el){ if(reduce) el.classList.add('go'); else once.observe(el) });
+
+  /* Роли: таймер 4 с на полоске активной карточки; ручной выбор останавливает автопереключение */
+  document.querySelectorAll('[data-roles]').forEach(function(r){
+    var btns=[].slice.call(r.querySelectorAll('.rbtn')),imgs=r.querySelectorAll('.stack img');
+    var narrow=window.matchMedia('(max-width:1100px)');
+    var cur=0,auto=!reduce&&!narrow.matches,tm=null,vis=false,T=4000; r.style.setProperty('--t',T+'ms');
+    var desc=document.createElement('p');desc.className='role-desc';desc.setAttribute('aria-live','polite');r.appendChild(desc);
+    function set(i,user){cur=i;btns.forEach(function(b,k){b.setAttribute('aria-selected',k===i);var bar=b.querySelector('.bar i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''});
+      imgs.forEach(function(im,k){im.classList.toggle('on',k===i)}); clearTimeout(tm); desc.textContent=btns[i].querySelector('p').textContent;
+      if(user){auto=false;r.classList.remove('auto');return}
+      if(auto&&vis){r.classList.add('auto');tm=setTimeout(function(){set((cur+1)%btns.length)},T)}}
+    btns.forEach(function(b,k){b.addEventListener('click',function(){set(k,true)})}); set(0,narrow.matches);
+    new IntersectionObserver(function(es){es.forEach(function(e){vis=e.intersectionRatio>.5;
+      if(vis&&auto){set(cur)} else {clearTimeout(tm);r.classList.remove('auto')}})},{threshold:[0,.5,.9]}).observe(r);
+  });
+
+  /* Плавающая навигация: текущий раздел, прогресс, список разделов */
+  var body=document.body,main=document.querySelector('main'),secs=[].slice.call(main.querySelectorAll('.sec')),list=document.querySelector('[data-toc]');
+  var fnav=document.querySelector('.fnav'),fbtn=fnav.querySelector('.fnav-btn'),fcur=fnav.querySelector('.cur'),fcnt=fnav.querySelector('.cnt'),ring=fnav.querySelector('.rp');
+  secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;if(s.classList.contains('L'))a.className='L';list.appendChild(a)});
+  var links=[].slice.call(list.querySelectorAll('a'));
+  function vis(){return secs.filter(function(s){return getComputedStyle(s).display!=='none'})}
+  function active(){var v=vis(),y=innerHeight*.35,cur=v[0],i=0;v.forEach(function(s,k){if(s.getBoundingClientRect().top<y){cur=s;i=k}});
+    var before=v[0].getBoundingClientRect().top>y;
+    fcur.textContent=before?'Sections':cur.querySelector('h2').textContent; fcnt.textContent=before?v.length+'':(i+1)+' of '+v.length;
+    links.forEach(function(a){a.classList.toggle('on',!before&&a.getAttribute('href')==='#'+cur.id)});
+    /* видна сразу, прячется только у блока «Следующий кейс» */
+    var show=document.querySelector('.next').getBoundingClientRect().top>innerHeight*.9;
+    fnav.classList.toggle('on',show); if(!show){fnav.classList.remove('open');fbtn.setAttribute('aria-expanded','false')}}
+  fbtn.addEventListener('click',function(){var o=!fnav.classList.contains('open');fnav.classList.toggle('open',o);fbtn.setAttribute('aria-expanded',o)});
+  links.forEach(function(a){a.addEventListener('click',function(){fnav.classList.remove('open');fbtn.setAttribute('aria-expanded','false')})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')fnav.classList.remove('open')});
+  document.addEventListener('click',function(e){if(!fnav.contains(e.target))fnav.classList.remove('open')});
+  /* Время чтения: ~180 слов в минуту и ~6 секунд на картинку */
+  function words(nodes){var w=0,p=0;nodes.forEach(function(n){var c=n.cloneNode(true);c.querySelectorAll('details .more-in,.xbar').forEach(function(x){x.remove()});
+    w+=(c.textContent.match(/[A-Za-zА-Яа-яЁё0-9]+/g)||[]).length;p+=c.querySelectorAll('img').length*15+c.querySelectorAll('table').length*30});return Math.max(1,Math.round(w/150+p/60))}
+  function minutes(short){var c=main.cloneNode(true); if(short) c.querySelectorAll('.L').forEach(function(n){n.remove()}); return words([c])}
+  var T={short:minutes(true),long:minutes(false)};
+      document.querySelectorAll('[data-time]').forEach(function(s){s.textContent=T[s.dataset.time]+' min'});
+  var boxes=[].slice.call(document.querySelectorAll('.mode'));
+  function place(x){var a=x.querySelector('button[aria-pressed="true"]'),th=x.querySelector('.thumb');if(!a||!a.offsetWidth)return;
+    th.style.width=a.offsetWidth+'px';th.style.transform='translateX('+a.offsetLeft+'px)'}
+  function jump(y){var h=document.documentElement,s=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,y);h.style.scrollBehavior=s}
+  /* Переключение версии не уводит со страницы: раздел, который сейчас читают, остается на том же месте экрана.
+     Если в краткой версии его нет, показываем следующий за ним. */
+  function mode(m,keep,target){
+    var anchor=null,top=0;
+    if(keep){var v=vis();for(var i=0;i<v.length;i++){var r=v[i].getBoundingClientRect();if(r.bottom>innerHeight*.25){anchor=v[i];top=r.top;break}}}
+    var was=body.classList.contains('short');
+    body.classList.toggle('short',m==='short');
+    boxes.forEach(function(x){x.dataset.m=m;x.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m)});place(x)});
+    try{localStorage.setItem('caseMode',m)}catch(e){}
+    if(target){jump(scrollY+target.el.getBoundingClientRect().top-target.top)}
+    else if(anchor){var a=anchor;if(getComputedStyle(a).display==='none'){var n=a.nextElementSibling;while(n&&!(n.matches('.sec')&&getComputedStyle(n).display!=='none'))n=n.nextElementSibling;a=n||a;top=Math.max(top,32)}
+      if(a.getBoundingClientRect().top!==top) jump(scrollY+a.getBoundingClientRect().top-top)}
+    if(was&&m==='long'){main.classList.remove('reveal');void main.offsetWidth;main.classList.add('reveal');setTimeout(function(){main.classList.remove('reveal')},700)}
+    arm(); active()}
+  boxes.forEach(function(x){x.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();mode(b.dataset.mode,true)})})});
+  /* Свернутые разделы: раскрываются на месте плашки */
+  document.querySelectorAll('.xbtn').forEach(function(b){b.addEventListener('click',function(){
+    /* Время чтения: 150 слов в минуту для вдумчивого чтения, 15 с на макет, 30 с на таблицу.
+       Переход в подробную версию как смена страницы: короткое затухание и сразу начало подробного текста, без прокрутки через всю страницу */
+    var el=document.getElementById(b.dataset.open);main.style.transition='opacity .18s ease-out';main.style.opacity=0;
+    setTimeout(function(){mode('long');jump(scrollY+el.getBoundingClientRect().top-24);main.style.opacity=1;setTimeout(function(){main.style.transition=''},250)},190)})});
+  try{mode(localStorage.getItem('caseMode')||'short')}catch(e){mode('short')}
+  addEventListener('resize',function(){boxes.forEach(place)});
+  var tt=document.querySelector('.totop');
+  function ttOn(){}
+  addEventListener('scroll',ttOn,{passive:true}); ttOn();
+  tt.addEventListener('click',function(){tt.classList.add('go');scrollTo({top:0,behavior:'smooth'});setTimeout(function(){tt.classList.remove('go')},900)});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){boxes.forEach(place)});
+
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;var k=max>0?h.scrollTop/max:0;ring.style.strokeDashoffset=50.27*(1-k);active()}
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* Лайтбокс */
+  var lb=document.querySelector('.lb'),li=lb.querySelector('img'),z=false,dx=0,dy=0,sx=0,sy=0,drag=false,moved=false,fitS=1;
+  function layout(){var W=innerWidth,H=innerHeight,nw=li.naturalWidth,nh=li.naturalHeight;fitS=Math.min((W-96)/nw,(H-120)/nh,1);
+    var s=z?Math.max(1,fitS*2.2):fitS; li.style.width=nw+'px';li.style.height=nh+'px'; if(!z){dx=0;dy=0}
+    var mx=Math.max(0,(nw*s-W)/2+48),my=Math.max(0,(nh*s-H)/2+48); dx=Math.max(-mx,Math.min(mx,dx)); dy=Math.max(-my,Math.min(my,dy));
+    li.style.transform='translate('+(-nw*s/2+dx)+'px,'+(-nh*s/2+dy)+'px) scale('+s+')';
+    /* углы у всех картинок скруглены одинаково на экране; у составных макетов радиус концентричен экранам внутри */
+    li.style.borderRadius=(lb.classList.contains('cmp')?0:24/s)+'px'}
+  function open(src,alt,lilac,cmp){lb.classList.toggle('lilac',!!lilac);lb.classList.toggle('cmp',!!cmp);li.src=src;li.alt=alt||'';z=false;lb.classList.add('on');lb.classList.remove('zoomed');document.documentElement.style.overflow='hidden';
+    (li.decode?li.decode():Promise.resolve()).then(layout).catch(layout); lb.querySelector('.lb-close').focus()}
+  function close(){lb.classList.remove('on');document.documentElement.style.overflow=''}
+  document.querySelectorAll('img.zoom').forEach(function(im){im.setAttribute('tabindex','0');var lil=!!im.closest('.scene'),cm=!!im.closest('.cmp'),full=function(){return im.dataset.full||(im.getAttribute('srcset')?im.getAttribute('srcset').split(', ').pop().split(' ')[0]:im.src)};im.addEventListener('click',function(){open(full(),im.alt,lil,cm)});im.addEventListener('keydown',function(e){if(e.key==='Enter')open(full(),im.alt,lil,cm)})});
+  document.querySelectorAll('.stack').forEach(function(s){s.addEventListener('click',function(){var im=s.querySelector('img.on');open(im.dataset.full||im.src,im.alt)})});
+  lb.querySelector('.lb-close').addEventListener('click',function(e){e.stopPropagation();close()});
+  lb.addEventListener('pointerdown',function(e){if(!z)return;drag=true;moved=false;sx=e.clientX-dx;sy=e.clientY-dy;lb.classList.add('drag');lb.setPointerCapture(e.pointerId)});
+  lb.addEventListener('pointermove',function(e){if(!drag)return;var nx=e.clientX-sx,ny=e.clientY-sy;if(Math.abs(nx-dx)+Math.abs(ny-dy)>2)moved=true;dx=nx;dy=ny;layout()});
+  lb.addEventListener('pointerup',function(){drag=false;lb.classList.remove('drag')});
+  lb.addEventListener('click',function(e){if(e.target.closest('.lb-close'))return;if(moved){moved=false;return}
+    if(e.target!==li&&!z){close();return}
+    if(!z){var r=li.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width-.5,fy=(e.clientY-r.top)/r.height-.5,s=Math.max(1,fitS*2.2);dx=-fx*li.naturalWidth*s;dy=-fy*li.naturalHeight*s;z=true;lb.classList.add('zoomed')}
+    else{z=false;lb.classList.remove('zoomed')} layout()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+  addEventListener('resize',function(){if(lb.classList.contains('on'))layout()});
+
+  /* Навигация и «Наверх»: при прокрутке вниз уходят, при прокрутке вверх возвращаются. «Наверх» только ниже первого экрана */
+  (function(){var fn=document.querySelector('.fnav'),tb=document.querySelector('.totop'),lastY=scrollY,up=false;
+    function upd(){var y=scrollY,dy=y-lastY;if(Math.abs(dy)<6&&y>0)return;up=dy<0;lastY=y;
+      document.body.classList.toggle('bars-away',!up&&y>160&&!fn.classList.contains('open'));
+      var end=document.querySelector('.next').getBoundingClientRect().top<=innerHeight*.9;
+      tb.classList.toggle('on',up&&y>innerHeight*1.2&&!end)}
+    addEventListener('scroll',upd,{passive:true})})();
+
+  /* Карусели на узком экране листаются и мышью: перетаскиванием */
+  document.querySelectorAll('.car,.t-comp tbody').forEach(function(c){var down=false,sx=0,sl=0,moved=false;
+    c.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||c.scrollWidth<=c.clientWidth)return;down=true;moved=false;sx=e.clientX;sl=c.scrollLeft;c.classList.add('drag')});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;c.scrollLeft=sl-dx});
+    addEventListener('pointerup',function(){if(!down)return;down=false;c.classList.remove('drag')});
+    c.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)});
+
+  /* Подписи значений для таблиц на телефоне */
+  document.querySelectorAll('.tbl').forEach(function(tb){var hs=[].map.call(tb.querySelectorAll('thead th'),function(h){return h.textContent.trim()});tb.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(hs[i])td.setAttribute('data-label',hs[i])})})});
+
+  /* Курсор */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.documentElement.classList.add('has-cursor');
+    var cu=document.querySelector('.cursor'),cl=cu.querySelector('span'),cx0=-100,cy0=-100,ccx=cx0,ccy=cy0;
+    var rdc=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function cstate(tg){
+      var inLb=lb.classList.contains('on'),v=null,l=null;
+      if(inLb){v=tg.closest('.lb img');l=!v&&tg.closest('.lb-close')}
+      else{v=tg.closest('img.zoom');l=!v&&tg.closest('a,button,summary,[role="tab"]')}
+      cu.classList.toggle('view',!!v);cu.classList.toggle('link',!!l);
+      if(v)cl.textContent=inLb&&lb.classList.contains('zoomed')?'Zoom out':'Zoom in';
+    }
+    addEventListener('mousemove',function(e){cx0=e.clientX;cy0=e.clientY;cu.classList.add('on');cstate(e.target)});
+    addEventListener('click',function(e){setTimeout(function(){cstate(document.elementFromPoint(cx0,cy0)||document.body)},20)});
+    document.addEventListener('mouseleave',function(){cu.classList.remove('on')});
+    (function cf(){var k=rdc?1:.22;ccx+=(cx0-ccx)*k;ccy+=(cy0-ccy)*k;cu.style.transform='translate3d('+ccx+'px,'+ccy+'px,0)';requestAnimationFrame(cf)})();
+  }
+})();
+</script>
+</body>
+</html>

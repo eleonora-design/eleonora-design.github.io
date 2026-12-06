@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Торговый стакан · Элеонора, Senior Product Designer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/600.css">
+<style>
+/* Шкала отступов: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 160.
+   Между разделами 160 (мобилка 112), между блоками раздела 64 (мобилка 48), заголовок блока → текст 16,
+   текст → карточки и макеты 32, между карточками 12–16. Разделы отделены заметно сильнее, чем блоки внутри. */
+/* Скругления те же, что на главной: крупные блоки 28, карточки 20, мелкие 16.
+   Где браузер умеет corner-shape, кривая как в iOS и радиусы 36 / 26 / 20, тоже как на главной. */
+@supports (corner-shape:superellipse(1.5)){
+  :root{--r:36px;--r-card:26px;--r-sm:20px}
+  .card,.vs,.mlist,.stat,.method,.story,.opt,.hyp,.obs,.rbtn,.nda,.ix,.metrics,.scene,.shot,.stack,.media:not(.cmp),.totop,.fig img,.concept,details.more,.next,.xbtn,.cover-media .case-stage{corner-shape:superellipse(1.5)}
+}
+:root{--r-card:20px;--r-sm:16px;
+  --bg:#0A0A0B; --tile:#151516; --tile-2:#1E1E20; --line:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.14);
+  --text:#F5F5F5; --body:#A3A3A8; --muted:#85858B;
+  --primary:#F5F5F5; --on-primary:#0A0A0B;
+  --case:#D3E9F8; --case-ink:#AED6F5; --ink:#0F2A40; --ink-2:#3D5A73;
+  --sans:'Onest','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --page-x:clamp(16px,3vw,40px); --gap:16px;
+}
+:root{--r:28px}
+@supports (corner-shape:superellipse(1.5)){:root{--r:36px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1600px;margin:0 auto;padding:0 var(--page-x)}
+a:focus-visible,button:focus-visible,summary:focus-visible,img:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;height:88px}
+.back{display:inline-flex;align-items:center;gap:10px;font-size:16px;color:var(--body);padding:10px 0;transition:color .2s}
+.back:hover{color:var(--text)}
+.back svg{position:relative;top:1px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.back:hover svg{transform:translateX(-3px)}
+.hr{display:flex;align-items:center;gap:24px}
+.btn-secondary{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid var(--line-strong);transition:background .25s}
+.btn-secondary:hover{background:var(--tile)}
+.lang{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500}
+.lang a{display:flex;align-items:center;height:40px;padding:0 6px;color:var(--muted)}
+.lang a.on{color:var(--text)}
+.lang i{width:1px;height:12px;background:var(--line-strong)}
+
+/* ---------- Обложка: заголовок в строку, под ним итог и факты, ниже приложение и веб рядом ---------- */
+.cover{padding:24px 0 48px}
+.cover h1{font-size:clamp(64px,8.4vw,136px);font-weight:600;letter-spacing:-.055em;line-height:.92;margin-top:20px;white-space:nowrap}
+.cover-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;margin-top:48px}
+.cover .lead{font-size:22px;line-height:1.45;letter-spacing:-.012em;color:#DEDEE2;text-wrap:pretty;max-width:600px}
+.meta-r{display:flex;flex-direction:column;gap:28px;min-width:0}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{font-size:17px;margin-top:8px;white-space:nowrap}
+.cover-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);height:clamp(600px,calc(min(100vw,1600px) * .48),880px)}
+.cover-media .device{height:calc(100% - 64px);max-height:840px}
+.scene{position:relative;border-radius:var(--r);overflow:hidden;background:var(--case)}
+.scene::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(237,246,253,.85),transparent 72%);pointer-events:none}
+/* Десктоп максимально крупно при равных полях сверху и снизу */
+.scene.web{container-type:size}
+.scene.web img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92cqw,calc((100cqh - 64px) * 1.3393));max-width:none;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(15,42,64,.05),0 1px 3px rgba(15,42,64,.04),0 24px 64px -24px rgba(15,42,64,.16)}
+/* NDA: заметная плашка рядом с фактами, видна на первом экране */
+.nda{display:flex;gap:16px;align-items:center;background:rgba(174,214,245,.11);border:1px solid rgba(174,214,245,.32);border-radius:var(--r-sm);padding:16px 20px;font-size:15px;line-height:1.5;color:#D3E1EC}
+.nda .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--case-ink);color:var(--ink)}
+
+/* ---------- Версия кейса: кратко или подробно ---------- */
+/* Переключатель версии: узкая капсула по центру, между обложкой и текстом. Он же есть в меню навигации */
+.readrow{display:flex;justify-content:center;margin-top:64px}
+.mode{display:inline-flex;padding:4px;border-radius:999px;background:var(--tile);border:1px solid var(--line-strong);position:relative}
+.mode button{position:relative;z-index:1;flex:none;display:flex;align-items:baseline;justify-content:center;gap:8px;height:48px;line-height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:500;color:var(--body);white-space:nowrap;transition:color .25s}
+.mode button small{font-size:14px;font-weight:400;color:var(--muted);transition:color .25s}
+.mode button[aria-pressed="true"]{color:var(--on-primary)}
+.mode button[aria-pressed="true"] small{color:rgba(10,10,11,.55)}
+/* Ползунок по ширине активной кнопки: поля у текста одинаковые с обеих сторон */
+.mode .thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--primary);transition:transform .35s cubic-bezier(.3,.9,.3,1),width .35s cubic-bezier(.3,.9,.3,1)}
+.mode.sm{display:flex;width:100%;margin-bottom:8px;background:rgba(255,255,255,.05);border-color:transparent}
+.mode.sm button{flex:1 1 auto;height:40px;line-height:40px;padding:0 12px;font-size:15px;gap:6px}
+.mode.sm button small{font-size:13px}
+.readrow p{font-size:15px;line-height:1.45;color:var(--muted)}
+
+/* ---------- Плавающая навигация по разделам ---------- */
+.fnav{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.fnav.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+/* Навигация и «Наверх» уходят вниз одинаково, пока листаешь вниз, и возвращаются при прокрутке вверх */
+body.bars-away .fnav.on{opacity:0;transform:translate(-50%,calc(100% + 40px));pointer-events:none}
+.fnav-btn{display:flex;align-items:center;gap:14px;height:52px;padding:0 10px 0 22px;border-radius:999px;background:rgba(32,32,35,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:15px;font-weight:500;white-space:nowrap}
+.fnav-btn .cnt{font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.fnav-btn .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:transform .3s}
+.fnav.open .fnav-btn .ic{transform:rotate(180deg)}
+.fnav-ring{width:18px;height:18px;flex:none}
+.fnav-ring circle{fill:none;stroke-width:2.5}
+.fnav-list{position:absolute;left:50%;bottom:64px;transform:translate(-50%,8px);width:320px;max-height:min(64vh,520px);overflow:hidden;display:flex;flex-direction:column;padding:8px;border-radius:20px;background:rgba(32,32,35,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.fnav.open .fnav-list{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.fnav-list [data-toc]{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.fnav-list [data-toc]::-webkit-scrollbar{display:none}
+/* Вместо полосы прокрутки: край списка растворяется, пока за ним есть пункты */
+.fnav-list [data-toc].fb{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+.fnav-list [data-toc].ft{-webkit-mask-image:linear-gradient(transparent,#000 40px);mask-image:linear-gradient(transparent,#000 40px)}
+.fnav-list [data-toc].ft.fb{-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 56px),transparent)}
+.fnav-list a{display:block;padding:11px 14px;border-radius:12px;font-size:15px;line-height:1.3;color:var(--body);transition:background .15s,color .15s}
+.fnav-list a:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.fnav-list a.on{color:var(--text);background:rgba(174,214,245,.12)}
+body.short .L{display:none!important}
+
+/* ---------- Отступы ----------
+   Шаг 8. Шкала: 8 · 12 · 16 · 24 · 28 · 32 · 48 · 80 · 128.
+   Между разделами 128. Между смысловыми блоками раздела 80, от вводного абзаца раздела до первого блока 48.
+   Внутри блока: заголовок → то, что под ним, 16; текст → таблица, карточки или макет и обратно 32; абзац → абзац 16;
+   подгруппа со своими заголовками (пара макетов) 48.
+   Сетки: карточки через 16, текст и макет рядом через 32, колонка заголовков 300, до содержимого 96.
+   Карточка: поля 28, заголовок → текст 12, подпись → значение 8, смысловые части карточки через 24. */
+/* ---------- Шрифтовая шкала ----------
+   Заголовки: 36 раздел · 30 вводная фраза · 26 блок · 22 акцент · 18 карточка.
+   Текст: 19 основной · 17 в карточках, таблицах и подписях к цифрам · 15 служебный · 13 мета.
+   Цифры: 72 главные · 56 в карточках · 36 малые. */
+/* ---------- Разделы: заголовок слева прилипает, содержание справа ---------- */
+main{margin-top:32px}
+.sec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:96px;padding:80px 0}
+.sec + .sec{padding-top:80px}
+.sec-side .stick{position:sticky;top:32px}
+h2{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+.sec-body{display:flex;flex-direction:column;gap:32px;min-width:0}
+/* 64 только между смысловыми блоками; внутри блока 16 и 32 */
+.sec-body > .blk + *,.sec-body > * + .blk{margin-top:32px}
+/* Вводный абзац раздела («Цель») ближе к первому блоку: 48, а не 64 */
+.sec-body > .prose:first-child + .blk{margin-top:16px}
+/* Заголовок привязан к тому, что под ним: 16. Текст → таблица, карточки, макет: 32 */
+.blk > h3 + *,.sec-body > .lead-l + *{margin-top:-16px}
+.blk > .grid3 + .cap{margin-top:-16px}
+.blk{display:flex;flex-direction:column;gap:32px}
+h3{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.2;text-wrap:balance}
+h4{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.lead-l{font-size:30px;line-height:1.25;letter-spacing:-.025em;font-weight:500;color:var(--text);text-wrap:balance}
+.prose{display:flex;flex-direction:column;gap:16px}
+.prose p,.prose li{font-size:19px;line-height:1.6;color:var(--body)}
+.prose b,.card b,.tbl b,.obs b,.hyp b,.callout b{color:var(--text);font-weight:500}
+.prose ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.prose li{padding-left:24px;position:relative}
+.prose li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.callout{font-size:22px;line-height:1.5;color:var(--text);padding:4px 0 4px 24px;border-left:2px solid var(--case-ink)}
+x-nw{white-space:nowrap}
+.cap{font-size:15px;line-height:1.5;color:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+.card{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:12px}
+.card p{font-size:17px;line-height:1.55;color:var(--body)}
+.card .lbl{font-size:15px;color:var(--muted)}
+/* Интервью: роль, затем два вопроса. Подпись вопроса мелкая и приглушенная, ответ основным цветом */
+/* Строки карточек выровнены между собой: вопросы начинаются на одной высоте во всех трех */
+.qa-grid{grid-template-rows:auto auto auto}
+.qa{padding:0 28px;gap:0;display:grid;grid-row:span 3;grid-template-rows:subgrid}
+.qa h4{padding:28px 0 24px}
+.qa dl{display:contents}
+.qa dl div{padding:24px 0;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+.qa dl div:last-child{padding-bottom:28px}
+.qa dt{font-size:15px;color:var(--muted)}
+.qa dd{font-size:17px;line-height:1.5;color:var(--text);text-wrap:pretty}
+.card.key{padding:28px;gap:12px}
+.card.key h3{font-size:26px}
+.card.key p{font-size:19px;line-height:1.55}
+
+/* Картинки: углы макетов залиты фоном, у всех одинаковое скругление; ширина колонки, не выше экрана */
+.fig{display:flex;flex-direction:column;align-items:center;min-width:0}
+.fig img{max-width:100%;max-height:min(86vh,820px);width:auto;height:auto;border-radius:var(--r-card)}
+.fig .cap{align-self:stretch}
+.zoom{cursor:zoom-in}
+/* Блок: заголовок → текст → карточки → макет. Все по одной левой границе, сверху вниз, без колонок рядом с картинкой.
+   Макет лежит на подложке цвета своего фона во всю ширину колонки: если картинку ограничивает высота экрана,
+   по бокам продолжается тот же фон, и блок не становится уже. */
+.shot{position:relative;display:flex;justify-content:center;background:var(--pbg,#F3F3F3);border-radius:var(--r);overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+/* Пример рядом с текстом: слева пояснения и карточки столбиком, справа макет. Макет остается на виду, пока читаешь левую колонку */
+.aside{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.aside > .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.aside > .shot{position:sticky;top:96px}
+.aside .opt{flex-direction:row;align-items:flex-start;gap:16px}
+.aside .opt > div{display:flex;flex-direction:column;gap:12px}
+.aside .stat .big{font-size:44px}
+/* Карточки слева растягиваются до высоты макета, если он выше */
+.aside.fill{align-items:stretch}
+.aside.fill > .col > *{flex:1 1 auto}
+.aside.fill > .media{position:relative;top:auto}
+.aside.fill:has(> .media.cmp){align-items:start}
+.aside.fill:has(> .media.cmp) > .col{align-self:stretch}
+/* Большое решение: во всю колонку, но целиком помещается в экран */
+.shot.wide img{width:100%;height:auto;max-height:calc(100vh - 160px);object-fit:contain}
+/* Макет рядом с карточками. Высота по пропорции картинки (--ar), а если карточки слева выше, макет растягивается до них.
+   Скриншот с ровным фоном обрезается по краям (cover), мозаика из нескольких экранов добирает высоту фоном плиток */
+.media{position:relative;min-width:0;border-radius:var(--r-card);overflow:hidden}
+.media::before{content:"";display:block;padding-top:var(--ar,75%)}
+.media > img,.media > .mosaic{position:absolute;inset:0;width:100%;height:100%}
+.media > img{object-fit:cover;background:var(--pbg,#F3F3F3)}
+.media.crop::before{padding-top:0}
+.aside > .media{position:sticky;top:96px}
+/* Составные макеты (несколько экранов на светлой подложке). Скругление подложки считается от ширины картинки,
+   поэтому оно всегда концентрично скруглениям экранов внутри: (радиус экрана + поле) / ширина = 4,75% */
+.media.cmp{border-radius:0;overflow:visible;container-type:inline-size;background:none}
+.media.cmp > img{object-fit:fill;background:none;border-radius:0}
+.aside.fill > .media.cmp{align-self:start}
+.pair .media{align-self:end}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.shots .shot img{max-height:none;width:100%}
+.shotw{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* Пара макетов: заголовок, пояснение и картинка каждого в своей колонке, картинки на одной линии */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:12px;margin-top:16px}
+.pair p{font-size:17px;line-height:1.5;color:var(--body);margin-bottom:12px}
+.pair .shot{align-self:end}
+.shotw .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
+.shotw .ic.no{background:#F2B8B5;color:#7A1F1A}.shotw .ic.yes{background:#A8DDB5;color:#14532D}
+.shotw h4{display:flex;align-items:center;gap:10px}
+.opts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts .opt{padding:28px}
+.stats3 .stat{padding:28px}
+.stats3 .stat .big{font-size:56px}
+.sw2 .card{padding:28px;gap:12px}
+/* Три колонки одинаковой ширины, средняя цифра ровно по центру блока. Цифры и подписи по центру колонки, между колонками тонкие разделители */
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--tile-2);border-radius:var(--r-card);padding:36px 0}
+.metric{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.metric + .metric{border-left:1px solid var(--line-strong)}
+.metric b,.big{display:block;font-size:72px;font-weight:500;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:1360px){.metric b{font-size:60px}}
+.metric p{font-size:14px;line-height:1.55;color:var(--body);margin-top:12px;white-space:nowrap}
+@media (max-width:1360px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:0 16px}.metric p{white-space:normal}}
+.stat{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px}
+.stat .big{font-size:56px}
+.stat p{font-size:17px;line-height:1.55;color:var(--body);margin-top:12px}
+
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.method{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px}
+.method b{display:block;font-size:36px;font-weight:500;letter-spacing:-.035em;line-height:1}
+.method b small,.stat .big small{font-size:.5em;font-weight:500;letter-spacing:-.01em;margin-left:.25em;color:var(--body)}
+.method p{font-size:17px;line-height:1.45;color:var(--body);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:15px;line-height:1.3;color:var(--text);padding:9px 14px;border-radius:12px;background:var(--tile-2)}
+.role i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.r-inv{background:#F4B740}.r-iss{background:#8E87F0}
+/* Смешанный тип: два маркера внахлест */
+.role i.r-mix{position:relative;width:18px;background:none}
+.r-mix::before,.r-mix::after{content:"";position:absolute;top:0;width:10px;height:10px;border-radius:50%}
+.r-mix::before{left:0;background:#F4B740}
+.r-mix::after{left:8px;background:#8E87F0;box-shadow:0 0 0 2px var(--ring,var(--tile))}
+.tbl .r-mix,.rbtn[aria-selected="true"] .r-mix{--ring:var(--bg)}
+.rbtn[aria-selected="true"] .r-mix{--ring:var(--tile-2)}
+.tbl .r-mix{--ring:var(--bg)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:17px;line-height:1.5}
+.tbl th{font-size:13px;font-weight:400;color:var(--muted);text-align:left;padding:0 24px 14px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:18px 24px 18px 0;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+.tbl td:first-child{color:var(--text)}
+.tbl.vals td{color:var(--text)}
+.tbl.vals td:first-child{color:var(--body)}
+.tbl.vals td:nth-child(2),.tbl.vals td:nth-child(3){font-weight:500}
+.tbl tr:last-child td{border-bottom:0}
+.tbl.req td{width:50%}.tbl.req td:last-child{color:var(--text)}
+.freq{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;color:var(--text)}
+.freq i{display:inline-flex;gap:3px}
+.freq i s{width:6px;height:16px;border-radius:2px;background:var(--line-strong)}
+.freq i s.on{background:var(--case-ink)}
+
+details.more{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+details.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;font-size:18px;font-weight:500}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary span{font-size:15px;font-weight:400;color:var(--muted);margin-left:12px}
+details.more summary svg{flex:none;transition:transform .3s cubic-bezier(.2,.7,.2,1);color:var(--muted)}
+details.more[open] summary svg{transform:rotate(180deg)}
+.more-in{padding:0 28px 28px}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.more-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.more-grid .card{background:var(--tile-2);border-color:transparent}
+
+.story{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:12px}
+.story p{font-size:17px;line-height:1.55;color:var(--text);text-wrap:pretty}
+.story .who{font-size:15px;color:var(--muted)}
+
+.opt{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:12px}
+.opt .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:#3A3A41;color:#D9D9DF}
+.opt.yes{border-color:rgba(174,214,245,.45);background:linear-gradient(180deg,rgba(174,214,245,.08),rgba(174,214,245,0) 60%),var(--tile)}
+.opt.yes .ic{background:var(--case);color:#0F2A40}
+.opt h4{font-size:18px}
+.opt p{font-size:17px;line-height:1.5;color:var(--body)}
+.opt.no h4{color:var(--body)}
+
+/* Свитчеры: только переключатели, в одну строку */
+.sws{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+/* Оба состояния 51×31, как в iOS. Выключенный трек светлее, чтобы его край читался так же четко, как у включенного */
+.tg{width:51px;height:31px;border-radius:999px;background:#4A4A50;position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#FFF;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.tg.on{background:#FF6A2B}.tg.on::after{left:22px}
+
+/* Гипотезы: каждая карточка верстается сама по себе, карточки одной высоты */
+.hyp{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:24px}
+
+.hyp-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hyp-top .lbl{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.st.ok{background:var(--case);color:#0F2A40}
+.st.bad{background:#3A3A41;color:#D9D9DF}
+.hyp p{font-size:17px;line-height:1.55;color:var(--body)}
+.dots{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.dots .d{display:flex;gap:6px}
+.dots s{display:block;width:14px;height:14px;border-radius:50%;background:var(--tile-2);box-shadow:inset 0 0 0 1px var(--line-strong);transition:background .3s,box-shadow .3s}
+.dots.go s.on{background:var(--case-ink);box-shadow:none}
+.dots em{font-style:normal;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dots.lg s{width:22px;height:22px}
+.dots.lg em{font-size:22px;color:var(--text);font-weight:500}
+.obs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px}
+.obs p{font-size:17px;line-height:1.55;color:var(--body)}
+
+/* Концепты: картинка концепта в карточке, подпись под ней по той же левой границе */
+/* Концепт карточкой, как гипотезы развития: макет сверху во всю ширину, текст внутри. Карточки одной высоты, поэтому низ ряда ровный */
+.concept{display:flex;flex-direction:column;gap:12px;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;padding:0 0 28px}
+.concept > :not(.cimg){padding:0 28px}
+.concept .cimg{border-radius:0;overflow:hidden;background:#FFF;margin-bottom:12px}
+.concept .cimg img{width:100%;height:auto}
+.concept p{font-size:17px;line-height:1.55;color:var(--body);text-wrap:pretty}
+
+/* Роли */
+.roles{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:var(--gap);align-items:stretch}
+.rlist{display:flex;flex-direction:column;gap:var(--gap)}
+.rbtn{position:relative;text-align:left;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;overflow:hidden;transition:border-color .25s,background .25s}
+.rbtn:hover{border-color:var(--line-strong)}
+.rbtn h4{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rbtn h4 svg{flex:none;color:var(--muted);transition:transform .25s,color .25s}
+.rbtn p{font-size:17px;line-height:1.5;color:var(--body);max-width:236px}
+.rbtn[aria-selected="true"]{background:var(--tile-2);border-color:var(--line-strong)}
+.rbtn[aria-selected="true"] h4 svg{color:var(--text);transform:translateX(3px)}
+/* Линия прогресса в потоке карточки: поля сверху и снизу одинаковые, трек виден у всех ролей */
+.rbtn .bar{display:block;margin-top:12px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.rbtn .bar i{display:block;height:100%;width:0;background:var(--case-ink)}
+.rbtn[aria-selected="true"] .bar i{width:100%}
+.roles.auto .rbtn[aria-selected="true"] .bar i{width:0;animation:fill var(--t,4s) linear forwards}
+@keyframes fill{to{width:100%}}
+/* Макет роли: высота как у списка ролей слева, ширина колонки. Картинка целиком и по центру; низ макета мягко растворяется в фон, поэтому поля сверху и снизу ровные */
+.stack{position:relative;min-height:420px;cursor:zoom-in;background:var(--pbg,#F6F6F6);border-radius:var(--r);overflow:hidden}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;opacity:0;transition:opacity .22s ease-in}
+.stack img.on{opacity:1;transition:opacity .38s ease-out .18s}
+.role-desc{display:none;font-size:17px;line-height:1.55;color:var(--body)}
+
+/* Гипотезы развития: у каждой маленькое превью того, как это могло бы выглядеть в продукте */
+.idea{padding:0;gap:0;overflow:hidden}
+.idea .ui{height:220px;margin:0;border-radius:0;background:var(--case);display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+.idea .ui::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(237,246,253,.8),transparent 75%)}
+.idea .tx{padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px}
+.mui{position:relative;width:100%;max-width:300px;background:#FFF;border-radius:18px;box-shadow:0 1px 2px rgba(15,42,64,.06),0 12px 28px -8px rgba(15,42,64,.22);color:#1B1B1F;font-size:13px;line-height:1.35}
+.mui.push{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.92)}
+.mui .app{width:36px;height:36px;border-radius:9px;background:#FF6724;display:grid;place-items:center;color:#FFF;font-weight:700;font-size:16px}
+.mui .hd{display:flex;justify-content:space-between;color:#6E6E76;font-size:12px}
+.mui .hd b{color:#1B1B1F;font-weight:600;font-size:13px}
+.mui.list{padding:6px 14px}
+.mui .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #EFEFF2}
+.mui .r:last-child{border-bottom:0}
+.mui .r span{color:#6E6E76;font-size:12px;display:block}
+.mui .r b{font-weight:500}
+.mui p,.mui b{color:#1B1B1F}.mui p{font-size:13px;line-height:1.4}
+.mui .r span,.mui .tot span{color:#6E6E76}
+.chip{font-style:normal;font-size:11.5px;font-weight:500;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:#E3F5E8;color:#1F7A3A}.chip.wait{background:#FFF1E0;color:#B25A00}.chip.no{background:#FDE7E7;color:#B42318}
+.mui .tot{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0 7px}
+.mui .tot b{font-size:15px;font-weight:600}
+.rows{border-top:1px solid var(--line)}
+.rows .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;padding:28px 0;border-bottom:1px solid var(--line)}
+.rows .row p{font-size:17px;line-height:1.6;color:var(--body);text-wrap:pretty}
+.ix{display:flex;flex-direction:column;gap:24px;background:var(--tile-2);border-radius:var(--r-card);padding:40px}
+.ix-row{display:grid;grid-template-columns:160px minmax(0,1fr) 120px;align-items:center;gap:24px}
+.ix-row span{font-size:15px;color:var(--body)}
+.ix-row b{font-size:36px;font-weight:500;letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums}
+.ix-bar{position:relative;height:40px;border-radius:12px;background:rgba(255,255,255,.04);overflow:hidden}
+.ix-bar i{display:block;height:100%;width:0;border-radius:12px;background:var(--line-strong);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.ix-row.before .ix-bar i{background:rgba(174,214,245,.34)}
+.ix-row.after .ix-bar i{background:var(--case-ink)}
+
+.ix.go .ix-bar i{width:var(--w)}
+.ix-foot{display:flex;justify-content:space-between;align-items:baseline;padding-top:24px;border-top:1px solid var(--line)}
+.ix-foot p{font-size:15px;color:var(--body)}
+.ix-foot b{font-size:36px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--case-ink)}
+
+/* Краткая версия: скрытые разделы свернуты прямо на своем месте. Нажатие раскрывает их здесь же, страница не прыгает */
+.xbar{display:none;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:96px;padding:64px 0}
+body.short .xbar{display:grid}
+.xbtn{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;background:var(--tile);border:1px solid var(--line-strong);border-radius:var(--r-card);padding:24px 28px;text-align:left;transition:border-color .25s,background .25s}
+.xbtn:hover{border-color:rgba(255,255,255,.3);background:var(--tile-2)}
+.xbtn b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.xbtn span{display:block;font-size:15px;line-height:1.45;color:var(--body);margin-top:6px}
+.xbtn .go{flex:none;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted);white-space:nowrap}
+.xbtn .go i{width:44px;height:44px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+main.reveal .L{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:48px;margin-top:128px;transition:border-color .3s}
+.next:hover{border-color:var(--line-strong)}
+.next .kicker{margin-bottom:16px}
+.next h2{font-size:56px}
+.next .arr{width:88px;height:88px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.next:hover .arr{transform:translateX(6px)}
+footer{display:flex;justify-content:space-between;align-items:center;padding:48px 0 64px;font-size:14px;color:var(--muted)}
+
+/* Наверх: такая же стеклянная капсула, как навигация, на одной с ней линии. Без стрелки: при наведении слово уезжает вверх */
+.totop{position:fixed;right:var(--page-x);bottom:24px;z-index:55;height:52px;padding:0 22px;border-radius:999px;background:rgba(32,32,35,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);color:var(--text);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(calc(100% + 40px));pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
+.totop .arr{display:none}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.totop .roll{display:block;height:20px;line-height:20px;overflow:hidden}
+.totop .roll span{display:block;transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.totop:hover .roll span,.totop.go .roll span{transform:translateY(-100%)}
+.totop.go{transform:translateY(-12px);opacity:0;transition:opacity .35s .15s,transform .5s cubic-bezier(.4,0,.2,1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Курсор как на главной: точка, на ссылках круг, на макетах «Увеличить» */
+.cursor{position:fixed;left:0;top:0;z-index:300;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:999px;background:var(--text);mix-blend-mode:difference;
+  transition:width .25s cubic-bezier(.2,.7,.2,1),height .25s cubic-bezier(.2,.7,.2,1),margin .25s cubic-bezier(.2,.7,.2,1),opacity .2s;display:flex;align-items:center;justify-content:center;opacity:0}
+.cursor.on{opacity:1}
+.cursor.link{width:44px;height:44px;margin:-22px 0 0 -22px}
+/* На светлых макетах круг темный, иначе он сливается с фоном картинки */
+.cursor.view{width:112px;height:112px;margin:-56px 0 0 -56px;mix-blend-mode:normal;background:rgba(10,10,11,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cursor span{font-size:14px;font-weight:600;color:var(--text);opacity:0;transition:opacity .2s;white-space:nowrap}
+.cursor.view span{opacity:1}
+@media (hover:hover) and (pointer:fine){ html.has-cursor,html.has-cursor *{cursor:none!important} }
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,10,.94);display:none;overflow:hidden;cursor:zoom-in}
+.lb.on{display:block}
+.lb img{position:absolute;left:50%;top:50%;max-width:none;corner-shape:superellipse(1.5);transform-origin:0 0;user-select:none;-webkit-user-drag:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.lb.lilac img{background:#D3E9F8;padding:56px;box-sizing:content-box}
+.lb.zoomed{cursor:grab}.lb.drag{cursor:grabbing}.lb.drag img{transition:none}
+.lb-close{position:absolute;right:24px;top:24px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;z-index:2;cursor:pointer}
+.lb-close:hover{background:rgba(255,255,255,.18)}
+.lb-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:14px;color:rgba(255,255,255,.6);z-index:2;pointer-events:none}
+
+
+/* Стакан: сравнение «без / с» точками участников */
+.vs{display:flex;flex-direction:column;gap:20px;background:var(--tile-2);border-radius:var(--r-card);padding:32px}
+.vs-row{display:grid;grid-template-columns:200px auto minmax(0,1fr);align-items:center;gap:24px}
+.vs-row > span:first-child{font-size:15px;line-height:1.4;color:var(--body)}
+.vs-row b{font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vs-row.after b{color:var(--case-ink)}
+.vs-row.before .dots.go s.on{background:rgba(174,214,245,.42)}
+.blk > .metrics + .cap,.blk > figure + .cap,.sec-body > figure + .cap{margin-top:-16px}
+.tbl td small{display:block;font-size:13px;line-height:1.4;color:var(--muted);margin-top:4px}
+@media (max-width:1100px) and (min-width:761px){.grid3 > :nth-child(3):last-child{grid-column:1/-1}}
+@media (max-width:760px){.t-met tr{gap:0}.t-met td + td{margin-top:12px}.t-met td + td + td{border-top:1px solid var(--line)!important;padding-top:12px!important}.t-met td:not(:first-child)::before{content:attr(data-label);display:block;font-size:13px;line-height:1.4;color:var(--muted);font-weight:400;margin-bottom:4px}.vs{padding:20px;gap:16px}.vs-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.vs-row > span:first-child{grid-column:1/-1}.vs-row b{font-size:22px}.vs .dots.lg s{width:18px;height:18px}}
+.media.cmp.tall{width:min(100%,calc((100vh - 160px) / 1.0964));align-self:center}
+.card.hy .lbl{margin-bottom:-4px}
+
+.metric b s{text-decoration:none;color:var(--muted);font-weight:400}
+/* Методы: список строк в плитке */
+.mlist{display:flex;flex-direction:column;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:0 28px}
+.mlist > div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;padding:20px 0;align-items:baseline}
+.mlist > div + div{border-top:1px solid var(--line)}
+.mlist h4{font-size:18px;line-height:1.35}
+.mlist p{font-size:17px;line-height:1.5;color:var(--body)}
+.sec-body > .split + .split{margin-top:32px}
+/* Ограничения: иконка темы */
+.lic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(174,214,245,.12);color:var(--case-ink);margin-bottom:8px}
+/* Гипотезы: формулировка слева, проработка справа */
+.hrows{display:flex;flex-direction:column;gap:var(--gap)}
+.hyp.hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start}
+.hq{display:flex;flex-direction:column;gap:12px;padding-right:40px}
+.hq .lbl{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.hq h4{font-size:22px;line-height:1.3}
+.hq .stmt{font-size:19px;line-height:1.55;color:var(--text)}
+.hn{padding-left:40px;border-left:1px solid var(--line);align-self:stretch}
+.hn p{font-size:17px;line-height:1.6;color:var(--body)}
+@media (max-width:1100px){
+ .hyp.hrow{grid-template-columns:minmax(0,1fr);gap:20px}.hq{padding-right:0}.hn{padding:20px 0 0;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:760px){.mlist{padding:0 20px}.mlist > div{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0}.mlist h4{font-size:17px}.mlist p{font-size:15px}
+ .hrows > .hyp{display:flex;flex-direction:column;gap:16px}.hq .stmt{font-size:17px}.hq h4{font-size:19px}.hn p{font-size:16px}.lic{width:40px;height:40px}}
+/* Сцена: отдельная плитка, приглушённый цвет кейса, прототип из Figma */
+.case-stage{--stage:#DCD7F9;--glow:rgba(240,238,254,.9);--shd:rgba(60,44,150,.22);position:relative;border-radius:var(--r);overflow:hidden;min-height:720px;background:var(--stage)}
+.case-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 40%,var(--glow),transparent 70%)}
+.device{position:absolute;left:50%;top:50%;height:calc(100% - 96px);max-height:720px;width:auto;aspect-ratio:886/1840;transform:translate(-50%,-50%) translateY(24px);opacity:0;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s;isolation:isolate}
+/* Тень корпуса обычным box-shadow по форме телефона: filter:drop-shadow в Chrome теряет куски при ресайзе */
+.device::before{content:"";position:absolute;inset:.6% 1%;border-radius:13%/6.3%;box-shadow:0 32px 48px var(--shd),0 8px 16px rgba(20,20,40,.08);z-index:-1;pointer-events:none}
+.case-stage.seen .device{transform:translate(-50%,-50%);opacity:1}
+.bezel{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.screen{position:absolute;left:3.792%;top:1.826%;width:92.434%;height:96.33%;overflow:hidden;background:#F2F2F3;border-radius:7%/3.3%}
+.canvas{position:absolute;left:0;top:0;width:780px;height:1688px;transform-origin:0 0}
+.layer{position:absolute;left:0;top:0;width:780px;height:1688px;overflow:hidden;background:#F2F2F3}
+.layer img,.fixed{position:absolute;left:0;width:780px;display:block}
+.scroll{position:absolute;left:0;top:0;width:780px;will-change:transform}
+.scroll img{position:static}
+.top0{top:0}.bot0{bottom:0}
+.cal{transform:translateX(100%)}
+.cal-sel{position:absolute;inset:0;opacity:0;transition:opacity .2s}
+.cal-sel.on{opacity:1}
+.layer .pick{position:absolute;left:255px;top:980.5px;width:82px;height:82px;opacity:0;transform:scale(.6);transition:transform .28s cubic-bezier(.3,1.35,.5,1),opacity .15s}
+.layer .pick.on{opacity:1;transform:none}
+.press-hl{position:absolute;left:31px;top:1402px;width:718px;height:152px;border-radius:36px;background:rgba(20,20,40,.07);opacity:0;transition:opacity .18s}
+.press-hl.on{opacity:1}
+.layer .nav{z-index:2;opacity:0;transition:opacity .22s}
+.layer .nav.on{opacity:1}
+.tap{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(20,20,40,.16);opacity:0;pointer-events:none;z-index:9}
+.tap.go{animation:tap .55s ease-out}
+@keyframes tap{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.15)}}
+.fixed{z-index:8}
+.screen{border-radius:13% / 6%;background:#EEF1F6}
+
+/* Стакан: свой цвет сцены и слои прототипа */
+.case-stage.ob{--stage:#D3E9F8;--glow:#EDF6FD;--shd:rgba(30,80,140,.2)}
+.case.rev .case-stage{order:-1}
+.ob-form{transform:translateX(100%)}
+.ob-modal{transform:translateY(100%);z-index:3}
+/* Клавиатура: контент под шапкой сдвигается вместе с ее подъемом, как в iOS */
+.kbt{position:absolute;left:0;top:0;width:780px;height:1688px;z-index:2;visibility:hidden;pointer-events:none}
+.kbt.on{visibility:visible}
+.kbt-c{position:absolute;left:0;top:236px;width:780px;height:1452px;overflow:hidden;background:#F3F3F3}
+.kbt-c img{position:absolute;left:0;top:-236px;width:780px;display:none;will-change:transform}
+.kbt-c img.on{display:block}
+.kbt-k,.okb{position:absolute;left:0;width:780px;display:block;will-change:transform}
+.kbt-k{top:1021px;transform:translateY(667px)}
+.okb{top:1108px;z-index:4;transform:translateY(100%)}
+.layer .f{opacity:0;transition:opacity .16s ease-out}
+.layer .f.on{opacity:1}
+.h-sheet .f{opacity:0;transition:opacity .16s ease-out}.h-sheet .f.on{opacity:1}
+.layer .dots{position:absolute;left:88px;top:424px;width:112px;clip-path:inset(0 100% 0 0)}
+.layer .chk{position:absolute;left:326px;top:272px;width:128px;opacity:0;transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.layer .chk.on{opacity:1;transform:none}
+.ob-succ{position:absolute;inset:0;opacity:0;transition:opacity .3s;background:#F3F3F4}
+.ob-succ.on{opacity:1}
+.ob-succ img.alt,.ob-succ .clk{display:none}
+.ob-succ.sell img.alt,.ob-succ.sell .clk{display:block}
+.ob-succ.sell img.main,.ob-succ.sell .chk{display:none}
+.layer .clk{position:absolute;left:326px;top:272px;width:128px;opacity:0;transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.layer .clk.on{opacity:1;transform:none}
+.caret,.wcaret{position:absolute;width:3px;background:#1B1B1F;opacity:0;pointer-events:none}
+.caret{height:36px}.wcaret{width:2px;height:18px;z-index:2}
+.caret.on,.wcaret.on{animation:blink 1s steps(1) infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}
+/* Веб-версия стакана: окно браузера с «камерой» */
+.web{display:none;position:absolute;left:32px;right:32px;top:50%;aspect-ratio:1150/856;max-height:calc(100% - 64px);margin:auto;background:#F3F3F4;border-radius:16px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(20,40,80,.06),0 32px 64px var(--shd);opacity:0;transform:translateY(calc(-50% + 24px));transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.case-stage.seen .web{opacity:1;transform:translateY(-50%)}
+.web-bar{height:36px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#FFF;border-bottom:1px solid rgba(20,20,40,.06)}
+.web-bar i{width:10px;height:10px;border-radius:50%;background:#E2E2E6}
+.web-view{position:absolute;left:0;right:0;top:36px;bottom:0;overflow:hidden}
+.wcanvas{position:absolute;left:0;top:0;width:1440px;height:1024px;transform-origin:0 0;will-change:transform}
+.wf{position:absolute;left:0;top:0;width:1440px;display:block;opacity:0;transition:opacity .18s}
+.wf.on{opacity:1}
+/* Как в покупке: разделитель и итоги появляются вместе после ввода цены, кнопки плавно съезжают вниз */
+.wpush{position:absolute;left:1040px;top:506px;width:370px;z-index:2;opacity:0;pointer-events:none;will-change:transform,opacity}
+
+.wscrim{position:absolute;inset:0;background:rgba(57,55,64,.5);opacity:0;transition:opacity .25s;z-index:3}
+.wscrim.on{opacity:1}
+.wdlg{position:absolute;left:500px;width:440px;z-index:4;opacity:0;transform:scale(.96);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.wdlg.on{opacity:1;transform:none}
+.wdlg img{display:block;width:440px}
+.wpass{top:358px}.wsucc{top:270px}.wplaced{top:270px}
+
+.ob-load,.wload{position:absolute;display:grid;place-items:center;background:#FF6724;opacity:0;transition:opacity .15s;pointer-events:none}
+.ob-load{left:64px;top:526px;width:652px;height:95px;border-radius:24px}
+.wload{left:25px;top:205px;width:391px;height:46px;border-radius:12px}
+.ob-load.on,.wload.on{opacity:1}
+.ob-load i,.wload i{display:block;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#FFF;animation:spin .8s linear infinite}
+.ob-load i{width:44px;height:44px;border-width:5px}.wload i{width:22px;height:22px;border-width:2.5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wdlg .wdots{position:absolute;left:36px;top:152px;width:56px;clip-path:inset(0 100% 0 0)}
+.ptr{position:absolute;left:0;top:0;z-index:6;transition:transform .75s cubic-bezier(.45,0,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.wclick{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(27,27,31,.18);opacity:0;z-index:5;pointer-events:none}
+.wclick.go{animation:tap .5s ease-out}
+/* Обложка кейса: телефон и веб в отдельных сценах */
+.case-stage.wb{container-type:size}
+.case-stage.wb .web{display:block;left:50%;right:auto;top:50%;width:min(calc(100cqw - 64px),calc((100cqh - 64px) * 1150 / 856));max-height:none;transform:translate(-50%,calc(-50% + 24px))}
+.case-stage.wb.seen .web{transform:translate(-50%,-50%)}
+.case-stage.ph{container-type:size}
+.cover-media .case-stage.ph .device{height:min(calc(100cqh - 64px),calc((100cqw - 48px) * 1840 / 886),840px)}
+/* Анимирована одна сцена: на десктопе и планшете веб, на мобилке телефон; вторая стоит статичным кадром */
+@media (max-width:1100px) and (min-width:761px){ .cover-media{height:clamp(440px,60vw,600px)} }
+@media (max-width:760px){ .cover-media .case-stage.wb{height:auto;aspect-ratio:4/3.3} .case-stage.wb .web{width:calc(100cqw - 32px);border-radius:10px} .web-bar{height:24px;padding:0 10px;gap:6px} .web-bar i{width:7px;height:7px} .web-view{top:24px} }
+
+.cover-media .case-stage{min-height:0;height:100%}
+.cover-media .case-stage{border-radius:var(--r)}
+
+/* ================= Планшет и мобилка =================
+   Шкала та же, шаг 8, но мельче: разделы 96, блоки 64, текст → макет 24, заголовок → текст 12, карточки через 12, поля карточки 20. */
+@media (max-width:1100px){
+  .sec,.xbar{grid-template-columns:minmax(0,1fr);gap:24px}
+  .sec-side .stick{position:static}
+  .xbtn{grid-column:1}
+  /* Итоговое решение: роли переключателем над макетом, макет на всю ширину 4:3, описание роли под ним, без авто-смены */
+  .roles{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rlist{flex-direction:row;gap:0;padding:4px;border-radius:999px;background:var(--tile);border:1px solid var(--line-strong);justify-self:start;max-width:100%}
+  .rlist::-webkit-scrollbar{display:none}
+  .rbtn{flex:1 1 auto;padding:9px 12px;border:0;border-radius:999px;gap:0;justify-content:center;background:transparent}
+  .rbtn:hover{border:0}
+  .rbtn .role{white-space:nowrap}
+  .rbtn .role i{margin-right:6px}
+  .rbtn h4{font-size:15px;font-weight:500;justify-content:center}
+  .rbtn[aria-selected="false"]{color:var(--body)}
+  .rbtn h4 svg,.rbtn p,.rbtn .bar{display:none}
+  .rbtn[aria-selected="true"]{background:var(--text);color:var(--on-primary)}
+  .rbtn[aria-selected="true"] .r-mix{--ring:var(--text)}
+  .stack{min-height:0;aspect-ratio:4/3}
+  .role-desc{display:block}
+  .cover-meta{grid-template-columns:minmax(0,1fr);gap:32px}
+  .aside{grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+  .aside > .media,.aside > .shot{position:relative;top:auto}
+  .aside.fill > .col > *{flex:none}
+  .media.crop::before{padding-top:var(--ar,75%)}
+  .grid3,.methods,.concepts,.hyp-grid,.qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics{padding:28px 0}.metric b{font-size:52px}
+}
+@media (max-width:760px){
+  :root{--page-x:20px;--gap:12px;--r:24px;--r-card:20px;--r-sm:16px}
+  header.top{height:72px}
+  .back{font-size:15px}
+  .hr{gap:12px}.btn-secondary{height:36px;padding:0 14px;font-size:14px}
+  /* обложка */
+  .cover{padding:8px 0 32px}
+  .cover .kicker{font-size:14px;line-height:1.4}
+  .cover h1{font-size:44px;line-height:1;letter-spacing:-.045em;white-space:normal;margin-top:12px}
+  .cover-meta{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+  .cover .lead{font-size:18px;line-height:1.5}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:16px 24px}
+  .nda{padding:14px 16px;font-size:14px;gap:12px}.nda .ic{width:36px;height:36px}
+  .cover-media{grid-template-columns:minmax(0,1fr);height:auto;gap:12px}
+  .cover-media .case-stage{height:540px}
+  .scene.web{height:auto;aspect-ratio:4/3.3}
+  .scene.web img{width:calc(100% - 32px);border-radius:8px}
+  .readrow{margin-top:40px}
+  .mode button{height:44px;line-height:44px;padding:0 18px;font-size:15px}
+  /* разделы и блоки */
+  main{margin-top:16px}
+  .sec,.xbar{padding:56px 0;gap:20px}
+  .sec + .sec{padding-top:56px}
+  h2{font-size:30px}
+  h3{font-size:22px}
+  h4{font-size:17px}
+  .sec-body{gap:24px}
+  .sec-body > .blk + *,.sec-body > * + .blk{margin-top:24px}
+  .sec-body > .prose:first-child + .blk{margin-top:16px}
+  .blk{gap:24px}
+  .blk > h3 + *,.sec-body > .lead-l + *,.blk > .grid3 + .cap{margin-top:-12px}
+  .lead-l{font-size:24px}
+  .prose p,.prose li{font-size:17px;line-height:1.6}
+  .callout{font-size:19px;padding-left:20px}
+  /* сетки в одну колонку */
+  .grid2,.grid3,.grid4,.split,.more-grid,.more-grid.c3,.opts,.aside,.concepts,.hyp-grid,.qa-grid{grid-template-columns:minmax(0,1fr)}
+  .split{gap:40px}
+  .methods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card,.stat,.method,.story,.opt,.hyp,.obs,.sw2 .card,.opts .opt,.stats3 .stat{padding:20px}
+  .concept{padding-bottom:20px}.concept > :not(.cimg){padding:0 20px}
+  .card p,.stat p,.method p,.opt p,.hyp p,.obs p,.story p,.concept p,.rows .row p{font-size:16px}
+  .stat .big,.stats3 .stat .big,.aside .stat .big{font-size:40px}
+  .method b{font-size:30px}
+  /* методы: компактный список, цифра слева, подпись справа */
+  .methods{grid-template-columns:minmax(0,1fr);gap:0}
+  .method{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;border-radius:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .method:first-child{padding-top:0}.method:last-child{border-bottom:0;padding-bottom:0}
+  .method b{font-size:26px}
+  .method p{margin-top:0;font-size:15px}
+  .card.key{padding:20px;gap:12px}.card.key h3{font-size:22px}.card.key p{font-size:16px}
+  /* интервью: без общей сетки строк */
+  .qa{display:flex;flex-direction:column;padding:0 20px}
+  .qa h4{padding:20px 0 16px}
+  .qa dl{display:block}.qa dl div{padding:16px 0}.qa dl div:last-child{padding-bottom:20px}
+  /* рядом с макетом → под ним */
+  .aside{gap:12px}
+  .aside > .media,.aside > .shot{position:relative;top:auto}
+  .aside.fill > .col > *{flex:none}
+  .media.crop::before{padding-top:var(--ar,75%)}
+  .shot.wide img{max-height:none;width:100%}
+  /* пара макетов: заголовок, текст и макет друг под другом */
+  .pair{grid-template-columns:minmax(0,1fr);row-gap:0;margin-top:16px}
+  .pair > :nth-child(1){order:1}.pair > :nth-child(3){order:2}.pair > :nth-child(5){order:3}
+  .pair > :nth-child(2){order:4;margin-top:40px}.pair > :nth-child(4){order:5}.pair > :nth-child(6){order:6}
+  .pair h4{margin-bottom:8px}.pair p{margin-bottom:16px}
+  /* цифры результата столбиком */
+  .metrics{grid-template-columns:minmax(0,1fr);padding:8px 20px}
+  .metric{padding:24px 0}
+  .metric + .metric{border-left:0;border-top:1px solid var(--line-strong)}
+  .metric b{font-size:52px}
+  .metric p{white-space:normal}
+  /* Таблицы на телефоне: каждая строка становится карточкой со своей иерархией, без шапки */
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl td{display:block;width:auto!important}
+  .tbl tbody{display:flex;flex-direction:column;gap:var(--gap)}
+  .tbl tr{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:20px;background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);corner-shape:superellipse(1.5)}
+  .tbl tr:last-child td,.tbl td{padding:0;border:0;font-size:16px;line-height:1.5}
+  .tbl td:first-child{grid-column:1/-1;font-size:17px;font-weight:500;color:var(--text)}
+  .tbl .lbl-v::before,.tbl td.lb::before{content:attr(data-label);display:block;font-size:13px;line-height:1.4;color:var(--muted);font-weight:400;margin-bottom:4px}
+  /* обращения: тема и частота в строку, пример вопроса ниже */
+  .t-faq tr{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}
+  .t-faq td:first-child{grid-column:1;grid-row:1}
+  .t-faq td:nth-child(3){grid-column:2;grid-row:1;align-self:center}
+  .t-faq td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--body);font-size:15px}
+  .freq{font-size:15px;color:var(--body)}
+  /* конкуренты: класс, примеры мелко под ним, ниже возможности и ограничения */
+  .t-comp tr{gap:0}
+  .t-comp td:nth-child(2){font-size:15px;color:var(--muted);margin-top:4px}
+  .t-comp td:nth-child(3){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .t-comp td:nth-child(4){margin-top:12px}
+  .t-comp td:nth-child(3)::before,.t-comp td:nth-child(4)::before{content:attr(data-label);display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  /* требования: что выяснили мелко, требование крупнее */
+  .tbl.req tr{gap:8px}
+  .tbl.req td:first-child{font-size:15px;font-weight:400;color:var(--muted)}
+  .tbl.req td:last-child{font-size:17px;font-weight:500;color:var(--text)}
+  /* результат и разбивка по ролям: значения в колонках с подписями */
+  .tbl.vals tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+  .t-roles tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .tbl.vals td:not(:first-child)::before,.t-roles td:not(:first-child)::before{content:attr(data-label);display:block;font-size:13px;line-height:1.35;color:var(--muted);font-weight:400;margin-bottom:6px}
+  .tbl.vals td:not(:first-child),.t-roles td:not(:first-child){font-size:17px;font-weight:500;color:var(--text)}
+  .t-roles td:first-child .role i{vertical-align:1px}
+  .tbl.vals td:first-child{color:var(--text)}
+  .tbl.vals tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tbl.vals td:nth-child(4){grid-column:1/-1;font-size:15px;font-weight:400;color:var(--muted)}
+  .tbl.vals td:nth-child(4)::before{display:inline;content:attr(data-label) ": ";font-size:15px;margin:0}
+  /* подписи разной длины: значения все равно на одной линии */
+  .tbl.vals td:nth-child(2),.tbl.vals td:nth-child(3),.t-roles td:not(:first-child){display:flex;flex-direction:column;justify-content:space-between}
+  /* наблюдение и гипотезы */
+  .obs{grid-template-columns:minmax(0,1fr);gap:16px}
+  .dots.lg s{width:18px;height:18px}.dots.lg em{font-size:19px}
+  /* итоговое решение */
+  /* результат после запуска */
+  .ix{padding:20px;gap:16px}
+  .ix-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}
+  .ix-row span{grid-column:1/-1}
+  .ix-bar{height:28px;border-radius:8px}.ix-bar i{border-radius:8px}
+  .ix-row b,.ix-foot b{font-size:28px}
+  .ix-foot{flex-direction:column;align-items:flex-start;gap:8px;padding-top:16px}
+  details.more summary{padding:18px 20px;font-size:17px;align-items:flex-start}
+  details.more summary span{display:block;margin:4px 0 0}
+  .more-in{padding:0 20px 20px}
+  .rows{border-top:0}
+  .rows .row{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}
+  .rows .row:first-child{padding-top:0}
+  .card.idea{padding:0}
+  .idea .ui{height:200px}
+  .idea .tx{padding:20px}
+  /* краткая версия, следующий кейс, подвал */
+  .xbtn{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}
+  .next{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px;margin-top:80px}
+  .next h2{font-size:36px}
+  .next .arr{width:64px;height:64px}
+  footer{flex-direction:column;align-items:flex-start;gap:12px;padding:32px 0 120px}
+  /* Горизонтальные карусели вместо длинных стопок: карточки листаются вбок, видно край следующей */
+  .car,.t-comp tbody{display:flex!important;flex-direction:row!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1 * var(--page-x));margin-right:calc(-1 * var(--page-x));padding:0 var(--page-x);scroll-padding-left:var(--page-x);scrollbar-width:none;overscroll-behavior-x:contain;align-items:stretch}
+  .car::-webkit-scrollbar,.t-comp tbody::-webkit-scrollbar{display:none}
+  .car.drag,.t-comp tbody.drag{scroll-snap-type:none;cursor:grabbing}
+  .car img{-webkit-user-drag:none}.car.drag,.t-comp tbody.drag{user-select:none}
+  .car > *,.t-comp tr{flex:0 0 82%!important;min-width:0;scroll-snap-align:start}
+  .rlist{width:100%;justify-self:stretch;gap:2px}.rbtn{padding:8px 10px}.rbtn h4{font-size:14px}
+  .car > .qa{display:flex}
+  @media (max-width:400px){.rbtn{padding:8px 6px}.rbtn h4{font-size:13px}.rbtn .role i{margin-right:5px}}
+  /* навигация прячется, пока листаешь вниз, и возвращается при прокрутке вверх */
+  /* навигация слева, «Наверх» справа, не пересекаются */
+  .fnav{left:var(--page-x);transform:translate(0,calc(100% + 40px))}
+  .fnav.on{transform:none}
+  body.bars-away .fnav.on{transform:translate(0,calc(100% + 40px))}
+  .fnav-btn{max-width:calc(100vw - 2 * var(--page-x) - 112px);padding:0 8px 0 16px;gap:10px}
+  .fnav-btn .cnt{display:none}
+  .fnav-btn .cur{min-width:0;overflow:hidden;text-overflow:ellipsis}.fnav-btn .cnt,.fnav-btn .ic,.fnav-ring{flex:none}
+  .fnav-list{left:0;transform:translate(0,8px);width:calc(100vw - 2 * var(--page-x))}
+  .fnav.open .fnav-list{transform:none}
+  /* на телефоне «Наверх» круглой кнопкой со стрелкой, той же высоты, что навигация */
+  .totop{width:52px;padding:0}
+  .totop .roll{display:none}.totop .arr{display:block}
+}
+</style>
+<link rel="alternate" hreflang="ru" href="orderbook.html">
+<link rel="alternate" hreflang="en" href="en/orderbook.html">
+</head>
+<body class="short">
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="index.html#cases"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Все кейсы</a>
+    <div class="hr">
+      <a class="btn-secondary" href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a>
+      <div class="lang" role="group" aria-label="Язык"><a class="on" href="orderbook.html" aria-current="true" hreflang="ru">RU</a><i aria-hidden="true"></i><a href="en/orderbook.html" hreflang="en" lang="en">EN</a></div>
+    </div>
+  </header>
+
+  <section class="cover" aria-label="Торговый стакан">
+    <p class="kicker">Токеон, инвестиционная платформа в экосистеме банка ПСБ</p>
+    <h1>Торговый стакан</h1>
+    <div class="cover-meta">
+      <p class="lead">Инвесторы путались в направлении сделки и ошибались при отклике на заявки. Перевела стакан на рыночную модель и пересобрала сценарий сделки так, чтобы направление, количество и итоговая сумма были понятны еще до подтверждения.</p>
+      <div class="meta-r">
+        <dl class="facts">
+          <div><dt>Год</dt><dd>2025</dd></div>
+          <div><dt>Направление</dt><dd>Вторичный рынок</dd></div>
+          <div><dt>Срок</dt><dd>≈5 недель</dd></div>
+          <div><dt>Статус</dt><dd>Частично в релизе</dd></div>
+        </dl>
+        <p class="nda"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>В целях соблюдения NDA и политики конфиденциальности компании часть данных в кейсе скрыта, а отдельные показатели представлены в относительных значениях.</span></p>
+      </div>
+    </div>
+  </section>
+  <div class="cover-media">
+    <div class="case-stage ob ph" data-proto="ob" aria-hidden="true">
+        <div class="device">
+          <div class="screen"><div class="canvas">
+            <div class="layer ob-book"><img class="top0" src="assets/76cdc68034d8f0.webp" alt=""></div>
+            <div class="layer ob-form">
+              <img class="top0 f" data-f="buy0" src="assets/f2ba60ea1c8867.webp" alt=""><img class="top0 f" data-f="buy1" src="assets/2a4681aac26e62.webp" alt=""><img class="top0 f" data-f="buy2" src="assets/c93c81f40a18a4.webp" alt="">
+              <img class="top0 f" data-f="newbuy" src="assets/22215b415f5cae.webp" alt=""><img class="top0 f" data-f="ns0" src="assets/cc3ddbf4267a3d.webp" alt=""><img class="top0 f" data-f="ns1" src="assets/05c844176ddba3.webp" alt=""><img class="top0 f" data-f="ns2" src="assets/70460003ece441.webp" alt=""><img class="top0 f" data-f="np0" src="assets/2ba26de1a71f60.webp" alt=""><img class="top0 f" data-f="np4" src="assets/d3076fc3dddbec.webp" alt=""><img class="top0 f" data-f="np41" src="assets/c4318cd72ab156.webp" alt=""><img class="top0 f" data-f="np414" src="assets/b321079707efae.webp" alt=""><img class="top0 f" data-f="np4140" src="assets/ae5ef0420581cd.webp" alt=""><img class="top0 f" data-f="npd" src="assets/24efed7269fdf8.webp" alt="">
+            </div>
+            <div class="kbt"><div class="kbt-c"><img data-k="f" src="assets/2d54aaab3c7a47.webp" alt=""><img data-k="d" src="assets/24efed7269fdf8.webp" alt=""></div><img class="kbt-k" src="assets/33d59f915e5036.webp" alt=""></div>
+            <div class="layer ob-modal">
+              <img class="top0" src="assets/0439da180b8de7.webp" alt=""><img class="dots" src="assets/1b35e07262a748.png" alt=""><div class="ob-load"><i></i></div>
+              <div class="ob-succ"><img class="top0 main" src="assets/e1dc482a4756f4.webp" alt=""><img class="top0 alt" src="assets/a81b62f5b1f339.webp" alt=""><img class="chk" src="assets/a92062877567b0.png" alt=""><img class="clk" src="assets/833936160bb571.png" alt=""></div>
+            </div>
+            <img class="okb" src="assets/be3a405b1adeb3.webp" alt="">
+            <div class="press"></div>
+            <i class="tap"></i>
+          </div></div>
+          <img class="bezel" src="assets/2755b42a05fd38.webp" alt="">
+        </div>
+      </div>
+      <div class="case-stage ob wb" data-proto="obw" aria-hidden="true">
+        <div class="web">
+          <div class="web-bar"><i></i><i></i><i></i></div>
+          <div class="web-view"><div class="wcanvas">
+            <img class="wf on" data-f="d0" src="assets/66cd1f0b8987de.webp" alt=""><img class="wf" data-f="db0" src="assets/97a58bb55f9b03.webp" alt=""><img class="wf" data-f="db1" src="assets/931c9b12071a7d.webp" alt=""><img class="wf" data-f="db2" src="assets/ddc9f0cea2284d.webp" alt="">
+            <img class="wf" data-f="nb" src="assets/1c690e545e0e15.webp" alt=""><img class="wf" data-f="ns0" src="assets/4043d9fe2d5105.webp" alt=""><img class="wf" data-f="ns1" src="assets/582da55873a813.webp" alt=""><img class="wf" data-f="ns2" src="assets/3e4f8df667d38b.webp" alt=""><img class="wf" data-f="np0" src="assets/275268a371cecd.webp" alt=""><img class="wf" data-f="np4" src="assets/ba45ac95b58188.webp" alt=""><img class="wf" data-f="np41" src="assets/7963cc9f7adebd.webp" alt=""><img class="wf" data-f="np414" src="assets/52d60b9930d719.webp" alt=""><img class="wf" data-f="np4140" src="assets/4c2f1bcbeb0d76.webp" alt=""><img class="wf" data-f="np5" src="assets/cd0f2752db1c2c.webp" alt=""><img class="wpush" src="assets/ebc097f2245222.webp" alt="">
+                        <div class="wscrim"></div>
+            <div class="wdlg wpass"><img src="assets/19082bf96801f9.webp" alt=""><img class="wdots" src="assets/c029ac28700f20.png" alt=""><div class="wload"><i></i></div></div>
+            <div class="wdlg wsucc"><img src="assets/4c532146ef5e86.webp" alt=""></div><div class="wdlg wplaced"><img src="assets/c131213f5ba288.webp" alt=""></div>
+            <i class="wclick"></i>
+            <svg class="ptr" viewBox="0 0 24 24" width="28" height="28"><path d="M5 2.5v17.2l4.6-4.4 2.9 6.6 2.9-1.3-2.9-6.5h6.3z" fill="#1B1B1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="readrow">
+    <div class="mode" data-m="short" role="group" aria-label="Версия кейса"><span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-mode="short" aria-pressed="true">Кратко<small data-time="short"></small></button>
+      <button type="button" data-mode="long" aria-pressed="false">Подробно<small data-time="long"></small></button>
+    </div>
+  </div>
+  <main>
+  <!-- Главное -->
+  <section class="sec" id="main">
+    <div class="sec-side"><div class="stick"><h2>Главное</h2></div></div>
+    <div class="sec-body">
+      <div class="grid2">
+        <div class="card key"><h3>Было</h3><p><x-nw>MVP-версия</x-nw>, стакан описывал намерение пользователя, а не состояние рынка.</p></div>
+        <div class="card key"><h3>Решение</h3><p>Рыночная модель стакана с понятным направлением сделки.</p></div>
+      </div>
+      <div class="blk">
+        <h3>Ключевые решения</h3>
+        <div class="grid3 car">
+          <div class="card"><h4>Пересмотрела согласованную гипотезу</h4><p>Выявила риски автоматического сведения заявок и инициировала повторную оценку. На защите обнаружили регуляторное ограничение и отказались от автоисполнения до разработки.</p></div>
+          <div class="card"><h4>Реализовано</h4><p>Рыночная модель стакана, подсказка о встречной заявке при пересечении цен, онбординг и обновленный экран отклика.</p></div>
+          <div class="card"><h4>Исследованы улучшения</h4><p>Выделение лучшей цены и собственных заявок проверено на прототипах.</p></div>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Результат <x-nw>UX-тестов</x-nw> концептов</h3>
+        <div class="metrics">
+          <div class="metric"><b><s>5 →</s> 8</b><p>из 8 назвали лучшую цену,<br>когда появился индикатор</p></div>
+          <div class="metric"><b><s>3 →</s> 7</b><p>из 8 нашли нужную строку с первой<br>попытки благодаря подсветке</p></div>
+          <div class="metric"><b><s>4 →</s> 8</b><p>из 8 отличили свои заявки от чужих,<br>когда их выделили</p></div>
+        </div>
+        <p class="cap">Эффект на продуктовые метрики оценим после релиза: сопоставим Action Reversal Rate и Support Rate до и после обновления.</p>
+      </div>
+      <figure class="media cmp" style="--ar:82.35%"><img class="zoom" srcset="assets/7aaf61e6ff80f5.webp 420w, assets/ffbda1b5d178c7.webp 580w, assets/f1a94a1f75071c.webp 820w, assets/6f550be87484e7.webp 1150w, assets/740f1dd5cf15d9.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Реализованная рыночная модель и концепты дальнейших улучшений на новой дизайн-системе"></figure>
+        <p class="cap">Реализованная рыночная модель и концепты дальнейших улучшений на новой <x-nw>дизайн-системе</x-nw></p>
+    </div>
+  </section>
+
+  <!-- О проекте -->
+  <section class="sec L" id="about">
+    <div class="sec-side"><div class="stick"><h2>О проекте</h2></div></div>
+    <div class="sec-body">
+      <div class="blk"><h3>Продукт</h3><div class="prose wide"><p>Токеон, платформа группы ПСБ для выпуска цифровых финансовых активов (ЦФА): дает бизнесу привлекать финансирование от инвесторов напрямую, через <x-nw>смарт-контракты</x-nw>, без посредников. Рынок ЦФА в России молодой, устоявшихся <x-nw>UX-конвенций</x-nw> еще нет: часть паттернов, привычных с фондового рынка, здесь работает иначе, и это отдельная зона ответственности дизайна, не перенос готового опыта.</p></div></div>
+      <div class="blk"><h3>Пользователи</h3><div class="prose"><p>Инвесторы, покупающие и продающие цифровые активы на вторичном рынке через стакан. Именно они пользуются флоу, который разбираю в этом кейсе.</p><p>Большинство инвесторов пользуются мобильной версией платформы.</p></div></div>
+      <div class="blk"><h3>Моя роль</h3><div class="prose"><p>Я вела флоу стакана от дискавери до релиза.</p></div></div>
+      <div class="split">
+        <div class="blk"><h3>Команда</h3><div class="chips"><span>Продуктовый дизайнер (я)</span><span><x-nw>Продакт-оунер</x-nw></span><span><x-nw>Проджект-менеджер</x-nw></span><span>Разработка</span><span><x-nw>Бизнес-аналитики</x-nw></span><span>Стейкхолдеры</span></div></div>
+        <div class="blk"><h3>Срок</h3><div class="prose"><p>3 недели на исследование и макеты реализованного решения, еще 2 недели на тестирование и проработку дополнительных концептов.</p></div></div>
+      </div>
+      <div class="blk">
+        <h3>Методы</h3>
+        <div class="mlist">
+          <div><h4>Обращения</h4><p>Анализ обращений в поддержку</p></div>
+          <div><h4>Аудит</h4><p>Текущая логика стакана</p></div>
+          <div><h4>Конкурентный анализ</h4><p>Терминалы, брокеры и платформы ЦФА</p></div>
+          <div><h4><x-nw>UX-тестирование</x-nw></h4><p>8 участников</p></div>
+          <div><h4>Продуктовая аналитика</h4><p>Order Abandonment Rate, Action Reversal Rate, Support Rate</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Проблема -->
+  <section class="sec L" id="problem">
+    <div class="sec-side"><div class="stick"><h2>Проблема</h2></div></div>
+    <div class="sec-body">
+      <p class="lead-l">Пользователи путались в направлении сделки</p>
+      <div class="prose"><p>Пользователи путались в направлении сделки при отклике на заявки, отменяли часть действий и обращались в поддержку за разъяснениями.</p></div>
+      <div class="blk">
+        <h3><x-nw>Бизнес-контекст</x-nw></h3>
+        <div class="prose"><p>Вторичный рынок является ключевой частью инвестиционного продукта, он дает пользователю возможность не только участвовать в первичных размещениях и держать актив до погашения, но и управлять позицией после покупки. Поэтому качество стакана напрямую влияет на сценарий торговли и развитие вторичного рынка.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Главный конфликт -->
+  <section class="sec L" id="conflict">
+    <div class="sec-side"><div class="stick"><h2>Главный конфликт проекта</h2></div></div>
+    <div class="sec-body">
+      <div class="blk">
+        <h3>Гипотеза: автоматическое сведение заявок</h3>
+        <div class="prose"><p>Автосведение должно было ускорить сделки и устранять пересечение встречных заявок, но не решало исходную проблему с пониманием направления сделки. Команда согласовала гипотезу на груминге. Я выявила риски для низколиквидного рынка и инициировала пересмотр решения.</p></div>
+        <figure class="media cmp" style="--ar:31.93%"><img class="zoom" srcset="assets/082da993081282.webp 420w, assets/38ee2c15a2d8ad.webp 580w, assets/f661ca60acb476.webp 820w, assets/7bf895a776e4b4.webp 1150w, assets/3ce19f42e758e1.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Ошибка в цене исполняется мгновенно: продажа 10 ЦФА по 415 ₽ вместо 4 150 ₽"></figure>
+        <div class="prose"><p>Рынок оказался низколиквидным: широкий спред, мало встречных заявок, большие разрывы между ценовыми уровнями. При автоисполнении заявка проходит сразу, без шага подтверждения.</p></div>
+        <details class="more">
+          <summary><div>Почему ошибку в цене нельзя было бы исправить<span>как исполняется заявка в тонком стакане</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="more-in"><div class="prose"><p>Если пользователь ошибся в цене, например указал 415 ₽ вместо 4 150 ₽, при автоисполнении заявка сразу начинает исполняться по встречным уровням стакана, пока не будет набран весь объем или достигнута указанная пользователем цена. В тонком стакане эти уровни далеко друг от друга, и средняя цена сделки оказывается сильно ниже рынка. Отменить такую сделку уже нельзя. Ошибки в цене случались и раньше: в обращениях пользователь писал, что по ошибке продал актив в десять раз дешевле. С автоисполнением они происходили бы мгновенно.</p></div></div>
+        </details>
+        <div class="prose"><p>При ручном подтверждении пользователь откликается на конкретную заявку. Цена берется из нее, а сделка проходит только после явного подтверждения.</p><p>На защите решения выяснился второй барьер, регуляторный. Компания работает как оператор информационной системы, а не как оператор обмена ЦФА, поэтому сделка оформляется через акцепт конкретной оферты, а не автоматическое сведение.</p></div>
+      </div>
+      <p class="callout"><b>От автоисполнения отказались по продуктовым и регуляторным причинам.</b> Фокус сместился на корректное отображение рынка и понятный сценарий сделки без автоматического сведения заявок.</p>
+    </div>
+  </section>
+
+  <!-- Дискавери -->
+  <section class="sec L" id="discovery">
+    <div class="sec-side"><div class="stick"><h2>Дискавери</h2></div></div>
+    <div class="sec-body">
+      <div class="blk">
+        <h3>Анализ жалоб пользователей</h3>
+        <div class="prose"><p>После релиза пользователи жаловались на логику стакана, в том числе с эмоционально негативной реакцией и обсуждениями в профильных <x-nw>ЦФА-сообществах</x-nw>. Для продукта в относительно новом и небольшом рынке это создавало не только <x-nw>UX-проблему</x-nw>, но и репутационный риск.</p></div>
+        <div class="grid2 car">
+          <div class="card"><h4>Путаница при отклике</h4><p>Пользователи писали, что путаются и ошибаются при отклике на заявки: не всегда понятно, к какой стороне сделки относится клик по столбцу.</p></div>
+          <div class="card"><h4>«Перекрестная» лестница</h4><p>Заявки на покупку и продажу могли стоять по одной цене одновременно, вместо того чтобы свестись в сделку. Причина не в верстке, а в механике: без автоматического сведения заявок книга может стать «перекрестной».</p></div>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Как стакан работал на платформе</h3>
+        <div class="prose"><p>Стакан был реализован от действий пользователя: отклик на заявку продажи формирует заявку на продажу, отклик на заявку покупки формирует заявку на покупку.</p></div>
+        <figure class="media cmp" style="--ar:52.00%"><img class="zoom" srcset="assets/abd567e69cd5c4.webp 420w, assets/b077f9b8f7820d.webp 580w, assets/16762c5d45d70a.webp 820w, assets/8e264e3541d90a.webp 1150w, assets/974ce7f281628d.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Клик по столбцу «Продать» создает заявку на продажу"></figure>
+        <p class="cap">MVP на старом <x-nw>UI-ките</x-nw></p>
+      </div>
+      <div class="blk">
+        <h3>Бенчмаркинг</h3>
+        <div class="aside bench">
+          <div class="col prose"><p>Изучила прямых и косвенных конкурентов и паттерны, чтобы понять, какой опыт работы со стаканом пользователи считают привычным.</p><p><b>Вывод.</b> В биржевом стакане стороны отражают заявки участников рынка. В брокерских интерфейсах способы подачи и подтверждения поручений могут отличаться. Для Токеона важно сохранить рыночную логику отображения, но учитывать сделки через отклик на конкретную заявку.</p></div>
+          <figure class="media cmp" style="--ar:109.64%"><img class="zoom" srcset="assets/a4d17b357aa1cd.webp 420w, assets/5122326d3e0f75.webp 580w, assets/b8ceb399d73a3c.webp 820w, assets/39fe232d671a56.webp 1150w, assets/b078cc8c043e14.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Аналоги стакана: торговые терминалы и биржи, брокерские приложения, платформы ЦФА"></figure>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Рассмотренные и отклоненные варианты</h3>
+        <div class="prose"><p>Прежде чем остановиться на рыночной модели, проверила более простые способы снять путаницу с направлением клика.</p></div>
+        <figure class="media cmp" style="--ar:56.88%"><img class="zoom" srcset="assets/ac535e5427aa27.webp 420w, assets/92c150e056c1da.webp 580w, assets/c9d181e5d7fa63.webp 820w, assets/f32beeb72f421a.webp 1150w, assets/83016c0617ea98.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Вариант А: действие в строке. Вариант Б: раздельные ленты"></figure>
+        <div class="grid2 car">
+          <div class="card"><h4>Вариант А. Подписи действия в строке</h4><p>Вместо логики столбца каждая заявка сама называет действие: «Купить», «Продать». Решает конкретный клик, но не причину: стакан <x-nw>по-прежнему</x-nw> думает в терминах действий пользователя, не заявок рынка, и та же путаница вернется в других местах интерфейса, где всплывает эта модель. Отклонила.</p></div>
+          <div class="card"><h4>Вариант Б. Раздельные ленты bid и ask</h4><p>Без автосведения заявок стакан может стать перекрестным: лучшая цена покупки равна или выше лучшей цены продажи. В таком случае привычное отображение спреда теряет смысл.</p></div>
+        </div>
+        <div class="prose"><p>Выбрала единую ценовую лестницу: пересечение видно в одной строке, а интерфейс компактнее на мобильном экране.</p></div>
+      </div>
+      <div class="blk">
+        <h3>Метрики</h3>
+        <div class="prose"><p>Для диагностики проблемы использовали продуктовую аналитику и обращения в поддержку. Ниже определения метрик и исходные наблюдения; точные значения, периоды и размеры выборок скрыты по NDA.</p></div>
+        <table class="tbl t-met">
+          <thead><tr><th>Метрика</th><th>Что показывает</th><th>Значение</th><th>Интерпретация</th></tr></thead>
+          <tbody>
+            <tr><td>Order Abandonment Rate</td><td>Доля попыток создать заявку через стакан (от открытия формы до сабмита), не дошедших до отправки</td><td>Заметная доля попыток</td><td>Может указывать на затруднения при создании заявки, но также включает отказы по другим причинам.</td></tr>
+            <tr><td>Action Reversal Rate<small>внутреннее название метрики</small></td><td>Доля заявок из стакана, отмененных в первые минуты после создания</td><td>Часть созданных заявок</td><td>Быстрая отмена может указывать на ошибку или изменение решения.</td></tr>
+            <tr><td>Support Rate<small>среди пользователей стакана</small></td><td>Доля активных пользователей стакана, обратившихся в поддержку по стакану</td><td>Небольшая доля пользователей</td><td>Помогает отслеживать масштаб затруднений, требующих обращения в поддержку, среди пользователей стакана.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ограничения -->
+  <section class="sec L" id="limits">
+    <div class="sec-side"><div class="stick"><h2>Ограничения</h2></div></div>
+    <div class="sec-body">
+      <div class="grid3 limits car">
+        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 12h16M4 18h6"/></svg></span><h4>Низкая ликвидность вторичного рынка</h4><p>Оценивали по глубине стакана, количеству заявок в очереди и ширине спреда. По всем трем показателям рынок заметно теснее классических биржевых рынков, на которые опиралась исходная гипотеза автоисполнения.</p></div>
+        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2.5 10 12 3.5 21.5 10z"/></svg></span><h4>Регуляторный статус площадки</h4><p>Компания работает как оператор информационной системы, а не оператор обмена ЦФА. Сделка оформляется через акцепт оферты, а не биржевое автосведение. Это ограничило набор решений для гипотезы автоисполнения.</p></div>
+        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5"/></svg></span><h4>Смена привычки у действующих пользователей</h4><p>Часть аудитории уже привыкла к пользовательскому порядку стакана. Переход на рыночную модель меняет смысл клика по столбцу, поэтому риск ошибок на переходный период нужно было закрыть отдельно.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Изменение в направлении решения -->
+  <section class="sec L" id="direction">
+    <div class="sec-side"><div class="stick"><h2>Изменение в направлении решения</h2></div></div>
+    <div class="sec-body">
+      <div class="prose"><p>Отказ от автоматического матчинга снял один барьер и оставил другой. Без автосведения книга может стать перекрестной, best bid оказывается выше или равен best ask, поэтому позиция строки больше не гарантирует лучшую цену.</p></div>
+      <p class="callout">Если положение строки не помогает определить лучшую цену в перекрестном стакане, нужен отдельный визуальный ориентир. Поэтому лучшую цену выделили независимо от списка.</p>
+      <div class="prose"><p>Широкий спред повышает стоимость ошибки. На нашем низколиквидном вторичном рынке разница между лучшей и посредственной ценой ощутима, поэтому без явного ориентира пользователь мог терять деньги.</p></div>
+      <div class="blk">
+        <h3>Гипотезы</h3>
+        <div class="hrows">
+          <div class="hyp hrow"><div class="hq"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Гипотеза 1</span><h4>Выделение лучшей цены</h4><p class="stmt"><b>Если</b> показать лучшую цену и выделить соответствующую строку, пользователям будет проще определить цену и найти заявку в стакане.</p></div><div class="hn"><p><b>Проработала два механизма.</b> Индикатор показывает лучшие цены покупки и продажи, а подсветка помогает найти соответствующие заявки в стакане. Оба решения проверила на <x-nw>UX-тестах</x-nw>.</p></div></div>
+          <div class="hyp hrow"><div class="hq"><span class="lbl"><span class="st ok"><svg width="13" height="11" viewBox="2.5 4.5 19 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Гипотеза 2</span><h4>Подсветка своих заявок</h4><p class="stmt"><b>Если</b> выделять собственные заявки, пользователи смогут находить их в общем стакане без путаницы с чужими.</p></div><div class="hn"><p>Переход к рыночной модели исправил логику отображения сторон заявок, но добавил новый риск для ориентации пользователя. Заявки пользователя стали визуально неотличимы от заявок остальных участников рынка, раньше стакан читался от его же действий, и вопрос «где мое» не стоял так остро. Второй вопрос напросился сам: как вернуть человеку ощущение «это мое» в общем списке.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UX-тесты -->
+  <section class="sec L" id="tests">
+    <div class="sec-side"><div class="stick"><h2><x-nw>UX-тесты</x-nw></h2></div></div>
+    <div class="sec-body">
+      <div class="prose"><p><b>Цель.</b> Проверить, как визуальные ориентиры в стакане влияют на скорость навигации, точность выбора цены и понимание собственных позиций.</p><p><b>Выборка.</b> 8 участников: 4 опытных инвестора, действующих пользователей платформы, и 4 участника с разным опытом торговли на вторичном рынке и использования Токеона. Все проходили одинаковые сценарии в стакане без автоисполнения.</p></div>
+      <div class="blk">
+        <h3>Гипотеза 1, механизм 1: индикатор сверху</h3>
+        <div class="vs">
+          <div class="vs-row before"><span>Без индикатора</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></span><b>5 из 8</b></div>
+          <div class="vs-row after"><span>С индикатором</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></span><b>8 из 8</b></div>
+        </div>
+        <div class="prose"><p>Без индикатора лучшую цену верно назвали 5 из 8, остальные читали лестницу построчно и возвращались к уже просмотренным строкам. С индикатором лучшую цену назвали 8 из 8, взгляд шел к числу, дальше участник сверял его со строкой.</p></div>
+        <figure class="media cmp" style="--ar:48.19%"><img class="zoom" srcset="assets/ecf62f9feac631.webp 420w, assets/5b6279f75a5e83.webp 580w, assets/9a40f28355b695.webp 820w, assets/554a79543911c0.webp 1150w, assets/797b6e71d7511e.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Без индикатора и с индикатором лучшей цены"></figure>
+      </div>
+      <div class="blk">
+        <h3>Гипотеза 1, механизм 2: подсветка строки в лестнице</h3>
+        <div class="vs">
+          <div class="vs-row before"><span>Без подсветки</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span></span><b>3 из 8</b></div>
+          <div class="vs-row after"><span>С подсветкой</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></span></span><b>7 из 8</b></div>
+        </div>
+        <div class="prose"><p>С подсветкой нужную строку с первой попытки находили 7 из 8. Без подсветки с первой попытки дошли 3 из 8, остальные сравнивали соседние строки между собой, четверо переспрашивали модератора. Индикатор сверху эту задачу сам по себе не решает, он дает лучшую цену числом, но не показывает ее положение в перемешанном списке.</p></div>
+        <figure class="media cmp" style="--ar:48.20%"><img class="zoom" srcset="assets/ca2416b291e533.webp 420w, assets/800973eca7ad0f.webp 580w, assets/ed48ce3efb43f0.webp 820w, assets/9b1861e32fc0da.webp 1150w, assets/e55afafd9dd88d.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Без подсветки строки и с подсветкой строки"></figure>
+      </div>
+      <div class="blk">
+        <h3>Гипотеза 2: подсветка своих заявок</h3>
+        <div class="vs">
+          <div class="vs-row before"><span>Без подсветки</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s></span></span><b>4 из 8</b></div>
+          <div class="vs-row after"><span>С подсветкой</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></span><b>8 из 8</b></div>
+        </div>
+        <div class="prose"><p>Свои заявки нашли 8 из 8, список не листали, к модератору не обращались. Без подсветки в контрольном прогоне свою заявку верно указали 4 из 8, двое приняли чужие заявки за свои.</p></div>
+        <figure class="media cmp" style="--ar:53.01%"><img class="zoom" srcset="assets/4aa04581063fd8.webp 420w, assets/8d52fc63232f74.webp 580w, assets/16c32d2b1d2dbe.webp 820w, assets/2fbb862ebc6624.webp 1150w, assets/dd177e51a724bc.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Без подсветки своих заявок и с подсветкой"></figure>
+      </div>
+      <p class="callout"><b>Вывод.</b> В <x-nw>UX-тестах</x-nw> индикатор помогал определить лучшую цену, подсветка найти нужную строку, а выделение собственных заявок отличить их от чужих.</p>
+      <div class="prose"><p>В исследовании участвовали 8 человек; улучшенный вариант всегда показывали вторым, поэтому на результаты могли повлиять обучение и различия между заданиями.</p></div>
+    </div>
+  </section>
+
+  <!-- Реализованное решение -->
+  <section class="sec" id="solution">
+    <div class="sec-side"><div class="stick"><h2>Реализованное решение</h2></div></div>
+    <div class="sec-body">
+      <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="assets/e4398f80d5ea34.webp 420w, assets/be1c5ab1150ff4.webp 580w, assets/05c21a3c01f4d6.webp 820w, assets/09135ba9f99702.webp 1150w, assets/325b0ceb345b40.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Реализовано: стакан, покупка, подтверждение, покупка исполнена"></figure>
+      <div class="prose"><p>Отказ от автоисполнения определил логику первой итерации. Фокус сместился со скорости сделки на корректное чтение рынка и осознанное действие пользователя.</p></div>
+      <div class="blk">
+        <h3>Рыночная модель стакана</h3>
+        <div class="prose"><p>Анализ обращений выявил ошибку в логике интерфейса. Привела отображение заявок к общепринятой биржевой модели, а переход для действующих пользователей поддержала онбордингом.</p></div>
+        <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="assets/0a55986f4808ee.webp 420w, assets/e0471080ce7f0d.webp 580w, assets/2d02252a869c47.webp 820w, assets/dcfdae0cbe5f30.webp 1150w, assets/d7c05c8874f670.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Юзер-флоу размещения заявки"></figure>
+        <p class="cap">Полностью обновленный <x-nw>юзер-флоу</x-nw>. Пересобрала сценарии сделки с учетом новой логики стакана</p>
+      </div>
+      <div class="blk">
+        <h3>Сценарий пересечения цены</h3>
+        <div class="prose"><p>Кнопка «Разместить заявку» открывает форму, где пользователь сам задает направление и цену, рядом подсказка с лучшей ценой в стакане. Если по этой цене уже стоит встречная заявка, свести их автоматически нельзя, это акцепт за пользователя. Запретить тоже нельзя, встречной может не хватить на нужный объем, а выставить свою цену это право пользователя. Поэтому форма не блокирует, а показывает встречную и предлагает откликнуться. Этот же сценарий ловит опечатку в цене: заявка на продажу по 415 ₽ при покупателе на 4 130 ₽ сразу покажет встречную.</p></div>
+        <figure class="media cmp" style="--ar:56.80%"><img class="zoom" srcset="assets/4005174a7b4d76.webp 420w, assets/6836ba78207e0c.webp 580w, assets/540b497dc7ba0a.webp 820w, assets/f0e879b676f0a0.webp 1150w, assets/3509e119430d57.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Предупреждение о пересечении цены при создании заявки"></figure>
+        <p class="cap">Предупреждение о пересечении цены при создании заявки</p>
+      </div>
+      <div class="blk">
+        <h3>Онбординг новой логики стакана</h3>
+        <div class="prose"><p>При первом входе после обновления действующий пользователь видит подсказку с ключевыми изменениями. Шторка «Подробнее о работе стакана» доступна всем и объясняет механику и отсутствие автоисполнения.</p></div>
+        <figure class="media cmp" style="--ar:59.65%"><img class="zoom" srcset="assets/75a63a7df01cb3.webp 420w, assets/7fccea39b345b2.webp 580w, assets/19465af1c7ce7d.webp 820w, assets/987cf18dc8f75c.webp 1150w, assets/2a4b22577546ef.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Первый вход после обновления и онбординг о работе стакана"></figure>
+      </div>
+      <div class="blk">
+        <h3>Отклик на заявку</h3>
+        <div class="prose"><p>Адаптировала экран отклика к новой логике стакана. При отклике на заявку на покупку пользователь продает актив, а на заявку на продажу покупает.</p></div>
+        <figure class="media cmp" style="--ar:50.55%"><img class="zoom" srcset="assets/71b2a7c4d0d626.webp 420w, assets/05eaca3586b64d.webp 580w, assets/613169954ab7cb.webp 820w, assets/cb48edbbda25e3.webp 1150w, assets/2ae252ce6e93af.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Отклик на заявку: покупка и продажа"></figure>
+        <div class="prose"><p>Подсказка «Доступно N» показывает доступный объем операции. При продаже учитывается количество актива в кошельке, при покупке объем выбранной заявки и доступные средства. После пополнения счета пользователь возвращается к форме отклика.</p></div>
+        <figure class="media cmp" style="--ar:50.15%"><img class="zoom" srcset="assets/a39f2a3e92e33a.webp 420w, assets/eda011c128f27c.webp 580w, assets/a0dac998ef94a0.webp 820w, assets/6898e4afa0ad14.webp 1150w, assets/9e5ea353be865a.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Ограничения доступного объема при продаже и покупке"></figure>
+      </div>
+      <div class="blk">
+        <h3><x-nw>Десктоп-версия</x-nw></h3>
+        <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="assets/a4c05d75db8566.webp 420w, assets/43c2f2650f8e70.webp 580w, assets/72a3a818a51a86.webp 820w, assets/3edefa2ffb2f5b.webp 1150w, assets/860ea7d600fbed.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Десктоп: покупка из стакана"></figure>
+        <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="assets/66f81191fd67ce.webp 420w, assets/0af5cce62aabd5.webp 580w, assets/a6badf5c08a5bd.webp 820w, assets/9913434c9cd550.webp 1150w, assets/45ca7a6b5cb8ff.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Десктоп: размещение своей заявки"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Результаты -->
+  <section class="sec" id="result">
+    <div class="sec-side"><div class="stick"><h2>Результаты и оценка эффекта</h2></div></div>
+    <div class="sec-body">
+      <div class="grid2 car">
+        <div class="card"><h4>Продуктовый результат</h4><p>Исправили отображение сторон заявок, переработали сценарий отклика и добавили предупреждение о встречной заявке при пересечении цен.</p></div>
+        <div class="card"><h4>Результаты <x-nw>UX-тестов</x-nw> концептов</h4><p>Визуальные ориентиры помогали участникам находить лучшую цену и собственные заявки на прототипах.</p></div>
+        <div class="card"><h4>Ожидаемый эффект</h4><p>Снижение доли быстрых отмен заявок (Action Reversal Rate) и обращений по вопросам работы стакана (Support Rate). Долю незавершенных сценариев (Order Abandonment Rate) оцениваем отдельно: предупреждение о встречной заявке может приводить и к осознанному отказу от действия.</p></div>
+        <div class="card"><h4>Проверка после релиза</h4><p>Для оценки эффекта сопоставим значения этих метрик до и после обновления с учетом торговой активности и ликвидности. Отказы после предупреждения о пересечении цен проанализируем отдельно, чтобы отличать предотвращенные ошибки от осознанных решений.</p></div>
+      </div>
+      <p class="callout"><b>Обратная связь после релиза.</b> В профильных <x-nw>ЦФА-сообществах</x-nw> появились отдельные положительные отзывы об обновленном стакане.</p>
+    </div>
+  </section>
+
+  <div class="xbar"><button class="xbtn" type="button" data-open="about"><div><b>Подробная версия</b><span>О проекте, проблема, главный конфликт, дискавери, ограничения, гипотезы, <x-nw>UX-тесты</x-nw>, исследование улучшений и рефлексия</span></div><span class="go"><small data-time="long"></small><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></button></div>
+
+  <!-- Исследование дальнейших улучшений -->
+  <section class="sec L" id="improve">
+    <div class="sec-side"><div class="stick"><h2>Исследование дальнейших улучшений</h2></div></div>
+    <div class="sec-body">
+      <div class="prose"><p>Дополнительно исследовала выделение лучшей цены, подсветку собственных заявок и сбор обратной связи после торговых действий.</p><p>На <x-nw>UX-тестах</x-nw> визуальные ориентиры помогали участникам ориентироваться в стакане. Индикатор и подсветка помогали находить лучшую цену, а выделение собственных заявок определять свои позиции в стакане.</p></div>
+      <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="assets/70c3a15421023e.webp 420w, assets/b94c084630b2c6.webp 580w, assets/ed1a999cd2d59b.webp 820w, assets/4139bd144e7756.webp 1150w, assets/6bc8ac6d09a63e.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Вторая итерация: индикатор лучшей цены и подсветка своих заявок"></figure>
+      <div class="blk">
+        <h3>Обратная связь после торговых действий</h3>
+        <div class="prose"><p>После перехода на рыночную модель стакана предусмотрели встроенный опрос, чтобы оценить понятность новой логики и собрать обратную связь. Оценку удобства дополню метриками Task Success Rate и Error Rate.</p></div>
+        <figure class="shot wide" style="--pbg:#F7F7F7"><img class="zoom" srcset="assets/0084d1d6a58010.webp 420w, assets/2ef9f4fc224709.webp 580w, assets/f2011ab2fd445d.webp 820w, assets/929c30453a46b6.webp 1150w, assets/bebf9a15a005d5.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Встроенный опрос об удобстве работы со стаканом"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Рефлексия -->
+  <section class="sec L" id="reflection">
+    <div class="sec-side"><div class="stick"><h2>Рефлексия</h2></div></div>
+    <div class="sec-body">
+      <div class="prose"><p>Для оценки эффекта следующих изменений предусмотрела бы поэтапный запуск с контрольной группой.</p></div>
+      <p class="callout"><b>Вывод.</b> Даже согласованную гипотезу важно пересматривать, если выявлены новые риски. Теперь проверку продуктовых, технических и регуляторных ограничений закладываю до утверждения решения.</p>
+      <div class="blk"><h3>Гипотезы для следующих улучшений стакана</h3><div class="rows">
+        <div class="row"><h4>Оценка цены сделки</h4><p>Подсказки для оценки цены сделки с учетом номинала, доходности и срока до погашения.</p></div>
+        <div class="row"><h4>Предупреждение об ошибке ввода</h4><p>Предупреждение о возможной ошибке ввода, если цена заявки существенно отличается от лучшей цены в стакане или цены последней сделки.</p></div>
+        <div class="row"><h4>Глубина стакана</h4><p>Визуализация глубины стакана: объем заявок на покупку и продажу по ценовым уровням.</p></div>
+        <div class="row"><h4>Сортировка по доходности</h4><p>Сортировка выпусков на вторичном рынке по расчетной доходности к погашению с учетом текущей цены и оставшихся выплат.</p></div>
+        <div class="row"><h4>Уведомления о встречных заявках</h4><p>Уведомления о появлении встречных заявок по подходящей цене, чтобы пользователь мог вернуться в стакан и откликнуться.</p></div>
+      </div></div>
+    </div>
+  </section>
+  </main>
+
+  <a class="next" href="health.html"><div><p class="kicker">Следующий кейс</p><h2>Здоровье семьи</h2></div><span class="arr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <footer><span>Элеонора · Senior Product Designer</span><a class="back" href="index.html#cases">Все кейсы</a></footer>
+</div>
+
+<nav class="fnav on" aria-label="Разделы кейса"><div class="fnav-list"><div class="mode sm" data-m="short" role="group" aria-label="Версия кейса"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="short" aria-pressed="true">Кратко<small data-time="short"></small></button><button type="button" data-mode="long" aria-pressed="false">Подробно<small data-time="long"></small></button></div><div data-toc></div></div><button class="fnav-btn" type="button" aria-expanded="false"><svg class="fnav-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,.16)"/><circle class="rp" cx="10" cy="10" r="8" stroke="#C9C4F5" stroke-linecap="round" transform="rotate(-90 10 10)" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="cur">Разделы</span><span class="cnt"></span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span></button></nav>
+
+<button class="totop" type="button"><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="roll" aria-hidden="true"><span>Наверх</span><span>Наверх</span></span><span class="sr">Наверх</span></button>
+<div class="cursor" aria-hidden="true"><span>Увеличить</span></div>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Изображение"><button class="lb-close" type="button" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img alt=""><p class="lb-hint">Нажмите, чтобы приблизить. Esc, чтобы закрыть</p></div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  var E='cubic-bezier(.45,0,.2,1)';
+  function fit(dev){var c=dev.querySelector('.canvas'),s=dev.querySelector('.screen');var w=s.getBoundingClientRect().width;if(!w)return;/* экран берется с запасом в 1px с каждой стороны: без этого при дробном масштабе у края остается светлая полоса */c.style.transform='translate(-1px,-1px) scale('+((w+2)/780)+')'}
+  function Proto(st){
+    var q=function(s){return st.querySelector(s)};
+    this.home=q('.home');this.hs=q('.home .scroll');this.hl=q('.press-hl');
+    this.nav=q('.home .nav');this.cal=q('.cal');this.sel=q('.cal-sel');this.cs=q('.cal-sel .scroll');this.pick=q('.pick');this.t=q('.tap');
+    this.run=false;this.id=0;
+  }
+  Proto.prototype.mv=function(el,tr,ms){el.style.transition=ms?('transform '+ms+'ms '+E+', filter '+ms+'ms '+E):'none';el.style.transform=tr};
+  Proto.prototype.tap=function(x,y){var t=this.t;t.style.left=x+'px';t.style.top=y+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')};
+  Proto.prototype.reset=function(){
+    this.mv(this.hs,'translateY(0)');this.mv(this.home,'none');this.home.style.filter='none';
+    this.mv(this.cal,'translateX(100%)');this.mv(this.cs,'translateY(0)');
+    this.sel.classList.remove('on');this.pick.classList.remove('on');this.nav.classList.remove('on');this.hl.classList.remove('on');
+  };
+  Proto.prototype.loop=async function(){
+    var id=++this.id,me=this,ok=function(){return me.run&&me.id===id};
+    while(ok()){
+      this.reset(); await wait(300); if(!ok())return;
+      // главная: скролл до календаря
+      this.mv(this.hs,'translateY(-560px)',1500); await wait(260); this.nav.classList.add('on'); await wait(1640); if(!ok())return;
+      // тап по карточке календаря
+      this.tap(390,917); this.hl.classList.add('on'); await wait(300); this.hl.classList.remove('on'); if(!ok())return;
+      this.mv(this.cal,'translateX(0)',500); this.mv(this.home,'translateX(-30%)',500); this.home.style.filter='brightness(.88)'; await wait(1300); if(!ok())return;
+      // выбор периода
+      this.tap(296,1021); this.pick.classList.add('on'); await wait(900); if(!ok())return;
+      this.tap(296,1117); await wait(80); this.sel.classList.add('on'); await wait(1300); if(!ok())return;
+      // выплаты по периоду: до конца и обратно
+      this.mv(this.cs,'translateY(-1174px)',2200); await wait(3200); if(!ok())return;
+      this.mv(this.cs,'translateY(0)',1600); await wait(2000); if(!ok())return;
+      // назад на главную
+      this.tap(55,157); await wait(220);
+      this.mv(this.cal,'translateX(100%)',480); this.mv(this.home,'none',480); this.home.style.filter='none'; await wait(1000); if(!ok())return;
+      this.mv(this.hs,'translateY(0)',1300); await wait(1080); this.nav.classList.remove('on'); await wait(720);
+    }
+  };
+  /* Подмена кадра без провала: новый кадр проявляется поверх старого, старый убирается после */
+  function swap(root,sel,name){
+    var all=root.querySelectorAll(sel),nw=null; all.forEach(function(i){if(i.dataset.f===name)nw=i});
+    if(!nw||nw.classList.contains('on'))return;
+    all.forEach(function(i){i.style.zIndex=(i===nw?2:1)}); nw.classList.add('on');
+    setTimeout(function(){all.forEach(function(i){if(i!==nw&&i.classList.contains('on')){i.style.transition='none';i.classList.remove('on');void i.offsetWidth;i.style.transition=''}})},200);
+  }
+  function only(root,sel,name){root.querySelectorAll(sel).forEach(function(i){i.style.transition='none';i.classList.toggle('on',i.dataset.f===name);i.style.zIndex='';void i.offsetWidth;i.style.transition=''})}
+  function press(pr,x,y,w,h,r){pr.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;border-radius:'+r+'px';pr.classList.add('on');setTimeout(function(){pr.classList.remove('on')},220)}
+
+  /* Стакан, телефон. Круг 1: отклик на заявку о продаже (покупка). Круг 2: новая заявка на продажу (2 актива в портфеле). */
+  function Ob(st){
+    var q=function(s){return st.querySelector('.device '+s)};
+    this.book=q('.ob-book');this.form=q('.ob-form');this.modal=q('.ob-modal');this.succ=q('.ob-succ');
+    this.dots=q('.dots');this.ld=q('.ob-load');this.chk=q('.chk');this.clk=q('.clk');this.pr=q('.press');this.t=q('.tap');
+    this.kbt=q('.kbt');this.kk=q('.kbt-k');this.okb=q('.okb');
+    this.run=false;this.id=0;this.sell=false;
+  }
+  Ob.prototype.mv=Proto.prototype.mv;Ob.prototype.tap=Proto.prototype.tap;
+  Ob.prototype.press=function(x,y,w,h,r){press(this.pr,x,y,w,h,r)};
+  Ob.prototype.reset=function(){
+    this.mv(this.book,'none');this.book.style.filter='none';this.mv(this.form,'translateX(100%)');this.mv(this.modal,'translateY(100%)');
+    this.dots.style.clipPath='inset(0 100% 0 0)';this.ld.classList.remove('on');this.kbt.classList.remove('on');this.mv(this.okb,'translateY(100%)');this.chk.classList.remove('on');this.clk.classList.remove('on');this.succ.classList.remove('on');
+  };
+  var KE='cubic-bezier(.2,.8,.2,1)';
+  Ob.prototype.kb=async function(open){
+    var img=this.kbt.querySelector('img[data-k="'+(open?'f':'d')+'"]');
+    this.kbt.querySelectorAll('.kbt-c img').forEach(function(i){i.classList.toggle('on',i===img)});
+    img.style.transition='none';img.style.transform=open?'none':'translateY(-120px)';
+    this.kk.style.transition='none';this.kk.style.transform=open?'translateY(667px)':'none';
+    this.kbt.classList.add('on'); if(!open) only(this.form,'.f','npd'); void img.offsetWidth;
+    img.style.transition=this.kk.style.transition='transform 420ms '+KE;
+    img.style.transform=open?'translateY(-120px)':'none'; this.kk.style.transform=open?'none':'translateY(667px)';
+    await wait(440); if(open) only(this.form,'.f','np0'); this.kbt.classList.remove('on');
+  };
+  Ob.prototype.show=function(){only(this.form,'.f','buy2');this.mv(this.form,'none')};
+  Ob.prototype.loop=async function(){
+    var id=++this.id,me=this,ok=function(){return me.run&&me.id===id};
+    this.reset(); await wait(250);
+    while(ok()){
+      var sell=this.sell; this.succ.classList.toggle('sell',sell);
+      if(!sell){
+        // отклик на лучшую заявку о продаже → форма покупки, количество кнопкой «+»
+        only(this.form,'.f','buy0'); this.tap(582,1026); this.press(48,986,684,80,16); await wait(300); if(!ok())return;
+        this.mv(this.form,'none',480); this.mv(this.book,'translateX(-30%)',480); this.book.style.filter='brightness(.9)'; await wait(1300); if(!ok())return;
+        this.tap(644,678); this.press(604,638,80,80,16); await wait(120); swap(this.form,'.f','buy1'); await wait(700); if(!ok())return;
+        this.tap(644,678); this.press(604,638,80,80,16); await wait(120); swap(this.form,'.f','buy2'); await wait(1300); if(!ok())return;
+        this.tap(390,1572); this.press(32,1524,716,96,24); await wait(280); if(!ok())return;
+      } else {
+        // «Разместить заявку» → новая заявка → «Продать» → количество «+» до доступных 2
+        only(this.form,'.f','newbuy'); this.tap(390,1571); this.press(32,1524,716,96,24); await wait(300); if(!ok())return;
+        this.mv(this.form,'none',480); this.mv(this.book,'translateX(-30%)',480); this.book.style.filter='brightness(.9)'; await wait(1300); if(!ok())return;
+        this.tap(568,282); await wait(120); swap(this.form,'.f','ns0'); await wait(1100); if(!ok())return;
+        this.tap(644,798); this.press(604,758,80,80,16); await wait(120); swap(this.form,'.f','ns1'); await wait(700); if(!ok())return;
+        this.tap(644,798); this.press(604,758,80,80,16); await wait(120); swap(this.form,'.f','ns2'); await wait(1100); if(!ok())return;
+        // своя цена: поле пустое, под ним чип «Лучшая цена». Тап → клавиатура → 4 140 → скрыть клавиатуру
+        this.tap(390,986); await wait(90); await this.kb(true); await wait(500); if(!ok())return;
+        this.tap(135,1270); await wait(100); swap(this.form,'.f','np4'); await wait(300);
+        this.tap(135,1166); await wait(100); swap(this.form,'.f','np41'); await wait(300);
+        this.tap(135,1270); await wait(100); swap(this.form,'.f','np414'); await wait(300);
+        this.tap(390,1484); await wait(100); swap(this.form,'.f','np4140'); await wait(800); if(!ok())return;
+        this.tap(694,1066); await wait(120); await this.kb(false); await wait(1200); if(!ok())return;
+        this.tap(390,1532); this.press(32,1484,716,96,24); await wait(280); if(!ok())return;
+      }
+      // подтверждение паролем: экран выезжает снизу
+      // поле пароля в фокусе сразу, клавиатура поднимается вслед за экраном
+      this.mv(this.modal,'none',520); await wait(160); this.mv(this.okb,'none',440); await wait(900); if(!ok())return;
+      var keys=[[350,1166],[662,1166],[624,1274],[196,1166],[546,1382],[156,1274],[272,1166],[508,1166]];
+      for(var i=1;i<=8;i++){this.tap(keys[i-1][0],keys[i-1][1]);this.dots.style.clipPath='inset(0 '+(100-i*11.5)+'% 0 0)';await wait(150)}
+      this.dots.style.clipPath='none'; await wait(500); if(!ok())return;
+      this.tap(390,574); this.press(64,526,652,96,24); await wait(200); this.ld.classList.add('on'); this.mv(this.okb,'translateY(100%)',380); await wait(1300); if(!ok())return;
+      this.succ.classList.add('on'); this.ld.classList.remove('on'); await wait(280); (sell?this.clk:this.chk).classList.add('on'); await wait(2400); if(!ok())return;
+      // закрыть: под шторкой уже снова стакан
+      this.mv(this.book,'none');this.book.style.filter='none';this.mv(this.form,'translateX(100%)');
+      this.tap(700,174); await wait(200);
+      this.mv(this.modal,'translateY(100%)',480); await wait(560);
+      this.succ.classList.remove('on');this.chk.classList.remove('on');this.clk.classList.remove('on');this.dots.style.clipPath='inset(0 100% 0 0)'; await wait(900);
+      this.sell=!sell;
+    }
+  };
+
+  /* Здоровье семьи: главная (большой заголовок сворачивается в компактный) → мама → пульс за сутки →
+     смена метрики меню сверху → назад → История: пролистать → «+» → документ → распознавание → Save →
+     список поднимается к новой записи → снова главная */
+  var DEC='cubic-bezier(.12,.75,.25,1)';
+  function Heal(st){
+    var q=function(s){return st.querySelector('.device '+s)};
+    this.home=q('.h-home');this.hs=q('.h-home .scroll');this.ms=q('.h-mday .scroll');this.hc=q('.h-home .h-cmp');this.met=q('.h-met');
+    this.hist=q('.h-hist');this.ts=q('.h-hist .scroll');this.tc=q('.h-hist .h-cmp');this.toast=q('.h-toast');this.nw=q('.h-new');
+    this.scrim=q('.h-scrim');this.sheet=q('.h-sheet');this.pr=q('.press');this.t=q('.tap');
+    this.run=false;this.id=0;
+  }
+  Heal.prototype.mv=Proto.prototype.mv;Heal.prototype.tap=Proto.prototype.tap;
+  Heal.prototype.press=function(x,y,w,h,r){press(this.pr,x,y,w,h,r)};
+  // скролл с инерцией; компактная шапка появляется, когда большой заголовок уходит под статус-бар
+  Heal.prototype.sc=function(el,hdr,y,ms,at){
+    el.style.transition=ms?('transform '+ms+'ms '+DEC):'none';el.style.transform='translateY('+(-y)+'px)';
+    var on=y>at; if(!ms){hdr.classList.toggle('on',on);return}
+    setTimeout(function(){hdr.classList.toggle('on',on)},on?ms*.18:ms*.35);
+  };
+  Heal.prototype.reset=function(){
+    this.sc(this.hs,this.hc,0,0,320);this.mv(this.home,'none');this.home.style.filter='none';this.mv(this.met,'translateX(100%)');only(this.met,'.f','day');this.mv(this.ms,'translateY(0)');
+    this.hist.classList.remove('on');this.sc(this.ts,this.tc,0,0,260);only(this.hist,'.f','b');this.nw.classList.remove('on');this.toast.classList.remove('on');this.scrim.classList.remove('on');
+    this.mv(this.sheet,'translateY(100%)');only(this.sheet,'.f','add');
+  };
+  Heal.prototype.show=function(){};
+  Heal.prototype.loop=async function(){
+    var id=++this.id,me=this,ok=function(){return me.run&&me.id===id};
+    while(ok()){
+      this.reset(); await wait(300); if(!ok())return;
+      // главная: два свайпа к близким
+      this.sc(this.hs,this.hc,420,900,320); await wait(1000); this.sc(this.hs,this.hc,860,1000,320); await wait(1400); if(!ok())return;
+      // пульс мамы → экран метрики за сутки (то же значение, что на карточке: 62 уд/мин ночью)
+      this.tap(140,987); this.press(33,760,714,267,40); await wait(260); if(!ok())return;
+      this.mv(this.met,'none',480); this.mv(this.home,'translateX(-30%)',480); this.home.style.filter='brightness(.92)'; await wait(1500); if(!ok())return;
+      // пролистать вниз: под графиком «All readings» и «How we calculate this», затем обратно
+      this.ms.style.transition='transform 1300ms '+DEC; this.ms.style.transform='translateY(-715px)'; await wait(2200); if(!ok())return;
+      this.ms.style.transition='transform 800ms '+DEC; this.ms.style.transform='translateY(0)'; await wait(1000); if(!ok())return;
+      // смена метрики: «All metrics» сверху → Sleep
+      this.tap(631,167); await wait(120); swap(this.met,'.f','menu'); await wait(1300); if(!ok())return;
+      this.tap(245,370); this.press(174,326,580,88,0); await wait(160); swap(this.met,'.f','sleep'); await wait(1900); if(!ok())return;
+      // назад
+      this.tap(75,171); await wait(180); this.mv(this.met,'translateX(100%)',460); this.mv(this.home,'none',460); this.home.style.filter='none'; await wait(1000); if(!ok())return;
+      // «История»: мгновенное переключение вкладки, пролистать ленту
+      this.tap(247,1567); await wait(100); this.hist.classList.add('on'); await wait(1100); if(!ok())return;
+      this.sc(this.ts,this.tc,420,900,260); await wait(1000); this.sc(this.ts,this.tc,780,1000,260); await wait(1500); if(!ok())return;
+      // «+» → шторка «Добавить» → документ
+      this.tap(686,1561); this.scrim.classList.add('on'); this.mv(this.sheet,'none',520); await wait(1900); if(!ok())return;
+      // отдельный тап по «Document» открывает меню выбора источника
+      this.tap(387,868); this.press(33,812,714,128,0); await wait(320); swap(this.sheet,'.f','menu'); await wait(1500); if(!ok())return;
+      this.tap(443,1198); this.press(254,1152,494,96,0); await wait(260); swap(this.sheet,'.f','read'); await wait(1800); if(!ok())return;
+      swap(this.sheet,'.f','chk'); await wait(2000); if(!ok())return;
+      // Save → шторка уходит, лента поднимается к новой записи
+      this.tap(663,444); await wait(220); only(this.hist,'.f','a');
+      this.mv(this.sheet,'translateY(100%)',480); this.scrim.classList.remove('on'); await wait(500);
+      this.toast.classList.add('on'); this.sc(this.ts,this.tc,0,900,260); await wait(800); await wait(1800); this.toast.classList.remove('on'); await wait(700); if(!ok())return;
+      // на главную: экран там, где оставили; повторный тап по вкладке поднимает наверх
+      this.tap(109,1567); await wait(100); this.hist.classList.remove('on'); await wait(900); if(!ok())return;
+      this.tap(109,1567); this.sc(this.hs,this.hc,0,900,320); await wait(1500);
+    }
+  };
+
+  /* Стакан, веб: окно браузера, курсор и «камера», которая подъезжает к месту действия */
+  function Web(st){
+    var q=function(s){return st.querySelector('.web '+s)};
+    this.view=q('.web-view');this.push=q('.wpush');this.cv=q('.wcanvas');this.scrim=q('.wscrim');this.pass=q('.wpass');this.succ=q('.wsucc');this.placed=q('.wplaced');
+    this.dots=q('.wdots');this.ld=q('.wload');this.ptr=q('.ptr');this.clk=q('.wclick');
+    this.run=false;this.id=0;this.sell=false;this.cam='over';this.px=1180;this.py=880;
+    var me=this; if('ResizeObserver' in window) new ResizeObserver(function(){me.camera(me.cam,0)}).observe(this.view);
+  }
+  /* Кадры камеры: прямоугольники интерфейса, которые вписываются в окно.
+     Общий план заполняет окно целиком (края экрана слегка подрезаются), без полей. */
+  var CAM={full:[0,0,1440,1024],over:[288,0,1416,800],panel:[648,168,1428,808],dlg:[360,232,1080,792]};
+  Web.prototype.camera=function(mode,ms){
+    this.cam=mode; var W=this.view.clientWidth,H=this.view.clientHeight; if(!W)return;
+    var b=CAM[mode], bw=b[2]-b[0], bh=b[3]-b[1], z, cx=(b[0]+b[2])/2, cy=(b[1]+b[3])/2;
+    if(mode==='full'){ z=Math.max(W/bw,H/bh); cx=Math.min(Math.max(cx,W/(2*z)),1440-W/(2*z)); cy=Math.min(Math.max(cy,H/(2*z)),1024-H/(2*z)); }
+    else { z=Math.min(W/bw,H/bh,1); if(mode==='over') cy=Math.min(H/(2*z),410); }
+    this.cv.style.transition=ms?('transform '+ms+'ms cubic-bezier(.45,0,.2,1)'):'none';
+    this.cv.style.transform='translate('+(W/2-cx*z)+'px,'+(H/2-cy*z)+'px) scale('+z+')';
+  };
+  Web.prototype.f=function(name){swap(this.cv,'.wf',name)};
+  Web.prototype.go=async function(x,y,ms){this.px=x;this.py=y;this.ptr.style.transitionDuration=(ms||750)+'ms';this.ptr.style.transform='translate('+(x-6)+'px,'+(y-3)+'px)';await wait((ms||750)+80)};
+  Web.prototype.click=async function(){var c=this.clk;c.style.left=this.px+'px';c.style.top=this.py+'px';c.classList.remove('go');void c.offsetWidth;c.classList.add('go');await wait(140)};
+  Web.prototype.reset=function(){this.push.style.opacity=0;this.ld.classList.remove('on');only(this.cv,'.wf','d0');this.scrim.classList.remove('on');this.pass.classList.remove('on');this.succ.classList.remove('on');this.placed.classList.remove('on');this.dots.style.clipPath='inset(0 100% 0 0)';this.camera('full',0);this.go(1180,880,10)};
+  Web.prototype.show=function(){only(this.cv,'.wf','db2');this.camera('over',0)};
+  Web.prototype.loop=async function(){
+    var id=++this.id,me=this,ok=function(){return me.run&&me.id===id};
+    this.reset(); await wait(200);
+    while(ok()){
+      var sell=this.sell;
+      // общий план всего продукта → наезд на стакан
+      await wait(sell?1100:500); if(!ok())return; this.camera('over',1100); await wait(1300); if(!ok())return;
+      if(!sell){
+        // клик по лучшей заявке о продаже → панель покупки → «+»
+        await this.go(860,441); if(!ok())return; await this.click(); this.f('db0'); this.camera('panel',900); await wait(1300); if(!ok())return;
+        await this.go(1348,352); if(!ok())return; await this.click(); this.f('db1'); await wait(500); await this.click(); this.f('db2'); await wait(1100); if(!ok())return;
+        await this.go(1228,654); if(!ok())return; await this.click();
+      } else {
+        // «Разместить заявку» → «Продать» → «+» до доступных 2
+        await this.go(1228,412); if(!ok())return; await this.click(); this.f('nb'); this.camera('panel',900); await wait(1300); if(!ok())return;
+        await this.go(1305,281); if(!ok())return; await this.click(); this.f('ns0'); await wait(1000); if(!ok())return;
+        await this.go(1348,352); if(!ok())return; await this.click(); this.f('ns1'); await wait(500); await this.click(); this.f('ns2'); await wait(900); if(!ok())return;
+        // своя цена: поле пустое, под ним чип «Лучшая цена». Клик в поле, набрать 4 140 — итоги пересчитываются сразу
+        await this.go(1180,450,600); if(!ok())return; await this.click(); this.f('np0'); await wait(600); if(!ok())return;
+        this.f('np4'); await wait(220); this.f('np41'); await wait(200); this.f('np414'); await wait(200); this.f('np4140'); await wait(350);
+        var pu=this.push; pu.style.transition='none'; pu.style.transform='none'; pu.style.opacity=1; void pu.offsetWidth; only(this.cv,'.wf','np5');
+        pu.style.transition='transform 380ms cubic-bezier(.2,.8,.2,1)'; pu.style.transform='translateY(137px)'; await wait(400);
+        pu.style.transition='opacity 180ms ease-out'; pu.style.opacity=0; await wait(900); if(!ok())return;
+        await this.go(1228,680); if(!ok())return; await this.click();
+      }
+      // подтверждение паролем
+      this.scrim.classList.add('on'); this.pass.classList.add('on'); this.camera('dlg',900); await wait(1000); if(!ok())return;
+      for(var i=1;i<=8;i++){this.dots.style.clipPath='inset(0 '+(100-i*11.5)+'% 0 0)';await wait(90)}
+      this.dots.style.clipPath='none'; await wait(300); if(!ok())return;
+      await this.go(720,586,600); if(!ok())return; await this.click(); this.ld.classList.add('on'); await wait(1300); if(!ok())return;
+      only(this.cv,'.wf','d0'); this.ld.classList.remove('on'); this.pass.classList.remove('on'); (sell?this.placed:this.succ).classList.add('on'); await wait(2600); if(!ok())return;
+      // закрыть
+      if(sell) await this.go(904,284,700); else await this.go(904,306,700); if(!ok())return; await this.click();
+      this.succ.classList.remove('on'); this.placed.classList.remove('on'); this.scrim.classList.remove('on'); this.camera('full',1000); await wait(400);
+      this.dots.style.clipPath='inset(0 100% 0 0)'; await wait(900);
+      this.sell=!sell;
+    }
+  };
+
+  /* Анимирована одна сцена: на десктопе и планшете веб, на мобилке телефон. Вторая стоит статичным кадром */
+  var mqM=window.matchMedia('(max-width:760px)');
+  var stages=[].map.call(document.querySelectorAll('.case-stage'),function(st){
+    var dev=st.querySelector('.device');
+    if(dev){fit(dev); if('ResizeObserver' in window) new ResizeObserver(function(){fit(dev)}).observe(dev);}
+    var p=dev?new Ob(st):new Web(st), S={st:st,p:p,dev:!!dev,tok:0,vis:0};
+    S.anim=function(){return !reduce&&(S.dev?mqM.matches:!mqM.matches)};
+    var imgs=[].slice.call(st.querySelectorAll('img'));
+    S.ready=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):0}));
+    S.stop=function(){p.run=false;p.id++;S.tok++;p.reset()};
+    S.start=function(){if(p.run)return;p.run=true;var my=++S.tok;S.ready.then(function(){if(p.run&&S.tok===my)p.loop()})};
+    S.apply=function(){ if(!S.anim()){S.stop();st.classList.add('seen');p.show();return} if(S.vis&&!p.run){S.start()} else if(!S.vis&&p.run){S.stop()} };
+    p.reset(); if(!S.anim()){st.classList.add('seen');p.show()}
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.intersectionRatio>0) st.classList.add('seen');
+      var h=e.intersectionRect.height, full=e.intersectionRatio>=.6||h>=innerHeight*.6, gone=e.intersectionRatio<.35&&h<innerHeight*.35;
+      if(full)S.vis=1; else if(gone)S.vis=0;
+      if(S.anim()) S.apply();
+    })},{threshold:[0,.1,.2,.35,.5,.6,.75,.9,1]}).observe(st);
+    return S;
+  });
+  mqM.addEventListener('change',function(){stages.forEach(function(S){S.stop();S.apply()})});
+
+  // Картинки: браузер берет вариант под реальную ширину показа, уменьшенный заранее (Lanczos), а не ужимает большой сам
+  if('ResizeObserver' in window){var szo=new ResizeObserver(function(es){es.forEach(function(e){var w=e.contentRect.width;if(w>0)e.target.sizes=Math.ceil(w)+'px'})});document.querySelectorAll('img[srcset]').forEach(function(i){szo.observe(i)})}
+  // Оглавление: растворение краев вместо полосы прокрутки
+  (function(){var l=document.querySelector('.fnav-list [data-toc]'),fn=document.querySelector('.fnav');if(!l||!fn)return;
+    function u(){var m=l.scrollHeight-l.clientHeight;l.classList.toggle('ft',l.scrollTop>2);l.classList.toggle('fb',m-l.scrollTop>2)}
+    l.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);
+    new MutationObserver(function(){requestAnimationFrame(u)}).observe(fn,{attributes:true,attributeFilter:['class']});setTimeout(u,300)})();
+  function fmt(v,dec){var s=Math.abs(v).toFixed(dec).replace('.',',');return (v<0?'−':'')+s}
+  function count(el){
+    var to=parseFloat(el.dataset.count),from=el.dataset.from?parseFloat(el.dataset.from):0,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',dur=1500,t0=null;
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4),v=from+(to-from)*e;
+      el.textContent=pre+fmt(k<1?(dec?v:Math.round(v)):to,dec)+suf; if(k<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  var nums=[].slice.call(document.querySelectorAll('[data-count]'));
+  function arm(){nums.forEach(function(el){if(el.dataset.done||el.style.minWidth)return; if(getComputedStyle(el).display!=='inline'&&el.offsetWidth){var t=el.textContent;el.textContent=(el.dataset.pre||'')+fmt(parseFloat(el.dataset.count),+(el.dataset.dec||0))+(el.dataset.suf||'');el.style.minWidth=el.getBoundingClientRect().width+'px';el.textContent=t}})}
+  if(!reduce){
+    nums.forEach(function(el){var from=el.dataset.from?parseFloat(el.dataset.from):0;el.textContent=(el.dataset.pre||'')+fmt(from,+(el.dataset.dec||0))+(el.dataset.suf||'')});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);e.target.dataset.done=1;count(e.target)}})},{threshold:.6});
+    nums.forEach(function(el){io.observe(el)});
+  }
+  arm();
+  var once=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){once.unobserve(e.target);var t=e.target;
+    if(t.hasAttribute('data-dots')){t.querySelectorAll('s').forEach(function(s,i){s.style.transitionDelay=(i*90)+'ms'})}
+    t.classList.add('go')}})},{threshold:.5});
+  document.querySelectorAll('[data-dots],[data-ix]').forEach(function(el){ if(reduce) el.classList.add('go'); else once.observe(el) });
+
+  /* Роли: таймер 4 с на полоске активной карточки; ручной выбор останавливает автопереключение */
+  document.querySelectorAll('[data-roles]').forEach(function(r){
+    var btns=[].slice.call(r.querySelectorAll('.rbtn')),imgs=r.querySelectorAll('.stack img');
+    var narrow=window.matchMedia('(max-width:1100px)');
+    var cur=0,auto=!reduce&&!narrow.matches,tm=null,vis=false,T=4000; r.style.setProperty('--t',T+'ms');
+    var desc=document.createElement('p');desc.className='role-desc';desc.setAttribute('aria-live','polite');r.appendChild(desc);
+    function set(i,user){cur=i;btns.forEach(function(b,k){b.setAttribute('aria-selected',k===i);var bar=b.querySelector('.bar i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''});
+      imgs.forEach(function(im,k){im.classList.toggle('on',k===i)}); clearTimeout(tm); desc.textContent=btns[i].querySelector('p').textContent;
+      if(user){auto=false;r.classList.remove('auto');return}
+      if(auto&&vis){r.classList.add('auto');tm=setTimeout(function(){set((cur+1)%btns.length)},T)}}
+    btns.forEach(function(b,k){b.addEventListener('click',function(){set(k,true)})}); set(0,narrow.matches);
+    new IntersectionObserver(function(es){es.forEach(function(e){vis=e.intersectionRatio>.5;
+      if(vis&&auto){set(cur)} else {clearTimeout(tm);r.classList.remove('auto')}})},{threshold:[0,.5,.9]}).observe(r);
+  });
+
+  /* Плавающая навигация: текущий раздел, прогресс, список разделов */
+  var body=document.body,main=document.querySelector('main'),secs=[].slice.call(main.querySelectorAll('.sec')),list=document.querySelector('[data-toc]');
+  var fnav=document.querySelector('.fnav'),fbtn=fnav.querySelector('.fnav-btn'),fcur=fnav.querySelector('.cur'),fcnt=fnav.querySelector('.cnt'),ring=fnav.querySelector('.rp');
+  secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;if(s.classList.contains('L'))a.className='L';list.appendChild(a)});
+  var links=[].slice.call(list.querySelectorAll('a'));
+  function vis(){return secs.filter(function(s){return getComputedStyle(s).display!=='none'})}
+  function active(){var v=vis(),y=innerHeight*.35,cur=v[0],i=0;v.forEach(function(s,k){if(s.getBoundingClientRect().top<y){cur=s;i=k}});
+    var before=v[0].getBoundingClientRect().top>y;
+    fcur.textContent=before?'Разделы':cur.querySelector('h2').textContent; fcnt.textContent=before?v.length+'':(i+1)+' из '+v.length;
+    links.forEach(function(a){a.classList.toggle('on',!before&&a.getAttribute('href')==='#'+cur.id)});
+    /* видна сразу, прячется только у блока «Следующий кейс» */
+    var show=document.querySelector('.next').getBoundingClientRect().top>innerHeight*.9;
+    fnav.classList.toggle('on',show); if(!show){fnav.classList.remove('open');fbtn.setAttribute('aria-expanded','false')}}
+  fbtn.addEventListener('click',function(){var o=!fnav.classList.contains('open');fnav.classList.toggle('open',o);fbtn.setAttribute('aria-expanded',o)});
+  links.forEach(function(a){a.addEventListener('click',function(){fnav.classList.remove('open');fbtn.setAttribute('aria-expanded','false')})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')fnav.classList.remove('open')});
+  document.addEventListener('click',function(e){if(!fnav.contains(e.target))fnav.classList.remove('open')});
+  /* Время чтения: ~180 слов в минуту и ~6 секунд на картинку */
+  function words(nodes){var w=0,p=0;nodes.forEach(function(n){var c=n.cloneNode(true);c.querySelectorAll('details .more-in,.xbar').forEach(function(x){x.remove()});
+    w+=(c.textContent.match(/[A-Za-zА-Яа-яЁё0-9]+/g)||[]).length;p+=c.querySelectorAll('img').length*15+c.querySelectorAll('table').length*30});return Math.max(1,Math.round(w/150+p/60))}
+  function minutes(short){var c=main.cloneNode(true); if(short) c.querySelectorAll('.L').forEach(function(n){n.remove()}); return words([c])}
+  var T={short:minutes(true),long:minutes(false)};
+      document.querySelectorAll('[data-time]').forEach(function(s){s.textContent=T[s.dataset.time]+' мин'});
+  var boxes=[].slice.call(document.querySelectorAll('.mode'));
+  function place(x){var a=x.querySelector('button[aria-pressed="true"]'),th=x.querySelector('.thumb');if(!a||!a.offsetWidth)return;
+    th.style.width=a.offsetWidth+'px';th.style.transform='translateX('+a.offsetLeft+'px)'}
+  function jump(y){var h=document.documentElement,s=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,y);h.style.scrollBehavior=s}
+  /* Переключение версии не уводит со страницы: раздел, который сейчас читают, остается на том же месте экрана.
+     Если в краткой версии его нет, показываем следующий за ним. */
+  function mode(m,keep,target){
+    var anchor=null,top=0;
+    if(keep){var v=vis();for(var i=0;i<v.length;i++){var r=v[i].getBoundingClientRect();if(r.bottom>innerHeight*.25){anchor=v[i];top=r.top;break}}}
+    var was=body.classList.contains('short');
+    body.classList.toggle('short',m==='short');
+    boxes.forEach(function(x){x.dataset.m=m;x.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m)});place(x)});
+    try{localStorage.setItem('caseMode',m)}catch(e){}
+    if(target){jump(scrollY+target.el.getBoundingClientRect().top-target.top)}
+    else if(anchor){var a=anchor;if(getComputedStyle(a).display==='none'){var n=a.nextElementSibling;while(n&&!(n.matches('.sec')&&getComputedStyle(n).display!=='none'))n=n.nextElementSibling;a=n||a;top=Math.max(top,32)}
+      if(a.getBoundingClientRect().top!==top) jump(scrollY+a.getBoundingClientRect().top-top)}
+    if(was&&m==='long'){main.classList.remove('reveal');void main.offsetWidth;main.classList.add('reveal');setTimeout(function(){main.classList.remove('reveal')},700)}
+    arm(); active()}
+  boxes.forEach(function(x){x.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();mode(b.dataset.mode,true)})})});
+  /* Свернутые разделы: раскрываются на месте плашки */
+  document.querySelectorAll('.xbtn').forEach(function(b){b.addEventListener('click',function(){
+    /* Время чтения: 150 слов в минуту для вдумчивого чтения, 15 с на макет, 30 с на таблицу.
+       Переход в подробную версию как смена страницы: короткое затухание и сразу начало подробного текста, без прокрутки через всю страницу */
+    var el=document.getElementById(b.dataset.open);main.style.transition='opacity .18s ease-out';main.style.opacity=0;
+    setTimeout(function(){mode('long');jump(scrollY+el.getBoundingClientRect().top-24);main.style.opacity=1;setTimeout(function(){main.style.transition=''},250)},190)})});
+  try{mode(localStorage.getItem('caseMode')||'short')}catch(e){mode('short')}
+  addEventListener('resize',function(){boxes.forEach(place)});
+  var tt=document.querySelector('.totop');
+  function ttOn(){}
+  addEventListener('scroll',ttOn,{passive:true}); ttOn();
+  tt.addEventListener('click',function(){tt.classList.add('go');scrollTo({top:0,behavior:'smooth'});setTimeout(function(){tt.classList.remove('go')},900)});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){boxes.forEach(place)});
+
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;var k=max>0?h.scrollTop/max:0;ring.style.strokeDashoffset=50.27*(1-k);active()}
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* Лайтбокс */
+  var lb=document.querySelector('.lb'),li=lb.querySelector('img'),z=false,dx=0,dy=0,sx=0,sy=0,drag=false,moved=false,fitS=1;
+  function layout(){var W=innerWidth,H=innerHeight,nw=li.naturalWidth,nh=li.naturalHeight;fitS=Math.min((W-96)/nw,(H-120)/nh,1);
+    var s=z?Math.max(1,fitS*2.2):fitS; li.style.width=nw+'px';li.style.height=nh+'px'; if(!z){dx=0;dy=0}
+    var mx=Math.max(0,(nw*s-W)/2+48),my=Math.max(0,(nh*s-H)/2+48); dx=Math.max(-mx,Math.min(mx,dx)); dy=Math.max(-my,Math.min(my,dy));
+    li.style.transform='translate('+(-nw*s/2+dx)+'px,'+(-nh*s/2+dy)+'px) scale('+s+')';
+    /* углы у всех картинок скруглены одинаково на экране; у составных макетов радиус концентричен экранам внутри */
+    li.style.borderRadius=(lb.classList.contains('cmp')?0:24/s)+'px'}
+  function open(src,alt,lilac,cmp){lb.classList.toggle('lilac',!!lilac);lb.classList.toggle('cmp',!!cmp);li.src=src;li.alt=alt||'';z=false;lb.classList.add('on');lb.classList.remove('zoomed');document.documentElement.style.overflow='hidden';
+    (li.decode?li.decode():Promise.resolve()).then(layout).catch(layout); lb.querySelector('.lb-close').focus()}
+  function close(){lb.classList.remove('on');document.documentElement.style.overflow=''}
+  document.querySelectorAll('img.zoom').forEach(function(im){im.setAttribute('tabindex','0');var lil=!!im.closest('.scene'),cm=!!im.closest('.cmp'),full=function(){return im.dataset.full||(im.getAttribute('srcset')?im.getAttribute('srcset').split(', ').pop().split(' ')[0]:im.src)};im.addEventListener('click',function(){open(full(),im.alt,lil,cm)});im.addEventListener('keydown',function(e){if(e.key==='Enter')open(full(),im.alt,lil,cm)})});
+  document.querySelectorAll('.stack').forEach(function(s){s.addEventListener('click',function(){var im=s.querySelector('img.on');open(im.dataset.full||im.src,im.alt)})});
+  lb.querySelector('.lb-close').addEventListener('click',function(e){e.stopPropagation();close()});
+  lb.addEventListener('pointerdown',function(e){if(!z)return;drag=true;moved=false;sx=e.clientX-dx;sy=e.clientY-dy;lb.classList.add('drag');lb.setPointerCapture(e.pointerId)});
+  lb.addEventListener('pointermove',function(e){if(!drag)return;var nx=e.clientX-sx,ny=e.clientY-sy;if(Math.abs(nx-dx)+Math.abs(ny-dy)>2)moved=true;dx=nx;dy=ny;layout()});
+  lb.addEventListener('pointerup',function(){drag=false;lb.classList.remove('drag')});
+  lb.addEventListener('click',function(e){if(e.target.closest('.lb-close'))return;if(moved){moved=false;return}
+    if(e.target!==li&&!z){close();return}
+    if(!z){var r=li.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width-.5,fy=(e.clientY-r.top)/r.height-.5,s=Math.max(1,fitS*2.2);dx=-fx*li.naturalWidth*s;dy=-fy*li.naturalHeight*s;z=true;lb.classList.add('zoomed')}
+    else{z=false;lb.classList.remove('zoomed')} layout()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+  addEventListener('resize',function(){if(lb.classList.contains('on'))layout()});
+
+  /* Навигация и «Наверх»: при прокрутке вниз уходят, при прокрутке вверх возвращаются. «Наверх» только ниже первого экрана */
+  (function(){var fn=document.querySelector('.fnav'),tb=document.querySelector('.totop'),lastY=scrollY,up=false;
+    function upd(){var y=scrollY,dy=y-lastY;if(Math.abs(dy)<6&&y>0)return;up=dy<0;lastY=y;
+      document.body.classList.toggle('bars-away',!up&&y>160&&!fn.classList.contains('open'));
+      var end=document.querySelector('.next').getBoundingClientRect().top<=innerHeight*.9;
+      tb.classList.toggle('on',up&&y>innerHeight*1.2&&!end)}
+    addEventListener('scroll',upd,{passive:true})})();
+
+  /* Карусели на узком экране листаются и мышью: перетаскиванием */
+  document.querySelectorAll('.car,.t-comp tbody').forEach(function(c){var down=false,sx=0,sl=0,moved=false;
+    c.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||c.scrollWidth<=c.clientWidth)return;down=true;moved=false;sx=e.clientX;sl=c.scrollLeft;c.classList.add('drag')});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;c.scrollLeft=sl-dx});
+    addEventListener('pointerup',function(){if(!down)return;down=false;c.classList.remove('drag')});
+    c.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)});
+
+  /* Подписи значений для таблиц на телефоне */
+  document.querySelectorAll('.tbl').forEach(function(tb){var hs=[].map.call(tb.querySelectorAll('thead th'),function(h){return h.textContent.trim()});tb.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(hs[i])td.setAttribute('data-label',hs[i])})})});
+
+  /* Курсор */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.documentElement.classList.add('has-cursor');
+    var cu=document.querySelector('.cursor'),cl=cu.querySelector('span'),cx0=-100,cy0=-100,ccx=cx0,ccy=cy0;
+    var rdc=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function cstate(tg){
+      var inLb=lb.classList.contains('on'),v=null,l=null;
+      if(inLb){v=tg.closest('.lb img');l=!v&&tg.closest('.lb-close')}
+      else{v=tg.closest('img.zoom');l=!v&&tg.closest('a,button,summary,[role="tab"]')}
+      cu.classList.toggle('view',!!v);cu.classList.toggle('link',!!l);
+      if(v)cl.textContent=inLb&&lb.classList.contains('zoomed')?'Уменьшить':'Увеличить';
+    }
+    addEventListener('mousemove',function(e){cx0=e.clientX;cy0=e.clientY;cu.classList.add('on');cstate(e.target)});
+    addEventListener('click',function(e){setTimeout(function(){cstate(document.elementFromPoint(cx0,cy0)||document.body)},20)});
+    document.addEventListener('mouseleave',function(){cu.classList.remove('on')});
+    (function cf(){var k=rdc?1:.22;ccx+=(cx0-ccx)*k;ccy+=(cy0-ccy)*k;cu.style.transform='translate3d('+ccx+'px,'+ccy+'px,0)';requestAnimationFrame(cf)})();
+  }
+})();
+</script>
+</body>
+</html>

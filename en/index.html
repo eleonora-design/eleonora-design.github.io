@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eleonora · Senior Product Designer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+/* Токены. Сетка отступов кратна 8. */
+:root{
+  /* Монохромная основа, как в референсах */
+  --bg:#0A0A0B; --tile:#151516; --tile-2:#1E1E20; --line:rgba(255,255,255,.06); --line-strong:rgba(255,255,255,.14);
+  --text:#F5F5F5; --body:#A3A3A8; --muted:#85858B;
+  /* Primary: белый. Только главное действие; цвет на сайте дают кейсы */
+  --primary:#F5F5F5; --on-primary:#0A0A0B;
+  /* Secondary: нейтральный серый. Второстепенные кнопки, чипы */
+  --secondary:#1E1E20;
+  --sans:'Onest','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hand:'Caveat','Comic Relief',cursive;
+  --page-x:clamp(16px,3vw,40px); --gap:16px; --tile-p:32px; --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.nw{white-space:nowrap}
+.wrap{max-width:1600px;margin:0 auto;padding:0 var(--page-x)}
+
+/* Шапка: имя, навигация, язык и один контакт */
+header{display:flex;justify-content:space-between;align-items:center;height:88px}
+.logo{font-size:18px;font-weight:600;letter-spacing:-.02em}
+nav{display:flex;gap:32px;font-size:16px;color:var(--body)}
+nav a{transition:color .2s}
+nav a:hover{color:var(--text)}
+.hr{display:flex;align-items:center;gap:24px}
+.contacts{display:flex;align-items:center;gap:24px}
+.tg-ico{display:none}
+.tlink{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--body);padding:10px 0;transition:color .2s}
+.tlink:hover{color:var(--text)}
+.btn-secondary svg{margin-left:-2px}
+.vsep{width:1px;height:20px;background:var(--line-strong)}
+.lang{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500;letter-spacing:.02em}
+.lang a{display:flex;align-items:center;height:40px;padding:0 6px;color:var(--muted);transition:color .2s}
+.lang a.on{color:var(--text)}
+.lang a:not(.on):hover{color:var(--body)}
+.lang i{width:1px;height:12px;background:var(--line-strong)}
+
+/* Кнопки: одна главная, остальное вторично и выглядит иначе */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:500;transition:background .25s,border-color .25s}
+.btn-primary{background:var(--primary);color:var(--on-primary);justify-content:center;line-height:1;text-box:trim-both cap alphabetic}
+.btn-primary:hover,.case .btn-primary:hover{background:#E6E6E3}
+.btn-primary:active{background:#D6D6D3}
+.btn-secondary{height:40px;padding:0 18px;font-size:15px;color:var(--text);border:1px solid var(--line-strong)}
+.btn-secondary:hover{background:var(--tile);color:var(--text)}
+.link{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:500;color:var(--text);padding:12px 4px;border-bottom:1px solid transparent;transition:color .2s}
+.link span{color:var(--muted);font-weight:400}
+.link:hover{color:#C9CAF9}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:1.1fr 1fr 1.3fr 1.05fr;--hero-h:clamp(480px,calc(100svh - 360px),820px);grid-template-rows:minmax(calc((var(--hero-h) - var(--gap))/2),auto) minmax(calc((var(--hero-h) - var(--gap))/2),auto);gap:var(--gap);
+  }
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:var(--tile-p);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.label{font-size:14px;line-height:1.4;letter-spacing:.01em;color:var(--muted)}
+.label.accent{color:var(--muted)}
+.tile h3{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.3;text-wrap:balance}
+.tile p{font-size:16px;line-height:1.5;color:var(--body);text-wrap:pretty}
+
+.intro{grid-column:1/3;grid-row:1/3;padding:48px}
+.avatar{display:none;width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.16);flex:none}
+.meta{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--body)}
+.meta .sep{width:1px;height:14px;background:var(--line-strong)}
+.intro h1{font-size:clamp(56px,5vw,72px);font-weight:600;line-height:1.02;letter-spacing:-.04em}
+.hello{display:block;font:600 .62em/1 var(--hand);letter-spacing:0;color:var(--text);transform:rotate(-4deg);transform-origin:left bottom;margin:0 0 .12em .04em}
+.intro .lead{font-size:20px;line-height:1.5;letter-spacing:-.005em;text-wrap:pretty;color:var(--body);max-width:600px;margin-top:32px}
+.intro .lead b{color:var(--text);font-weight:500}
+.actions{display:flex;align-items:center;gap:24px;margin-top:48px}
+
+.photo{grid-column:3/4;grid-row:1/3;padding:0;background:#151516}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:inherit}
+
+.side h3{margin-top:12px}
+.side .state{margin-top:12px;font-size:18px;line-height:1.45;color:var(--text);font-weight:500;letter-spacing:-.01em}
+.pressline{display:flex;align-items:baseline;gap:16px;font-size:14px;line-height:20px}
+.pressline span{color:var(--muted)}
+.pressline a{color:var(--text);border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:border-color .2s}
+.pressline a:hover{border-color:var(--text)}
+.side{gap:16px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:12px}
+.steps li{display:grid;grid-template-columns:72px 1fr;gap:12px;font-size:14px;line-height:1.45;color:var(--body)}
+.steps b{font-weight:500;color:var(--muted)}
+.steps li:last-child span{color:var(--text)}
+.exp{grid-column:4/5;grid-row:1/2}
+.econ{grid-column:4/5;grid-row:2/3}
+.facts{display:contents}
+.pager{display:none}
+
+.ai{grid-column:1/3;grid-row:3/4;gap:24px}
+.ai h3{max-width:600px;margin-top:20px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{font-size:14px;color:var(--body);padding:6px 10px;border-radius:8px;background:rgba(236,236,251,.05)}
+
+.beyond{grid-column:3/5;grid-row:3/4;gap:24px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+a:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:8px}
+.cols h3{margin-bottom:8px}
+
+@media (min-width:1181px) and (max-height:860px){
+  .intro{padding:40px}
+  .intro h1{font-size:56px}
+  .intro .lead{font-size:18px;line-height:1.45;margin-top:24px}
+  .actions{margin-top:40px}
+  .side .state{font-size:17px}
+}
+@media (min-width:1181px) and (max-height:720px){
+  .intro{padding:32px}
+  .intro h1{font-size:48px}
+  .intro .lead{font-size:17px;margin-top:20px}
+  .actions{margin-top:32px}
+  .side .state{font-size:16px}
+  .tile{padding:28px}
+}
+@media (min-width:1181px) and (min-height:1000px){
+  .bento{--hero-h:clamp(640px,calc(100svh - 360px),900px)}
+}
+/* Следующая секция */
+.cases{padding:40px 0 120px}
+.sec-head{display:flex;align-items:baseline;gap:16px}
+.sec-head h2{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+
+
+/* ---------- Секция «Кейсы» ----------
+   Шкала отступов: 8 · 16 · 24 · 32 · 40 · 48 · 64 · 128.
+   Внешние отступы всегда больше внутренних. */
+.cases{padding:160px 0 128px}
+.sec-head{margin-bottom:48px}
+.sec-head h2{font-size:48px;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+
+/* Карточка: две отдельные плитки, как на первом экране. Кликабельна целиком. */
+.case{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);color:inherit;text-decoration:none;border-radius:var(--r)}
+.case + .case{margin-top:48px}
+@media (min-width:681px) and (max-height:800px){.cases{padding-top:96px}.sec-head{margin-bottom:40px}.bento{--hero-h:clamp(480px,calc(100svh - 300px),820px)}}
+.case:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.case-info{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;transition:border-color .3s}
+.case:hover .case-info{border-color:var(--line-strong)}
+.m{display:none}
+
+/* 1. Шапка: продукт, название, суть */
+.case-meta{font-size:14px;line-height:1.4;color:var(--muted);text-wrap:balance}
+.case h3{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:12px}
+.case-lead{font-size:18px;line-height:1.5;color:var(--body);margin-top:16px;text-wrap:pretty}
+
+/* 2. Факты: подпись над значением */
+.case-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin:32px 0 0;max-width:600px}
+.case-facts dt{font-size:13px;line-height:1.4;color:var(--muted)}
+.case-facts dd{margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--text);text-wrap:balance}
+
+/* 3. Результаты: одна главная метрика, две вторичные */
+.results{align-self:stretch;display:flex;flex-direction:column;gap:12px;container-type:inline-size}
+.res-head{font-size:14px;line-height:1.4;color:var(--muted)}
+.res-note{font-size:13px;line-height:1.45;color:var(--muted);margin-top:4px;max-width:560px;text-wrap:pretty}
+.metrics{display:grid;grid-template-columns:1fr;gap:20px;background:var(--tile-2);border-radius:20px;padding:20px}
+.metric b{display:block;font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric span{display:block;font-size:14px;line-height:1.45;color:var(--body);margin-top:8px;text-wrap:pretty}
+.metric i{font-style:normal}
+.metric s{text-decoration:none;color:var(--muted);font-weight:400}
+.metric em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+@container (min-width:460px){ .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:24px} .metric b{font-size:32px} }
+.case-foot{display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+
+/* Сцена: отдельная плитка, приглушённый цвет кейса, прототип из Figma */
+.case-stage{--stage:#DCD7F9;--glow:rgba(240,238,254,.9);--shd:rgba(60,44,150,.22);position:relative;border-radius:var(--r);overflow:hidden;min-height:720px;background:var(--stage)}
+.case-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 40%,var(--glow),transparent 70%)}
+.device{position:absolute;left:50%;top:50%;height:calc(100% - 96px);max-height:720px;width:auto;aspect-ratio:886/1840;transform:translate(-50%,-50%) translateY(24px);opacity:0;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s;isolation:isolate}
+/* Тень корпуса обычным box-shadow по форме телефона: filter:drop-shadow в Chrome теряет куски при ресайзе */
+.device::before{content:"";position:absolute;inset:.6% 1%;border-radius:13%/6.3%;box-shadow:0 32px 48px var(--shd),0 8px 16px rgba(20,20,40,.08);z-index:-1;pointer-events:none}
+.case-stage.seen .device{transform:translate(-50%,-50%);opacity:1}
+.bezel{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.screen{position:absolute;left:3.792%;top:1.826%;width:92.434%;height:96.33%;overflow:hidden;background:#F2F2F3;border-radius:7%/3.3%}
+.canvas{position:absolute;left:0;top:0;width:780px;height:1688px;transform-origin:0 0}
+.layer{position:absolute;left:0;top:0;width:780px;height:1688px;overflow:hidden;background:#F2F2F3}
+.layer img,.fixed{position:absolute;left:0;width:780px;display:block}
+.scroll{position:absolute;left:0;top:0;width:780px;will-change:transform}
+.scroll img{position:static}
+.top0{top:0}.bot0{bottom:0}
+.cal{transform:translateX(100%)}
+.cal-sel{position:absolute;inset:0;opacity:0;transition:opacity .2s}
+.cal-sel.on{opacity:1}
+.layer .pick{position:absolute;left:255px;top:980.5px;width:82px;height:82px;opacity:0;transform:scale(.6);transition:transform .28s cubic-bezier(.3,1.35,.5,1),opacity .15s}
+.layer .pick.on{opacity:1;transform:none}
+.press-hl{position:absolute;left:31px;top:1402px;width:718px;height:152px;border-radius:36px;background:rgba(20,20,40,.07);opacity:0;transition:opacity .18s}
+.press-hl.on{opacity:1}
+.layer .nav{z-index:2;opacity:0;transition:opacity .22s}
+.layer .nav.on{opacity:1}
+.tap{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(20,20,40,.16);opacity:0;pointer-events:none;z-index:9}
+.tap.go{animation:tap .55s ease-out}
+@keyframes tap{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.15)}}
+.fixed{z-index:8}
+.screen{border-radius:13% / 6%;background:#EEF1F6}
+
+/* Стакан: свой цвет сцены и слои прототипа */
+.case-stage.ob{--stage:#D3E9F8;--glow:#EDF6FD;--shd:rgba(30,80,140,.2)}
+.case.rev .case-stage{order:-1}
+.ob-form{transform:translateX(100%)}
+.ob-modal{transform:translateY(100%);z-index:3}
+/* Клавиатура: контент под шапкой сдвигается вместе с ее подъемом, как в iOS */
+.kbt{position:absolute;left:0;top:0;width:780px;height:1688px;z-index:2;visibility:hidden;pointer-events:none}
+.kbt.on{visibility:visible}
+.kbt-c{position:absolute;left:0;top:236px;width:780px;height:1452px;overflow:hidden;background:#F3F3F3}
+.kbt-c img{position:absolute;left:0;top:-236px;width:780px;display:none;will-change:transform}
+.kbt-c img.on{display:block}
+.kbt-k,.okb{position:absolute;left:0;width:780px;display:block;will-change:transform}
+.kbt-k{top:1021px;transform:translateY(667px)}
+.okb{top:1108px;z-index:4;transform:translateY(100%)}
+.layer .f{opacity:0;transition:opacity .16s ease-out}
+.layer .f.on{opacity:1}
+.h-sheet .f{opacity:0;transition:opacity .16s ease-out}.h-sheet .f.on{opacity:1}
+.layer .dots{position:absolute;left:88px;top:424px;width:112px;clip-path:inset(0 100% 0 0)}
+.layer .chk{position:absolute;left:326px;top:272px;width:128px;opacity:0;transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.layer .chk.on{opacity:1;transform:none}
+.ob-succ{position:absolute;inset:0;opacity:0;transition:opacity .3s;background:#F3F3F4}
+.ob-succ.on{opacity:1}
+.ob-succ img.alt,.ob-succ .clk{display:none}
+.ob-succ.sell img.alt,.ob-succ.sell .clk{display:block}
+.ob-succ.sell img.main,.ob-succ.sell .chk{display:none}
+.layer .clk{position:absolute;left:326px;top:272px;width:128px;opacity:0;transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.layer .clk.on{opacity:1;transform:none}
+.caret,.wcaret{position:absolute;width:3px;background:#1B1B1F;opacity:0;pointer-events:none}
+.caret{height:36px}.wcaret{width:2px;height:18px;z-index:2}
+.caret.on,.wcaret.on{animation:blink 1s steps(1) infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}
+/* Веб-версия стакана: окно браузера с «камерой» */
+.web{display:none;position:absolute;left:32px;right:32px;top:50%;aspect-ratio:1150/856;max-height:calc(100% - 64px);margin:auto;background:#F3F3F4;border-radius:16px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(20,40,80,.06),0 32px 64px var(--shd);opacity:0;transform:translateY(calc(-50% + 24px));transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.case-stage.seen .web{opacity:1;transform:translateY(-50%)}
+.web-bar{height:36px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#FFF;border-bottom:1px solid rgba(20,20,40,.06)}
+.web-bar i{width:10px;height:10px;border-radius:50%;background:#E2E2E6}
+.web-view{position:absolute;left:0;right:0;top:36px;bottom:0;overflow:hidden}
+.wcanvas{position:absolute;left:0;top:0;width:1440px;height:1024px;transform-origin:0 0;will-change:transform}
+.wf{position:absolute;left:0;top:0;width:1440px;display:block;opacity:0;transition:opacity .18s}
+.wf.on{opacity:1}
+/* Как в покупке: разделитель и итоги появляются вместе после ввода цены, кнопки плавно съезжают вниз */
+.wpush{position:absolute;left:1040px;top:506px;width:370px;z-index:2;opacity:0;pointer-events:none;will-change:transform,opacity}
+
+.wscrim{position:absolute;inset:0;background:rgba(57,55,64,.5);opacity:0;transition:opacity .25s;z-index:3}
+.wscrim.on{opacity:1}
+.wdlg{position:absolute;left:500px;width:440px;z-index:4;opacity:0;transform:scale(.96);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.wdlg.on{opacity:1;transform:none}
+.wdlg img{display:block;width:440px}
+.wpass{top:358px}.wsucc{top:270px}.wplaced{top:270px}
+
+.ob-load,.wload{position:absolute;display:grid;place-items:center;background:#FF6724;opacity:0;transition:opacity .15s;pointer-events:none}
+.ob-load{left:64px;top:526px;width:652px;height:95px;border-radius:24px}
+.wload{left:25px;top:205px;width:391px;height:46px;border-radius:12px}
+.ob-load.on,.wload.on{opacity:1}
+.ob-load i,.wload i{display:block;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#FFF;animation:spin .8s linear infinite}
+.ob-load i{width:44px;height:44px;border-width:5px}.wload i{width:22px;height:22px;border-width:2.5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wdlg .wdots{position:absolute;left:36px;top:152px;width:56px;clip-path:inset(0 100% 0 0)}
+.ptr{position:absolute;left:0;top:0;z-index:6;transition:transform .75s cubic-bezier(.45,0,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.wclick{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(27,27,31,.18);opacity:0;z-index:5;pointer-events:none}
+.wclick.go{animation:tap .5s ease-out}
+@media (min-width:681px){ .case-stage.ob .device{display:none} .case-stage.ob .web{display:block} }
+@media (max-width:1180px) and (min-width:681px){ .web{left:48px;right:48px} }
+.case-stage.hl{--stage:#D4F2E8;--glow:rgba(236,251,245,.95);--shd:rgba(20,90,70,.2)}
+.h-met{transform:translateX(100%);z-index:2}
+.h-mday{position:absolute;inset:0}
+.h-mday .h-mstrip{z-index:2}
+.layer .h-mbtn{position:absolute;left:494px;top:118px;width:276px;z-index:3}
+.h-home{z-index:1}
+.h-home .h-hdr{z-index:2}
+.h-bar{position:absolute;left:0;bottom:0;width:780px;z-index:3;pointer-events:none}
+.h-hist{opacity:0;z-index:4}
+.h-hist.on{opacity:1}
+.h-hist .scroll img{position:absolute;left:0;top:0}
+.h-cmp{opacity:0;transition:opacity .2s;z-index:3}
+.h-cmp.on{opacity:1}
+.h-toast{position:absolute;left:51px;top:1290px;width:677px;z-index:5;opacity:0;transform:translateY(40px);transition:opacity .25s,transform .45s cubic-bezier(.2,.9,.3,1.15)}
+.h-toast.on{opacity:1;transform:none}
+.h-hbar{position:absolute;left:0;bottom:0;width:780px;z-index:4}
+.h-new{position:absolute;z-index:3;left:31px;top:703px;width:716px;height:130px;border-radius:38px 38px 0 0;background:rgba(70,80,220,.10);opacity:0;transition:opacity .5s}
+.h-new.on{opacity:1}
+.h-scrim{position:absolute;left:0;width:780px;z-index:5;opacity:0;transition:opacity .35s}
+.h-scrim.on{opacity:1}
+.h-sheet{position:absolute;left:0;top:0;width:780px;height:1688px;z-index:6;transform:translateY(100%)}
+.h-sheet img{position:absolute;left:0;width:780px}
+.case-stage.hl .press{z-index:7}.case-stage.hl .tap{z-index:8}
+.stages{list-style:none;margin:0;padding:20px 24px;background:var(--tile-2);border-radius:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;position:relative}
+.stages li{position:relative;font-size:14px;line-height:1.35;color:var(--muted);padding-top:22px;text-wrap:balance}
+.stages li i{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--muted)}
+.stages li::after{content:"";position:absolute;left:5px;right:-12px;top:5px;height:1px;background:var(--line-strong);z-index:0}
+.stages li i{z-index:1;background:var(--tile-2)}
+.stages li:last-child::after{display:none}
+.stages li.done{color:var(--text)}
+.stages li.done i{background:var(--text);border-color:var(--text)}
+.stages li.now{color:var(--text)}
+.stages li.now i{border:0;border-radius:50%;width:14px;height:14px;left:-2px;top:-2px;color:var(--text);background:var(--tile-2)}
+.stages li.now i svg{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.stages li.now i{animation:none}}
+@media (max-width:680px){
+  .stages{grid-template-columns:1fr;gap:14px;padding:20px}
+  .stages li{padding:0 0 0 24px;font-size:14px}
+  .stages li i{top:4px}
+  .stages li.now i{top:2px;left:-2px}
+  .stages li::after{left:4.5px;right:auto;top:9px;bottom:-23px;width:1px;height:auto}
+}
+.press{position:absolute;z-index:7;background:rgba(20,20,40,.08);opacity:0;transition:opacity .18s;pointer-events:none}
+.press.on{opacity:1}
+
+/* ---------- Скругления как в iOS: непрерывная кривая вместо дуги ----------
+   Где браузер не умеет corner-shape, остаются обычные радиусы. */
+@supports (corner-shape:superellipse(1.5)){
+  :root{--r:36px}
+  .tile,.case,.case-info,.case-stage,.photo img,.tools span,.metrics,.web,a:focus-visible{corner-shape:superellipse(1.5)}
+  .metrics{border-radius:26px}
+}
+@media (max-width:680px){ @supports (corner-shape:superellipse(1.5)){ :root{--r:30px} } }
+
+/* ---------- Курсор ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:999px;background:var(--text);mix-blend-mode:difference;
+  transition:width .25s cubic-bezier(.2,.7,.2,1),height .25s cubic-bezier(.2,.7,.2,1),margin .25s cubic-bezier(.2,.7,.2,1),opacity .2s;display:flex;align-items:center;justify-content:center;opacity:0}
+.cursor.on{opacity:1}
+.cursor.link{width:44px;height:44px;margin:-22px 0 0 -22px}
+.cursor.view{width:112px;height:112px;margin:-56px 0 0 -56px;mix-blend-mode:normal}
+.cursor span{font-size:14px;font-weight:600;color:var(--bg);opacity:0;transition:opacity .2s}
+.cursor.view span{opacity:1}
+@media (hover:hover) and (pointer:fine){ html.has-cursor, html.has-cursor a, html.has-cursor button{cursor:none} }
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+@media (max-width:1180px){
+  .case{grid-template-columns:1fr}
+  .case-stage{order:-1;min-height:620px}
+  .case-info{padding:32px}
+  .case-lead{max-width:none}
+}
+@media (max-width:680px){
+  .cases{padding:112px 0 96px}
+  .sec-head{margin-bottom:32px}
+  .sec-head h2{font-size:36px}
+  .d{display:none}.m{display:inline}
+  /* Сцена: телефон целиком */
+  .case-stage{min-height:0;padding:32px 0}
+  .device{position:relative;left:auto;top:auto;margin:0 auto;height:auto;width:min(58%,230px);transform:translateY(24px)}
+  .case-stage.seen .device{transform:none}
+  /* Текст: 3 группы — что это, результат, действие */
+  .case + .case{margin-top:32px}
+  .case-info{padding:24px;gap:40px}
+  .case-meta{font-size:13px}
+  .case h3{font-size:28px;margin-top:8px}
+  .case-lead{font-size:15px;line-height:1.5;margin-top:12px}
+  .case-facts{gap:24px 32px;margin-top:24px}
+  .case-facts dt{font-size:12px}
+  .case-facts dd{font-size:14px}
+  .res-head{font-size:13px}
+  .metrics{padding:20px;gap:20px}
+  .metric b{font-size:26px}
+  .metric span{font-size:14px;line-height:1.4;margin-top:6px}
+  .metric em{font-size:13px}
+  .case-foot{gap:24px;align-items:stretch}
+  .case-foot .btn{width:100%;justify-content:center;height:48px}
+}
+@media (max-width:680px) and (prefers-reduced-motion:reduce){ .device{transform:none} }
+@media (prefers-reduced-motion:reduce){
+  .device{transition:none;opacity:1;transform:translate(-50%,-50%)}
+  .web{transition:none;opacity:1;transform:translateY(-50%)}
+}
+/* ---------- Узкий десктоп: правой колонке больше места ---------- */
+@media (min-width:1181px) and (max-width:1360px){
+  .bento{grid-template-columns:1.05fr .95fr 1.05fr 1.2fr}
+  .side .state{font-size:16px}
+  .tile p{font-size:15px}
+}
+/* ---------- Планшет ---------- */
+@media (max-width:1180px){
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
+  .intro{grid-column:1/3;grid-row:auto;padding:40px;min-height:460px;gap:48px}
+  .photo{grid-column:1/2;grid-row:2/4;min-height:420px}
+  .exp{grid-column:2/3;grid-row:2/3}
+  .econ{grid-column:2/3;grid-row:3/4}
+  .side{min-height:0}
+  .cases{padding-top:56px}
+}
+/* ---------- Телефон ---------- */
+@media (max-width:680px){
+  :root{--gap:12px;--tile-p:24px;--r:24px}
+  header{height:72px}
+  nav{gap:20px;font-size:15px}
+  .hr{gap:8px}
+  .tg-txt{display:none}
+  .tg-ico{display:block}
+  .btn-tg{width:56px;height:40px;padding:0;justify-content:center}
+  .hr{gap:12px}
+  .btn-secondary{height:36px;padding:0 14px;font-size:14px}
+  .lang{gap:2px;font-size:13px}
+  .lang a{padding:0 4px;height:36px}
+  .bento{grid-template-columns:1fr}
+  .intro{grid-column:1;padding:28px 24px 24px;min-height:0;gap:48px}
+  .intro h1{font-size:44px}
+  .intro .lead{font-size:16px;line-height:1.5;margin-top:20px}
+  .actions{margin-top:28px}
+  .actions .btn{width:100%;justify-content:center;height:52px}
+  .photo{display:none}
+  .avatar{display:block}
+  .meta{gap:14px;align-items:center;line-height:1.35}
+  .meta .br{display:block;height:0;overflow:hidden}
+  .meta .yrs-long{display:none}
+  .facts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--page-x));padding:0 var(--page-x);scrollbar-width:none}
+  .facts::-webkit-scrollbar{display:none}
+  .facts{cursor:grab}
+  .facts.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+  .pager{display:flex;justify-content:center;gap:8px;margin-top:4px}
+  .pager i{width:6px;height:6px;border-radius:50%;background:var(--line-strong);transition:background .25s,width .25s}
+  .pager i.on{width:18px;border-radius:3px;background:var(--muted)}
+  .exp,.econ{flex:0 0 84%;scroll-snap-align:start;scroll-margin-left:var(--page-x);min-height:228px}
+  .side{gap:24px}
+  .side .state,.tile.exp .state{font-size:17px}
+  .tile h3{font-size:19px}
+  .meta{font-size:15px}
+  .cases{padding:48px 0 96px}
+  .sec-head h2{font-size:32px}
+}
+@media (max-width:360px){
+  nav{gap:14px}
+  .intro h1{font-size:40px}
+}
+/* Появление: одно мягкое движение для всех блоков */
+.in{opacity:0;transform:translateY(12px);animation:in .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.d1{animation-delay:.04s}.d2{animation-delay:.1s}.d3{animation-delay:.16s}.d4{animation-delay:.22s}.d5{animation-delay:.28s}
+@media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}}
+</style>
+<link rel="alternate" hreflang="ru" href="../index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+</head>
+<body>
+<div class="wrap">
+  <header class="in d1">
+    <nav><a href="#cases">Case studies</a></nav>
+    <div class="hr">
+      <div class="contacts"><a class="btn btn-secondary btn-tg" href="https://t.me/ms_eleon" target="_blank" rel="noopener" aria-label="Message me on Telegram"><svg class="tg-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2 1.4 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3Z"/></svg><span class="tg-txt">Telegram</span></a></div>
+            <div class="lang" role="group" aria-label="Language"><a href="../index.html" hreflang="ru" lang="ru">RU</a><i aria-hidden="true"></i><a class="on" href="index.html" aria-current="true" hreflang="en">EN</a></div>
+    </div>
+  </header>
+
+  <main class="bento">
+    <section class="tile intro in d2">
+      <div class="meta"><img class="avatar" src="../assets/52333fa4426301.jpg" alt=""><span>Senior Product Designer<span class="br">, </span>5+ years<span class="yrs-long"> of experience</span></span></div>
+      <div>
+        <h1><span class="hello">Hi!</span> I’m Eleonora</h1>
+        <p class="lead">I design web and mobile apps and <span class="nw">back-office</span> tools for B2C and B2B. Right now I’m growing an investment platform within the PSB banking ecosystem and building <span class="nw">AI agents</span> into the <span class="nw">design process</span>.</p>
+        <div class="actions"><a class="btn btn-primary" href="#cases">View case studies</a></div>
+      </div>
+    </section>
+
+    <figure class="tile photo in d3"><img src="../assets/7a2c7b05daa2fa.jpg" alt="Eleonora"></figure>
+
+    <div class="facts">
+    <div class="tile side exp in d4">
+      <div><div class="label accent">A first in Russia</div><p class="state">My user flows laid the groundwork for the country’s first issuance of hybrid digital rights and its first cross-border digital financial asset deal settled in a stablecoin.</p></div>
+      <div class="pressline"><span>Featured in</span><a href="https://www.forbes.ru/novosti-kompaniy/514087-psb-na-platforme-tokeon-vypustil-pervye-v-rossii-cifrovye-prava-ot-vinodel-ni" target="_blank" rel="noopener">Forbes</a><a href="https://www.vedomosti.ru/investments/articles/2025/09/30/1142940-v-rossii-vpervie-tokenizirovali-inostrannoe-tsifrovoe-pravo" target="_blank" rel="noopener">Vedomosti</a></div>
+    </div>
+
+    <div class="tile side econ in d4">
+      <div><div class="label">Background</div><h3>I speak the language of business: numbers</h3></div>
+      <p>An economist by training, I worked in the financial sector at UniCredit Group before moving into design.</p>
+    </div>
+    </div>
+    <div class="pager" aria-hidden="true"><i class="on"></i><i></i></div>
+
+  </main>
+
+  <section class="cases" id="cases">
+    <div class="sec-head"><h2>Case studies</h2></div>
+
+    <a class="case" href="calendar.html" data-cursor="view" aria-label="Case study: Payment Calendar">
+      <div class="case-info">
+        <div>
+          <div class="case-meta"><span>Investment platform within the PSB banking ecosystem</span></div>
+          <h3>Payment Calendar</h3>
+          <p class="case-lead"><span class="d">Investors calculated payments by hand for each asset issue, while issuers tracked schedules in Excel. I brought every payment into one calendar with amounts based on each portfolio and separated incoming payments from obligations.</span><span class="m">Investors calculated payments by hand, and issuers tracked schedules in Excel. I brought everything into one calendar with portfolio-based amounts.</span></p>
+          <dl class="case-facts">
+            <div><dt>Platforms</dt><dd>App and web</dd></div>
+            <div><dt>Audience</dt><dd>B2C and B2B</dd></div>
+            <div><dt>Methods</dt><dd>Research, usability testing</dd></div>
+            <div><dt>Timeline</dt><dd>6 weeks</dd></div>
+          </dl>
+        </div>
+        <div class="case-foot">
+          <div class="results">
+            <p class="res-head">Launched · post-launch results</p>
+            <div class="metrics">
+              <div class="metric"><b>−53%</b><span><i class="d">share of payment-related support tickets over 3 months</i><i class="m">payment-related support tickets</i></span></div>
+              <div class="metric"><b>≥50%</b><span><i class="d">of active users opened the calendar</i><i class="m">of active users opened it</i></span></div>
+              <div class="metric"><b>66%</b><span><i class="d">found the calendar on the home screen with their first click</i><i class="m">found it with their first click</i></span></div>
+            </div>
+          </div>
+          <span class="btn btn-primary">View case study</span>
+        </div>
+      </div>
+      <div class="case-stage" data-proto="cal" aria-hidden="true">
+        <div class="device">
+          <div class="screen"><div class="canvas">
+            <div class="layer home">
+              <div class="scroll"><img src="../assets/e044714f544998.webp" alt=""><div class="press-hl"></div></div>
+              <img class="nav top0" src="../assets/da33f5b5bee95e.webp" alt="">
+            </div>
+            <div class="layer cal">
+              <img class="top0" src="../assets/57e41a69482e9f.webp" alt="">
+              <img class="pick" src="../assets/179c42be289f93.png" alt="">
+              <div class="cal-sel">
+                <div class="scroll"><img src="../assets/6c1c14d738e9e1.webp" alt=""></div>
+                <img class="top0" src="../assets/44047d89a1705f.webp" alt="">
+              </div>
+            </div>
+            <img class="fixed top0" src="../assets/7827c50f45f24b.webp" alt="">
+            <img class="fixed bot0" src="../assets/f9cdb8f3e7fee9.webp" alt="">
+            <i class="tap"></i>
+          </div></div>
+          <img class="bezel" src="../assets/2755b42a05fd38.webp" alt="">
+        </div>
+      </div>
+    </a>
+
+    <a class="case rev" href="orderbook.html" data-cursor="view" aria-label="Case study: Order Book Redesign">
+      <div class="case-info">
+        <div>
+          <div class="case-meta"><span>Investment platform within the PSB banking ecosystem</span></div>
+          <h3>Order Book Redesign</h3>
+          <p class="case-lead"><span class="d">Investors misread the direction of trades and made mistakes when responding to orders. I moved the order book to a market-based model and rebuilt the trading flow so that side, quantity and total are clear before confirmation.</span><span class="m">Investors misread the direction of trades. I moved the order book to a market-based model and made every trade clear before confirmation.</span></p>
+          <dl class="case-facts">
+            <div><dt>Platforms</dt><dd>App and web</dd></div>
+            <div><dt>Audience</dt><dd>Retail investors</dd></div>
+            <div><dt>Methods</dt><dd>Analytics, usability testing</dd></div>
+            <div><dt>Timeline</dt><dd>5 weeks</dd></div>
+          </dl>
+        </div>
+        <div class="case-foot">
+          <div class="results">
+            <p class="res-head">Partly launched · usability tests, 8 participants</p>
+            <div class="metrics">
+              <div class="metric"><b><s>5 →</s> 8</b><span>of 8 identified the best price once the indicator appeared</span></div>
+              <div class="metric"><b><s>3 →</s> 7</b><span>of 8 found the right row on the first try with highlighting</span></div>
+              <div class="metric"><b><s>4 →</s> 8</b><span>of 8 told their own orders apart once they were highlighted</span></div>
+            </div>
+            
+          </div>
+          <span class="btn btn-primary">View case study</span>
+        </div>
+      </div>
+      <div class="case-stage ob" data-proto="ob" aria-hidden="true">
+        <div class="device">
+          <div class="screen"><div class="canvas">
+            <div class="layer ob-book"><img class="top0" src="../assets/76cdc68034d8f0.webp" alt=""></div>
+            <div class="layer ob-form">
+              <img class="top0 f" data-f="buy0" src="../assets/f2ba60ea1c8867.webp" alt=""><img class="top0 f" data-f="buy1" src="../assets/2a4681aac26e62.webp" alt=""><img class="top0 f" data-f="buy2" src="../assets/c93c81f40a18a4.webp" alt="">
+              <img class="top0 f" data-f="newbuy" src="../assets/22215b415f5cae.webp" alt=""><img class="top0 f" data-f="ns0" src="../assets/cc3ddbf4267a3d.webp" alt=""><img class="top0 f" data-f="ns1" src="../assets/05c844176ddba3.webp" alt=""><img class="top0 f" data-f="ns2" src="../assets/70460003ece441.webp" alt=""><img class="top0 f" data-f="np0" src="../assets/2ba26de1a71f60.webp" alt=""><img class="top0 f" data-f="np4" src="../assets/d3076fc3dddbec.webp" alt=""><img class="top0 f" data-f="np41" src="../assets/c4318cd72ab156.webp" alt=""><img class="top0 f" data-f="np414" src="../assets/b321079707efae.webp" alt=""><img class="top0 f" data-f="np4140" src="../assets/ae5ef0420581cd.webp" alt=""><img class="top0 f" data-f="npd" src="../assets/24efed7269fdf8.webp" alt="">
+            </div>
+            <div class="kbt"><div class="kbt-c"><img data-k="f" src="../assets/2d54aaab3c7a47.webp" alt=""><img data-k="d" src="../assets/24efed7269fdf8.webp" alt=""></div><img class="kbt-k" src="../assets/33d59f915e5036.webp" alt=""></div>
+            <div class="layer ob-modal">
+              <img class="top0" src="../assets/0439da180b8de7.webp" alt=""><img class="dots" src="../assets/1b35e07262a748.png" alt=""><div class="ob-load"><i></i></div>
+              <div class="ob-succ"><img class="top0 main" src="../assets/e1dc482a4756f4.webp" alt=""><img class="top0 alt" src="../assets/a81b62f5b1f339.webp" alt=""><img class="chk" src="../assets/a92062877567b0.png" alt=""><img class="clk" src="../assets/833936160bb571.png" alt=""></div>
+            </div>
+            <img class="okb" src="../assets/be3a405b1adeb3.webp" alt="">
+            <div class="press"></div>
+            <i class="tap"></i>
+          </div></div>
+          <img class="bezel" src="../assets/2755b42a05fd38.webp" alt="">
+        </div>
+        <div class="web">
+          <div class="web-bar"><i></i><i></i><i></i></div>
+          <div class="web-view"><div class="wcanvas">
+            <img class="wf on" data-f="d0" src="../assets/66cd1f0b8987de.webp" alt=""><img class="wf" data-f="db0" src="../assets/97a58bb55f9b03.webp" alt=""><img class="wf" data-f="db1" src="../assets/931c9b12071a7d.webp" alt=""><img class="wf" data-f="db2" src="../assets/ddc9f0cea2284d.webp" alt="">
+            <img class="wf" data-f="nb" src="../assets/1c690e545e0e15.webp" alt=""><img class="wf" data-f="ns0" src="../assets/4043d9fe2d5105.webp" alt=""><img class="wf" data-f="ns1" src="../assets/582da55873a813.webp" alt=""><img class="wf" data-f="ns2" src="../assets/3e4f8df667d38b.webp" alt=""><img class="wf" data-f="np0" src="../assets/275268a371cecd.webp" alt=""><img class="wf" data-f="np4" src="../assets/ba45ac95b58188.webp" alt=""><img class="wf" data-f="np41" src="../assets/7963cc9f7adebd.webp" alt=""><img class="wf" data-f="np414" src="../assets/52d60b9930d719.webp" alt=""><img class="wf" data-f="np4140" src="../assets/4c2f1bcbeb0d76.webp" alt=""><img class="wf" data-f="np5" src="../assets/cd0f2752db1c2c.webp" alt=""><img class="wpush" src="../assets/ebc097f2245222.webp" alt="">
+                        <div class="wscrim"></div>
+            <div class="wdlg wpass"><img src="../assets/19082bf96801f9.webp" alt=""><img class="wdots" src="../assets/c029ac28700f20.png" alt=""><div class="wload"><i></i></div></div>
+            <div class="wdlg wsucc"><img src="../assets/4c532146ef5e86.webp" alt=""></div><div class="wdlg wplaced"><img src="../assets/c131213f5ba288.webp" alt=""></div>
+            <i class="wclick"></i>
+            <svg class="ptr" viewBox="0 0 24 24" width="28" height="28"><path d="M5 2.5v17.2l4.6-4.4 2.9 6.6 2.9-1.3-2.9-6.5h6.3z" fill="#1B1B1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="case" href="health.html" data-cursor="view" aria-label="Case study: Family Health">
+      <div class="case-info">
+        <div>
+          <div class="case-meta"><span>Digital health startup</span></div>
+          <h3>Family Health</h3>
+          <p class="case-lead"><span class="d">Open the app and within seconds you know whether you and your loved ones are okay. Wearable data, medications and lab results live in one place, in plain language. If readings fall outside the usual range, the app first checks in with the person, and only then lets the family know.</span><span class="m">Open the app and within seconds you know whether you and your loved ones are okay.</span></p>
+          <dl class="case-facts">
+            <div><dt>Platform</dt><dd>iOS app</dd></div>
+            <div><dt>Audience</dt><dd>B2C, US</dd></div>
+            <div><dt>Methods</dt><dd>Interviews, 5-second test, usability testing</dd></div>
+            <div><dt>Tools</dt><dd>Claude Code, Midjourney</dd></div>
+          </dl>
+        </div>
+        <div class="case-foot">
+          <div class="results">
+            <p class="res-head">Launch in progress</p>
+            <ol class="stages">
+              <li class="done"><i></i>Research</li>
+              <li class="done"><i></i>Product logic</li>
+              <li class="done"><i></i>MVP design</li>
+              <li class="now"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.61-3.89" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.4 1.6v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Launch</li>
+            </ol>
+          </div>
+          <span class="btn btn-primary">View case study</span>
+        </div>
+      </div>
+      <div class="case-stage hl" data-proto="hl" aria-hidden="true">
+        <div class="device">
+          <div class="screen"><div class="canvas">
+            <div class="layer h-home"><div class="scroll"><img src="../assets/a34ed3f16eb6ae.webp" alt=""></div><img class="top0 h-hdr" src="../assets/55c14386961007.webp" alt=""><img class="top0 h-cmp" src="../assets/10c3640628d401.webp" alt=""></div>
+            <div class="layer h-met"><div class="f on h-mday" data-f="day"><div class="scroll"><img src="../assets/940aa9898bb9e0.webp" alt=""></div><img class="top0 h-mstrip" src="../assets/461b3c5ff1fa0c.webp" alt=""><img class="h-mbtn" src="../assets/1aa59e8f86c36b.webp" alt=""></div><img class="top0 f" data-f="menu" src="../assets/26924df393133c.webp" alt=""><img class="top0 f" data-f="sleep" src="../assets/6398a24f47bbbf.webp" alt=""></div>
+            <img class="h-bar" src="../assets/d5980f9a77deba.webp" alt="">
+            <div class="layer h-hist"><div class="scroll"><img class="f on" data-f="b" src="../assets/43cc7b39553196.webp" alt=""><img class="f" data-f="a" src="../assets/d21841cf342f69.webp" alt=""><i class="h-new"></i></div><img class="top0 h-hdr" src="../assets/3f6af6cc9ba3bf.webp" alt=""><img class="top0 h-cmp" src="../assets/5c17011f3a3761.webp" alt=""><img class="h-hbar" src="../assets/0d2b4c10545c9b.webp" alt=""><img class="h-toast" src="../assets/6d5bb2569d969a.webp" alt=""></div>
+            <img class="h-scrim top0" src="../assets/6922e4134381a1.webp" alt="">
+            <div class="h-sheet"><img class="top0 f on" data-f="add" src="../assets/734251a0575821.webp" alt=""><img class="top0 f" data-f="menu" src="../assets/544aa22d5deb66.webp" alt=""><img class="top0 f" data-f="read" src="../assets/0a92da9a309a4c.webp" alt=""><img class="top0 f" data-f="chk" src="../assets/7b0037aed20559.webp" alt=""></div>
+            <div class="press"></div>
+            <i class="tap"></i>
+          </div></div>
+          <img class="bezel" src="../assets/2755b42a05fd38.webp" alt="">
+        </div>
+      </div>
+    </a>
+  </section>
+</div>
+
+
+<div class="cursor" aria-hidden="true"><span>View</span></div>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var E='cubic-bezier(.45,0,.2,1)';
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function fit(dev){var c=dev.querySelector('.canvas'),s=dev.querySelector('.screen');var w=s.getBoundingClientRect().width;if(!w)return;/* экран берется с запасом в 1px с каждой стороны: без этого при дробном масштабе у края остается светлая полоса */c.style.transform='translate(-1px,-1px) scale('+((w+2)/780)+')'}
+  function Proto(st){
+    var q=function(s){return st.querySelector(s)};
+    this.home=q('.home');this.hs=q('.home .scroll');this.hl=q('.press-hl');
+    this.nav=q('.home .nav');this.cal=q('.cal');this.sel=q('.cal-sel');this.cs=q('.cal-sel .scroll');this.pick=q('.pick');this.t=q('.tap');
+    this.run=false;this.id=0;
+  }
+  Proto.prototype.mv=function(el,tr,ms){el.style.transition=ms?('transform '+ms+'ms '+E+', filter '+ms+'ms '+E):'none';el.style.transform=tr};
+  Proto.prototype.tap=function(x,y){var t=this.t;t.style.left=x+'px';t.style.top=y+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')};
+  Proto.prototype.reset=function(){
+    this.mv(this.hs,'translateY(0)');this.mv(this.home,'none');this.home.style.filter='none';
+    this.mv(this.cal,'translateX(100%)');this.mv(this.cs,'translateY(0)');
+    this.sel.classList.remove('on');this.pick.classList.remove('on');this.nav.classList.remove('on');this.hl.classList.remove('on');
+  };
+  Proto.prototype.loop=async function(){
+    var id=++this.id,me=this,ok=function(){return me.run&&me.id===id};
+    while(ok()){
+      this.reset(); await wait(300); if(!ok())return;
+      // главная: скролл до календаря
+      this.mv(this.hs,'translateY(-560px)',1500); await wait(260); this.nav.classList.add('on'); await wait(1640); if(!ok())return;
+      // тап по карточке календаря
+      this.tap(390,917); this.hl.classList.add('on'); await wait(300); this.hl.classList.remove('on'); if(!ok())return;
+      this.mv(this.cal,'translateX(0)',500); this.mv(this.home,'translateX(-30%)',500); this.home.style.filter='brightness(.88)'; await wait(1300); if(!ok())return;
+      // выбор периода
+      this.tap(296,1021); this.pick.classList.add('on'); await wait(900); if(!ok())return;
+      this.tap(296,1117); await wait(80); this.sel.classList.add('on'); await wait(1300); if(!ok())return;
+      // выплаты по периоду: до конца и обратно
+      this.mv(this.cs,'translateY(-1174px)',2200); await wait(3200); if(!ok())return;
+      this.mv(this.cs,'translateY(0)',1600); await wait(2000); if(!ok())return;
+      // назад на главную
+      this.tap(55,157); await wait(220);
+      this.mv(this.cal,'translateX(100%)',480); this.mv(this.home,'none',480); this.home.style.filter='none'; await wait(1000); if(!ok())return;
+      this.mv(this.hs,'translateY(0)',1300); await wait(1080); this.nav.classList.remove('on'); await wait(720);
+    }
+  };
+  /* Подмена кадра без провала: новый кадр проявляется поверх старого, старый убирается после */
+  function swap(root,sel,name){
+    var all=root.querySelectorAll(sel),nw=null; all.forEach(function(i){if(i.dataset.f===name)nw=i});
+    if(!nw||nw.classList.contains('on'))return;
+    all.forEach(function(i){i.style.zIndex=(i===nw?2:1)}); nw.classList.add('on');
+    setTimeout(function(){all.forEach(function(i){if(i!==nw&&i.classList.contains('on')){i.style.transition='none';i.classList.remove('on');void i.offsetWidth;i.style.transition=''}})},200);
+  }
+  function only(root,sel,name){root.querySelectorAll(sel).forEach(function(i){i.style.transition='none';i.classList.toggle('on',i.dataset.f===name);i.style.zIndex='';void i.offsetWidth;i.style.transition=''})}
+  function press(pr,x,y,w,h,r){pr.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;border-radius:'+r+'px';pr.classList.add('on');setTimeout(function(){pr.classList.remove('on')},220)}
+
+  /* Стакан, телефон. Круг 1: отклик на заявку о продаже (покупка). Круг 2: новая заявка на продажу (2 актива в портфеле). */
+  function Ob(st){
+    var q=function(s){return st.querySelector('.device '+s)};
+    this.book=q('.ob-book');this.form=q('.ob-form');this.modal=q('.ob-modal');this.succ=q('.ob-succ');
+    this.dots=q('.dots');this.ld=q('.ob-load');this.chk=q('.chk');this.clk=q('.clk');this.pr=q('.press');this.t=q('.tap');
+    this.kbt=q('.kbt');this.kk=q('.kbt-k');this.okb=q('.okb');
+    this.run=false;this.id=0;this.sell=false;
+  }
+  Ob.prototype.mv=Proto.prototype.mv;Ob.prototype.tap=Proto.prototype.tap;
+  Ob.prototype.press=function(x,y,w,h,r){press(this.pr,x,y,w,h,r)};
+  Ob.prototype.reset=function(){
+    this.mv(this.book,'none');this.book.style.filter='none';this.mv(this.form,'translateX(100%)');this.mv(this.modal,'translateY(100%)');
+    this.dots.style.clipPath='inset(0 100% 0 0)';this.ld.classList.remove('on');this.kbt.classList.remove('on');this.mv(this.okb,'translateY(100%)');this.chk.classList.remove('on');this.clk.classList.remove('on');this.succ.classList.remove('on');
+  };
+  var KE='cubic-bezier(.2,.8,.2,1)';
+  Ob.prototype.kb=async function(open){
+    var img=this.kbt.querySelector('img[data-k="'+(open?'f':'d')+'"]');
+    this.kbt.querySelectorAll('.kbt-c img').forEach(function(i){i.classList.toggle('on',i===img)});
+    img.style.transition='none';img.style.transform=open?'none':'translateY(-120px)';
+    this.kk.style.transition='none';this.kk.style.transform=open?'translateY(667px)':'none';
+    this.kbt.classList.add('on'); if(!open) only(this.form,'.f','npd'); void img.offsetWidth;
+    img.style.transition=this.kk.style.transition='transform 420ms '+KE;
+    img.style.transform=open?'translateY(-120px)':'none'; this.kk.style.transform=open?'none':'translateY(667px)';
+    await wait(440); if(open) only(this.form,'.f','np0'); this.kbt.classList.remove('on');
+  };
+  Ob.prototype.show=function(){only(this.form,'.f','buy2');this.mv(this.form,'none')};
+  Ob.prototype.loop=async function(){
+    var id=++this.id,me=this,ok=function(){return me.run&&me.id===id};
+    this.reset(); await wait(250);
+    while(ok()){
+      var sell=this.sell; this.succ.classList.toggle('sell',sell);
+      if(!sell){
+        // отклик на лучшую заявку о продаже → форма покупки, количество кнопкой «+»
+        only(this.form,'.f','buy0'); this.tap(582,1026); this.press(48,986,684,80,16); await wait(300); if(!ok())return;
+        this.mv(this.form,'none',480); this.mv(this.book,'translateX(-30%)',480); this.book.style.filter='brightness(.9)'; await wait(1300); if(!ok())return;
+        this.tap(644,678); this.press(604,638,80,80,16); await wait(120); swap(this.form,'.f','buy1'); await wait(700); if(!ok())return;
+        this.tap(644,678); this.press(604,638,80,80,16); await wait(120); swap(this.form,'.f','buy2'); await wait(1300); if(!ok())return;
+        this.tap(390,1572); this.press(32,1524,716,96,24); await wait(280); if(!ok())return;
+      } else {
+        // «Разместить заявку» → новая заявка → «Продать» → количество «+» до доступных 2
+        only(this.form,'.f','newbuy'); this.tap(390,1571); this.press(32,1524,716,96,24); await wait(300); if(!ok())return;
+        this.mv(this.form,'none',480); this.mv(this.book,'translateX(-30%)',480); this.book.style.filter='brightness(.9)'; await wait(1300); if(!ok())return;
+        this.tap(568,282); await wait(120); swap(this.form,'.f','ns0'); await wait(1100); if(!ok())return;
+        this.tap(644,798); this.press(604,758,80,80,16); await wait(120); swap(this.form,'.f','ns1'); await wait(700); if(!ok())return;
+        this.tap(644,798); this.press(604,758,80,80,16); await wait(120); swap(this.form,'.f','ns2'); await wait(1100); if(!ok())return;
+        // своя цена: поле пустое, под ним чип «Лучшая цена». Тап → клавиатура → 4 140 → скрыть клавиатуру
+        this.tap(390,986); await wait(90); await this.kb(true); await wait(500); if(!ok())return;
+        this.tap(135,1270); await wait(100); swap(this.form,'.f','np4'); await wait(300);
+        this.tap(135,1166); await wait(100); swap(this.form,'.f','np41'); await wait(300);
+        this.tap(135,1270); await wait(100); swap(this.form,'.f','np414'); await wait(300);
+        this.tap(390,1484); await wait(100); swap(this.form,'.f','np4140'); await wait(800); if(!ok())return;
+        this.tap(694,1066); await wait(120); await this.kb(false); await wait(1200); if(!ok())return;
+        this.tap(390,1532); this.press(32,1484,716,96,24); await wait(280); if(!ok())return;
+      }
+      // подтверждение паролем: экран выезжает снизу
+      // поле пароля в фокусе сразу, клавиатура поднимается вслед за экраном
+      this.mv(this.modal,'none',520); await wait(160); this.mv(this.okb,'none',440); await wait(900); if(!ok())return;
+      var keys=[[350,1166],[662,1166],[624,1274],[196,1166],[546,1382],[156,1274],[272,1166],[508,1166]];
+      for(var i=1;i<=8;i++){this.tap(keys[i-1][0],keys[i-1][1]);this.dots.style.clipPath='inset(0 '+(100-i*11.5)+'% 0 0)';await wait(150)}
+      this.dots.style.clipPath='none'; await wait(500); if(!ok())return;
+      this.tap(390,574); this.press(64,526,652,96,24); await wait(200); this.ld.classList.add('on'); this.mv(this.okb,'translateY(100%)',380); await wait(1300); if(!ok())return;
+      this.succ.classList.add('on'); this.ld.classList.remove('on'); await wait(280); (sell?this.clk:this.chk).classList.add('on'); await wait(2400); if(!ok())return;
+      // закрыть: под шторкой уже снова стакан
+      this.mv(this.book,'none');this.book.style.filter='none';this.mv(this.form,'translateX(100%)');
+      this.tap(700,174); await wait(200);
+      this.mv(this.modal,'translateY(100%)',480); await wait(560);
+      this.succ.classList.remove('on');this.chk.classList.remove('on');this.clk.classList.remove('on');this.dots.style.clipPath='inset(0 100% 0 0)'; await wait(900);
+      this.sell=!sell;
+    }
+  };
+
+  /* Здоровье семьи: главная (большой заголовок сворачивается в компактный) → мама → пульс за сутки →
+     смена метрики меню сверху → назад → История: пролистать → «+» → документ → распознавание → Save →
+     список поднимается к новой записи → снова главная */
+  var DEC='cubic-bezier(.12,.75,.25,1)';
+  function Heal(st){
+    var q=function(s){return st.querySelector('.device '+s)};
+    this.home=q('.h-home');this.hs=q('.h-home .scroll');this.ms=q('.h-mday .scroll');this.hc=q('.h-home .h-cmp');this.met=q('.h-met');
+    this.hist=q('.h-hist');this.ts=q('.h-hist .scroll');this.tc=q('.h-hist .h-cmp');this.toast=q('.h-toast');this.nw=q('.h-new');
+    this.scrim=q('.h-scrim');this.sheet=q('.h-sheet');this.pr=q('.press');this.t=q('.tap');
+    this.run=false;this.id=0;
+  }
+  Heal.prototype.mv=Proto.prototype.mv;Heal.prototype.tap=Proto.prototype.tap;
+  Heal.prototype.press=function(x,y,w,h,r){press(this.pr,x,y,w,h,r)};
+  // скролл с инерцией; компактная шапка появляется, когда большой заголовок уходит под статус-бар
+  Heal.prototype.sc=function(el,hdr,y,ms,at){
+    el.style.transition=ms?('transform '+ms+'ms '+DEC):'none';el.style.transform='translateY('+(-y)+'px)';
+    var on=y>at; if(!ms){hdr.classList.toggle('on',on);return}
+    setTimeout(function(){hdr.classList.toggle('on',on)},on?ms*.18:ms*.35);
+  };
+  Heal.prototype.reset=function(){
+    this.sc(this.hs,this.hc,0,0,320);this.mv(this.home,'none');this.home.style.filter='none';this.mv(this.met,'translateX(100%)');only(this.met,'.f','day');this.mv(this.ms,'translateY(0)');
+    this.hist.classList.remove('on');this.sc(this.ts,this.tc,0,0,260);only(this.hist,'.f','b');this.nw.classList.remove('on');this.toast.classList.remove('on');this.scrim.classList.remove('on');
+    this.mv(this.sheet,'translateY(100%)');only(this.sheet,'.f','add');
+  };
+  Heal.prototype.show=function(){};
+  Heal.prototype.loop=async function(){
+    var id=++this.id,me=this,ok=function(){return me.run&&me.id===id};
+    while(ok()){
+      this.reset(); await wait(300); if(!ok())return;
+      // главная: два свайпа к близким
+      this.sc(this.hs,this.hc,420,900,320); await wait(1000); this.sc(this.hs,this.hc,860,1000,320); await wait(1400); if(!ok())return;
+      // пульс мамы → экран метрики за сутки (то же значение, что на карточке: 62 уд/мин ночью)
+      this.tap(140,987); this.press(33,760,714,267,40); await wait(260); if(!ok())return;
+      this.mv(this.met,'none',480); this.mv(this.home,'translateX(-30%)',480); this.home.style.filter='brightness(.92)'; await wait(1500); if(!ok())return;
+      // пролистать вниз: под графиком «All readings» и «How we calculate this», затем обратно
+      this.ms.style.transition='transform 1300ms '+DEC; this.ms.style.transform='translateY(-715px)'; await wait(2200); if(!ok())return;
+      this.ms.style.transition='transform 800ms '+DEC; this.ms.style.transform='translateY(0)'; await wait(1000); if(!ok())return;
+      // смена метрики: «All metrics» сверху → Sleep
+      this.tap(631,167); await wait(120); swap(this.met,'.f','menu'); await wait(1300); if(!ok())return;
+      this.tap(245,370); this.press(174,326,580,88,0); await wait(160); swap(this.met,'.f','sleep'); await wait(1900); if(!ok())return;
+      // назад
+      this.tap(75,171); await wait(180); this.mv(this.met,'translateX(100%)',460); this.mv(this.home,'none',460); this.home.style.filter='none'; await wait(1000); if(!ok())return;
+      // «История»: мгновенное переключение вкладки, пролистать ленту
+      this.tap(247,1567); await wait(100); this.hist.classList.add('on'); await wait(1100); if(!ok())return;
+      this.sc(this.ts,this.tc,420,900,260); await wait(1000); this.sc(this.ts,this.tc,780,1000,260); await wait(1500); if(!ok())return;
+      // «+» → шторка «Добавить» → документ
+      this.tap(686,1561); this.scrim.classList.add('on'); this.mv(this.sheet,'none',520); await wait(1900); if(!ok())return;
+      // отдельный тап по «Document» открывает меню выбора источника
+      this.tap(387,868); this.press(33,812,714,128,0); await wait(320); swap(this.sheet,'.f','menu'); await wait(1500); if(!ok())return;
+      this.tap(443,1198); this.press(254,1152,494,96,0); await wait(260); swap(this.sheet,'.f','read'); await wait(1800); if(!ok())return;
+      swap(this.sheet,'.f','chk'); await wait(2000); if(!ok())return;
+      // Save → шторка уходит, лента поднимается к новой записи
+      this.tap(663,444); await wait(220); only(this.hist,'.f','a');
+      this.mv(this.sheet,'translateY(100%)',480); this.scrim.classList.remove('on'); await wait(500);
+      this.toast.classList.add('on'); this.sc(this.ts,this.tc,0,900,260); await wait(800); await wait(1800); this.toast.classList.remove('on'); await wait(700); if(!ok())return;
+      // на главную: экран там, где оставили; повторный тап по вкладке поднимает наверх
+      this.tap(109,1567); await wait(100); this.hist.classList.remove('on'); await wait(900); if(!ok())return;
+      this.tap(109,1567); this.sc(this.hs,this.hc,0,900,320); await wait(1500);
+    }
+  };
+
+  /* Стакан, веб: окно браузера, курсор и «камера», которая подъезжает к месту действия */
+  function Web(st){
+    var q=function(s){return st.querySelector('.web '+s)};
+    this.view=q('.web-view');this.push=q('.wpush');this.cv=q('.wcanvas');this.scrim=q('.wscrim');this.pass=q('.wpass');this.succ=q('.wsucc');this.placed=q('.wplaced');
+    this.dots=q('.wdots');this.ld=q('.wload');this.ptr=q('.ptr');this.clk=q('.wclick');
+    this.run=false;this.id=0;this.sell=false;this.cam='over';this.px=1180;this.py=880;
+    var me=this; if('ResizeObserver' in window) new ResizeObserver(function(){me.camera(me.cam,0)}).observe(this.view);
+  }
+  /* Кадры камеры: прямоугольники интерфейса, которые вписываются в окно.
+     Общий план заполняет окно целиком (края экрана слегка подрезаются), без полей. */
+  var CAM={full:[0,0,1440,1024],over:[288,0,1416,800],panel:[648,168,1428,808],dlg:[360,232,1080,792]};
+  Web.prototype.camera=function(mode,ms){
+    this.cam=mode; var W=this.view.clientWidth,H=this.view.clientHeight; if(!W)return;
+    var b=CAM[mode], bw=b[2]-b[0], bh=b[3]-b[1], z, cx=(b[0]+b[2])/2, cy=(b[1]+b[3])/2;
+    if(mode==='full'){ z=Math.max(W/bw,H/bh); cx=Math.min(Math.max(cx,W/(2*z)),1440-W/(2*z)); cy=Math.min(Math.max(cy,H/(2*z)),1024-H/(2*z)); }
+    else { z=Math.min(W/bw,H/bh,1); if(mode==='over') cy=Math.min(H/(2*z),410); }
+    this.cv.style.transition=ms?('transform '+ms+'ms cubic-bezier(.45,0,.2,1)'):'none';
+    this.cv.style.transform='translate('+(W/2-cx*z)+'px,'+(H/2-cy*z)+'px) scale('+z+')';
+  };
+  Web.prototype.f=function(name){swap(this.cv,'.wf',name)};
+  Web.prototype.go=async function(x,y,ms){this.px=x;this.py=y;this.ptr.style.transitionDuration=(ms||750)+'ms';this.ptr.style.transform='translate('+(x-6)+'px,'+(y-3)+'px)';await wait((ms||750)+80)};
+  Web.prototype.click=async function(){var c=this.clk;c.style.left=this.px+'px';c.style.top=this.py+'px';c.classList.remove('go');void c.offsetWidth;c.classList.add('go');await wait(140)};
+  Web.prototype.reset=function(){this.push.style.opacity=0;this.ld.classList.remove('on');only(this.cv,'.wf','d0');this.scrim.classList.remove('on');this.pass.classList.remove('on');this.succ.classList.remove('on');this.placed.classList.remove('on');this.dots.style.clipPath='inset(0 100% 0 0)';this.camera('full',0);this.go(1180,880,10)};
+  Web.prototype.show=function(){only(this.cv,'.wf','db2');this.camera('over',0)};
+  Web.prototype.loop=async function(){
+    var id=++this.id,me=this,ok=function(){return me.run&&me.id===id};
+    this.reset(); await wait(200);
+    while(ok()){
+      var sell=this.sell;
+      // общий план всего продукта → наезд на стакан
+      await wait(sell?1100:500); if(!ok())return; this.camera('over',1100); await wait(1300); if(!ok())return;
+      if(!sell){
+        // клик по лучшей заявке о продаже → панель покупки → «+»
+        await this.go(860,441); if(!ok())return; await this.click(); this.f('db0'); this.camera('panel',900); await wait(1300); if(!ok())return;
+        await this.go(1348,352); if(!ok())return; await this.click(); this.f('db1'); await wait(500); await this.click(); this.f('db2'); await wait(1100); if(!ok())return;
+        await this.go(1228,654); if(!ok())return; await this.click();
+      } else {
+        // «Разместить заявку» → «Продать» → «+» до доступных 2
+        await this.go(1228,412); if(!ok())return; await this.click(); this.f('nb'); this.camera('panel',900); await wait(1300); if(!ok())return;
+        await this.go(1305,281); if(!ok())return; await this.click(); this.f('ns0'); await wait(1000); if(!ok())return;
+        await this.go(1348,352); if(!ok())return; await this.click(); this.f('ns1'); await wait(500); await this.click(); this.f('ns2'); await wait(900); if(!ok())return;
+        // своя цена: поле пустое, под ним чип «Лучшая цена». Клик в поле, набрать 4 140 — итоги пересчитываются сразу
+        await this.go(1180,450,600); if(!ok())return; await this.click(); this.f('np0'); await wait(600); if(!ok())return;
+        this.f('np4'); await wait(220); this.f('np41'); await wait(200); this.f('np414'); await wait(200); this.f('np4140'); await wait(350);
+        var pu=this.push; pu.style.transition='none'; pu.style.transform='none'; pu.style.opacity=1; void pu.offsetWidth; only(this.cv,'.wf','np5');
+        pu.style.transition='transform 380ms cubic-bezier(.2,.8,.2,1)'; pu.style.transform='translateY(137px)'; await wait(400);
+        pu.style.transition='opacity 180ms ease-out'; pu.style.opacity=0; await wait(900); if(!ok())return;
+        await this.go(1228,680); if(!ok())return; await this.click();
+      }
+      // подтверждение паролем
+      this.scrim.classList.add('on'); this.pass.classList.add('on'); this.camera('dlg',900); await wait(1000); if(!ok())return;
+      for(var i=1;i<=8;i++){this.dots.style.clipPath='inset(0 '+(100-i*11.5)+'% 0 0)';await wait(90)}
+      this.dots.style.clipPath='none'; await wait(300); if(!ok())return;
+      await this.go(720,586,600); if(!ok())return; await this.click(); this.ld.classList.add('on'); await wait(1300); if(!ok())return;
+      only(this.cv,'.wf','d0'); this.ld.classList.remove('on'); this.pass.classList.remove('on'); (sell?this.placed:this.succ).classList.add('on'); await wait(2600); if(!ok())return;
+      // закрыть
+      if(sell) await this.go(904,284,700); else await this.go(904,306,700); if(!ok())return; await this.click();
+      this.succ.classList.remove('on'); this.placed.classList.remove('on'); this.scrim.classList.remove('on'); this.camera('full',1000); await wait(400);
+      this.dots.style.clipPath='inset(0 100% 0 0)'; await wait(900);
+      this.sell=!sell;
+    }
+  };
+
+  document.querySelectorAll('.case-stage').forEach(function(st){
+    var dev=st.querySelector('.device'); fit(dev);
+    if('ResizeObserver' in window) new ResizeObserver(function(){fit(dev)}).observe(dev);
+    var ob=st.dataset.proto==='ob', mq=window.matchMedia('(min-width:681px)');
+    var hl=st.dataset.proto==='hl', p=ob?(mq.matches?new Web(st):new Ob(st)):(hl?new Heal(st):new Proto(st));
+    if(ob) mq.addEventListener('change',function(){var was=p.run;p.run=false;p.id++;p=mq.matches?new Web(st):new Ob(st);p.reset();if(was){p.run=true;p.loop()}});
+    if(reduce){st.classList.add('seen'); if(ob||hl){p.show()} else {p.mv(p.cal,'none');p.sel.classList.add('on')} return;}
+    /* Пока сцена не в кадре, прототип стоит на первом кадре. Анимация стартует с начала,
+       когда сцена видна почти целиком, и сбрасывается, когда уходит из виду. */
+    var imgs=[].slice.call(st.querySelectorAll('img'));
+    var ready=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):0}));
+    var tok=0; p.reset();
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.intersectionRatio>0) st.classList.add('seen');
+      var vis=e.intersectionRect.height, full=e.intersectionRatio>=.6||vis>=window.innerHeight*.6;
+      if(full&&!p.run){p.run=true;var my=++tok;ready.then(function(){if(p.run&&tok===my)p.loop()})}
+      else if(!full&&p.run&&(e.intersectionRatio<.35&&vis<window.innerHeight*.35)){p.run=false;p.id++;tok++;p.reset()}
+    })},{threshold:[0,.1,.2,.35,.5,.6,.75,.9,1]}).observe(st);
+  });
+
+  // Плитки первого экрана на мобилке: индикатор и перетаскивание мышью
+  (function(){
+    var f=document.querySelector('.facts'), dots=document.querySelectorAll('.pager i'); if(!f||!dots.length) return;
+    f.addEventListener('scroll',function(){var i=Math.round(f.scrollLeft/Math.max(1,f.scrollWidth-f.clientWidth)*(dots.length-1));dots.forEach(function(d,k){d.classList.toggle('on',k===i)})},{passive:true});
+    var down=false,x0=0,s0=0,moved=false;
+    f.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=f.scrollLeft;f.classList.add('drag')});
+    window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-x0;if(Math.abs(dx)>3)moved=true;f.scrollLeft=s0-dx});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;f.classList.remove('drag');
+      var w=f.firstElementChild.getBoundingClientRect().width+12,i=Math.round(f.scrollLeft/w);f.scrollTo({left:i*w,behavior:'smooth'})});
+    f.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  })();
+
+  // курсор
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  document.documentElement.classList.add('has-cursor');
+  var c=document.querySelector('.cursor'),x=-100,y=-100,cx=x,cy=y;
+  window.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;c.classList.add('on')});
+  document.addEventListener('mouseleave',function(){c.classList.remove('on')});
+  (function f(){var k=reduce?1:.22;cx+=(x-cx)*k;cy+=(y-cy)*k;c.style.transform='translate3d('+cx+'px,'+cy+'px,0)';requestAnimationFrame(f)})();
+  document.addEventListener('mouseover',function(e){
+    var v=e.target.closest('[data-cursor="view"]'),l=!v&&e.target.closest('a,button');
+    c.classList.toggle('view',!!v);c.classList.toggle('link',!!l);
+  });
+})();
+</script>
+</body>
+</html>
