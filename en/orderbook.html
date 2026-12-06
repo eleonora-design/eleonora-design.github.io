@@ -832,7 +832,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <p class="kicker">Tokeon, an investment platform within the PSB banking ecosystem</p>
     <h1>Order Book</h1>
     <div class="cover-meta">
-      <p class="lead">Investors misread the direction of trades and made mistakes when responding to orders. I moved the order book to a <x-nw>market-based</x-nw> model and rebuilt the trading flow so that side, quantity and total are clear before confirmation.</p>
+      <p class="lead">Investors couldn’t tell whether they were buying or selling. I identified the risks of an <x-nw>already-approved</x-nw> <x-nw>auto-matching</x-nw> plan and initiated a review. The order book that shipped follows a market model, so side, quantity and total are clear before confirmation.</p>
       <div class="meta-r">
         <dl class="facts">
           <div><dt>Year</dt><dd>2025</dd></div>
@@ -883,7 +883,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 
   <div class="readrow">
     <div class="mode" data-m="short" role="group" aria-label="Case version"><span class="thumb" aria-hidden="true"></span>
-      <button type="button" data-mode="short" aria-pressed="true">Brief<small data-time="short"></small></button>
+      <button type="button" data-mode="short" aria-pressed="true">Summary<small data-time="short"></small></button>
       <button type="button" data-mode="long" aria-pressed="false">Full<small data-time="long"></small></button>
     </div>
   </div>
@@ -905,7 +905,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         </div>
       </div>
       <div class="blk">
-        <h3>Usability test results for the concepts</h3>
+        <h3>Concept test results</h3>
         <div class="metrics">
           <div class="metric"><b><s>5 →</s> 8</b><p>of 8 identified the best price<br>once the indicator appeared</p></div>
           <div class="metric"><b><s>3 →</s> 7</b><p>of 8 found the right row on the first<br>try with highlighting</p></div>
@@ -947,7 +947,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <div class="sec-side"><div class="stick"><h2>The problem</h2></div></div>
     <div class="sec-body">
       <p class="lead-l">Users struggled to understand the direction of a trade</p>
-      <div class="prose"><p>Users struggled to understand the direction of a trade when responding to orders, canceled some actions shortly afterward, and contacted support for clarification.</p></div>
+      <div class="prose"><p>Users struggled to understand the direction of a trade when accepting orders, canceled some actions shortly afterward, and contacted support for clarification.</p></div>
       <div class="blk">
         <h3>Business context</h3>
         <div class="prose"><p>Secondary trading is a core part of the investment experience: beyond participating in primary offerings and holding assets to maturity, investors need to manage positions after purchase. The usability of the order book therefore directly affects trading workflows and the <x-nw>secondary-market</x-nw> experience.</p></div>
@@ -982,13 +982,13 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <h3>User complaints and support insights</h3>
         <div class="prose"><p>After the initial release, users complained about the <x-nw>order-book</x-nw> logic, including strongly negative reactions and discussion in specialist DFA communities. In a relatively small, emerging market, this posed both a usability problem and a reputational risk.</p></div>
         <div class="grid2 car">
-          <div class="card"><h4>Confusion when responding to orders</h4><p>Users reported confusion and mistakes when responding to orders: clicking a column did not clearly communicate which side of the trade they were taking.</p></div>
+          <div class="card"><h4>Confusion when accepting orders</h4><p>Users reported confusion and mistakes when accepting orders: clicking a column did not clearly communicate which side of the trade they were taking.</p></div>
           <div class="card"><h4>A “crossed” price ladder</h4><p>Buy and sell orders could appear at the same price instead of being matched. This was not a layout bug: without automatic matching, the order book can become crossed.</p></div>
         </div>
       </div>
       <div class="blk">
         <h3>How the original order book worked</h3>
-        <div class="prose"><p>The original book was framed around the user’s action: responding to a sell order appeared as a sell action, while responding to a buy order appeared as a buy action.</p></div>
+        <div class="prose"><p>The original book was framed around the user’s action: accepting a sell order appeared as a sell action, while accepting a buy order appeared as a buy action.</p></div>
         <figure class="media cmp" style="--ar:52.00%"><img class="zoom" srcset="../assets/abd567e69cd5c4.webp 420w, ../assets/b077f9b8f7820d.webp 580w, ../assets/16762c5d45d70a.webp 820w, ../assets/8e264e3541d90a.webp 1150w, ../assets/974ce7f281628d.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Tapping the “Sell” column creates a sell order"></figure>
         <p class="cap">MVP on the old UI kit</p>
       </div>
@@ -1114,9 +1114,9 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <figure class="media cmp" style="--ar:59.65%"><img class="zoom" srcset="../assets/6871630bc6b113.webp 420w, ../assets/de34242a415f51.webp 580w, ../assets/f932646a53106f.webp 820w, ../assets/0e59b7114f67a4.webp 1150w, ../assets/f69255cf17178c.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="First visit after the update and order book onboarding"></figure>
       </div>
       <div class="blk">
-        <h3>Responding to an order</h3>
-        <div class="prose"><p>I adapted the <x-nw>order-acceptance</x-nw> screen to the new model. Responding to a buy order means selling the asset; responding to a sell order means buying it.</p></div>
-        <figure class="media cmp" style="--ar:50.55%"><img class="zoom" srcset="../assets/7a487ed4f8f6da.webp 420w, ../assets/f120c6c4a467b7.webp 580w, ../assets/2d93bd4fc9df8e.webp 820w, ../assets/847dc8fa0dd808.webp 1150w, ../assets/410b24dbb0ed22.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Responding to an order: buying and selling"></figure>
+        <h3>Accepting an order</h3>
+        <div class="prose"><p>I adapted the <x-nw>order-acceptance</x-nw> screen to the new model. Accepting a buy order means selling the asset; accepting a sell order means buying it.</p></div>
+        <figure class="media cmp" style="--ar:50.55%"><img class="zoom" srcset="../assets/7a487ed4f8f6da.webp 420w, ../assets/f120c6c4a467b7.webp 580w, ../assets/2d93bd4fc9df8e.webp 820w, ../assets/847dc8fa0dd808.webp 1150w, ../assets/410b24dbb0ed22.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Accepting an order: buying and selling"></figure>
         <div class="prose"><p>The “Available: N” helper shows the available transaction quantity. Selling is limited by holdings in the wallet; buying takes the selected order’s volume and available funds into account. After adding funds, the user returns to the acceptance form.</p></div>
         <figure class="media cmp" style="--ar:50.15%"><img class="zoom" srcset="../assets/a92863cbf6de0e.webp 420w, ../assets/2d99844870bfb6.webp 580w, ../assets/387f2ae436b4a8.webp 820w, ../assets/85eabb5c903d0c.webp 1150w, ../assets/250adbc5f5c00f.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Available quantity limits when selling and buying"></figure>
       </div>
@@ -1179,7 +1179,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   <footer><span>Eleonora · Senior Product Designer</span><nav class="fl" aria-label="Footer"><a href="index.html#cases">All case studies</a><a href="index.html#about">About</a><a href="https://t.me/ms_eleon" target="_blank" rel="noopener">Telegram</a></nav></footer>
 </div>
 
-<nav class="fnav on" aria-label="Case sections"><div class="fnav-list"><div class="mode sm" data-m="short" role="group" aria-label="Case version"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="short" aria-pressed="true">Brief<small data-time="short"></small></button><button type="button" data-mode="long" aria-pressed="false">Full<small data-time="long"></small></button></div><div data-toc></div></div><button class="fnav-btn" type="button" aria-expanded="false"><svg class="fnav-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,.16)"/><circle class="rp" cx="10" cy="10" r="8" stroke="#C9C4F5" stroke-linecap="round" transform="rotate(-90 10 10)" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="cur">Sections</span><span class="cnt"></span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span></button></nav>
+<nav class="fnav on" aria-label="Case sections"><div class="fnav-list"><div class="mode sm" data-m="short" role="group" aria-label="Case version"><span class="thumb" aria-hidden="true"></span><button type="button" data-mode="short" aria-pressed="true">Summary<small data-time="short"></small></button><button type="button" data-mode="long" aria-pressed="false">Full<small data-time="long"></small></button></div><div data-toc></div></div><button class="fnav-btn" type="button" aria-expanded="false"><svg class="fnav-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="rgba(255,255,255,.16)"/><circle class="rp" cx="10" cy="10" r="8" stroke="#C9C4F5" stroke-linecap="round" transform="rotate(-90 10 10)" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span class="cur">Sections</span><span class="cnt"></span><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></span></button></nav>
 
 <button class="totop" type="button"><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="roll" aria-hidden="true"><span>Back to top</span><span>Back to top</span></span><span class="sr">Back to top</span></button>
 <div class="cursor" aria-hidden="true"><span>Zoom in</span></div>
