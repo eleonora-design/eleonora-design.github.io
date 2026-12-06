@@ -18,9 +18,9 @@
   .card,.vs,.mlist,.stat,.method,.story,.opt,.hyp,.obs,.rbtn,.nda,.ix,.metrics,.scene,.shot,.stack,.media:not(.cmp),.totop,.fig img,.concept,details.more,.next,.xbtn,.cover-media .case-stage{corner-shape:superellipse(1.5)}
 }
 :root{--r-card:20px;--r-sm:16px;
-  --bg:#0A0A0B; --tile:#151516; --tile-2:#1E1E20; --line:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.14);
-  --text:#F5F5F5; --body:#A3A3A8; --muted:#85858B;
-  --primary:#F5F5F5; --on-primary:#0A0A0B;
+  --bg:#000000; --tile:#141414; --tile-2:#1D1D1D; --line:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.14);
+  --text:#F5F5F5; --body:#A3A3A3; --muted:#888888;
+  --primary:#F5F5F5; --on-primary:#000000;
   --case:#D3E9F8; --case-ink:#AED6F5; --ink:#0F2A40; --ink-2:#3D5A73;
   --sans:'Onest','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --page-x:clamp(16px,3vw,40px); --gap:16px;
@@ -76,7 +76,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;height:
 .mode button{position:relative;z-index:1;flex:none;display:flex;align-items:baseline;justify-content:center;gap:8px;height:48px;line-height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:500;color:var(--body);white-space:nowrap;transition:color .25s}
 .mode button small{font-size:14px;font-weight:400;color:var(--muted);transition:color .25s}
 .mode button[aria-pressed="true"]{color:var(--on-primary)}
-.mode button[aria-pressed="true"] small{color:rgba(10,10,11,.55)}
+.mode button[aria-pressed="true"] small{color:rgba(0,0,0,.55)}
 /* Ползунок по ширине активной кнопки: поля у текста одинаковые с обеих сторон */
 .mode .thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--primary);transition:transform .35s cubic-bezier(.3,.9,.3,1),width .35s cubic-bezier(.3,.9,.3,1)}
 .mode.sm{display:flex;width:100%;margin-bottom:8px;background:rgba(255,255,255,.05);border-color:transparent}
@@ -89,13 +89,13 @@ header.top{display:flex;justify-content:space-between;align-items:center;height:
 .fnav.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 /* Навигация и «Наверх» уходят вниз одинаково, пока листаешь вниз, и возвращаются при прокрутке вверх */
 body.bars-away .fnav.on{opacity:0;transform:translate(-50%,calc(100% + 40px));pointer-events:none}
-.fnav-btn{display:flex;align-items:center;gap:14px;height:52px;padding:0 10px 0 22px;border-radius:999px;background:rgba(32,32,35,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:15px;font-weight:500;white-space:nowrap}
+.fnav-btn{display:flex;align-items:center;gap:14px;height:52px;padding:0 10px 0 22px;border-radius:999px;background:rgba(30,30,30,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:15px;font-weight:500;white-space:nowrap}
 .fnav-btn .cnt{font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
 .fnav-btn .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:transform .3s}
 .fnav.open .fnav-btn .ic{transform:rotate(180deg)}
 .fnav-ring{width:18px;height:18px;flex:none}
 .fnav-ring circle{fill:none;stroke-width:2.5}
-.fnav-list{position:absolute;left:50%;bottom:64px;transform:translate(-50%,8px);width:320px;max-height:min(64vh,520px);overflow:hidden;display:flex;flex-direction:column;padding:8px;border-radius:20px;background:rgba(32,32,35,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.fnav-list{position:absolute;left:50%;bottom:64px;transform:translate(-50%,8px);width:320px;max-height:min(64vh,520px);overflow:hidden;display:flex;flex-direction:column;padding:8px;border-radius:20px;background:rgba(30,30,30,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .fnav.open .fnav-list{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .fnav-list [data-toc]{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 .fnav-list [data-toc]::-webkit-scrollbar{display:none}
@@ -282,7 +282,7 @@ details.more[open] summary svg{transform:rotate(180deg)}
 .story .who{font-size:15px;color:var(--muted)}
 
 .opt{background:var(--tile);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:12px}
-.opt .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:#3A3A41;color:#D9D9DF}
+.opt .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:#3A3A3A;color:#D9D9DF}
 .opt.yes{border-color:rgba(174,214,245,.45);background:linear-gradient(180deg,rgba(174,214,245,.08),rgba(174,214,245,0) 60%),var(--tile)}
 .opt.yes .ic{background:var(--case);color:#0F2A40}
 .opt h4{font-size:18px}
@@ -292,7 +292,7 @@ details.more[open] summary svg{transform:rotate(180deg)}
 /* Свитчеры: только переключатели, в одну строку */
 .sws{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 /* Оба состояния 51×31, как в iOS. Выключенный трек светлее, чтобы его край читался так же четко, как у включенного */
-.tg{width:51px;height:31px;border-radius:999px;background:#4A4A50;position:relative;flex:none}
+.tg{width:51px;height:31px;border-radius:999px;background:#4A4A4A;position:relative;flex:none}
 .tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#FFF;box-shadow:0 2px 4px rgba(0,0,0,.25)}
 .tg.on{background:#FF6A2B}.tg.on::after{left:22px}
 
@@ -303,7 +303,7 @@ details.more[open] summary svg{transform:rotate(180deg)}
 .hyp-top .lbl{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
 .st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
 .st.ok{background:var(--case);color:#0F2A40}
-.st.bad{background:#3A3A41;color:#D9D9DF}
+.st.bad{background:#3A3A3A;color:#D9D9DF}
 .hyp p{font-size:17px;line-height:1.55;color:var(--body)}
 .dots{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
 .dots .d{display:flex;gap:6px}
@@ -350,18 +350,18 @@ details.more[open] summary svg{transform:rotate(180deg)}
 .idea .ui{height:220px;margin:0;border-radius:0;background:var(--case);display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
 .idea .ui::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(237,246,253,.8),transparent 75%)}
 .idea .tx{padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px}
-.mui{position:relative;width:100%;max-width:300px;background:#FFF;border-radius:16px;box-shadow:0 1px 2px rgba(15,42,64,.06),0 12px 28px -8px rgba(15,42,64,.22);color:#1B1B1F;font-size:13px;line-height:1.35}
+.mui{position:relative;width:100%;max-width:300px;background:#FFF;border-radius:16px;box-shadow:0 1px 2px rgba(15,42,64,.06),0 12px 28px -8px rgba(15,42,64,.22);color:#1A1A1A;font-size:13px;line-height:1.35}
 .mui.push{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.92)}
 .mui .app{width:36px;height:36px;border-radius:8px;background:#FF6724;display:grid;place-items:center;color:#FFF;font-weight:700;font-size:16px}
-.mui .hd{display:flex;justify-content:space-between;color:#6E6E76;font-size:12px}
-.mui .hd b{color:#1B1B1F;font-weight:600;font-size:13px}
+.mui .hd{display:flex;justify-content:space-between;color:#707070;font-size:12px}
+.mui .hd b{color:#1A1A1A;font-weight:600;font-size:13px}
 .mui.list{padding:6px 14px}
 .mui .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #EFEFF2}
 .mui .r:last-child{border-bottom:0}
-.mui .r span{color:#6E6E76;font-size:12px;display:block}
+.mui .r span{color:#707070;font-size:12px;display:block}
 .mui .r b{font-weight:500}
-.mui p,.mui b{color:#1B1B1F}.mui p{font-size:13px;line-height:1.4}
-.mui .r span,.mui .tot span{color:#6E6E76}
+.mui p,.mui b{color:#1A1A1A}.mui p{font-size:13px;line-height:1.4}
+.mui .r span,.mui .tot span{color:#707070}
 .chip{font-style:normal;font-size:11.5px;font-weight:500;padding:4px 8px;border-radius:999px;white-space:nowrap}
 .chip.ok{background:#E3F5E8;color:#1F7A3A}.chip.wait{background:#FFF1E0;color:#B25A00}.chip.no{background:#FDE7E7;color:#B42318}
 .mui .tot{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0 7px}
@@ -404,7 +404,7 @@ main.reveal .L{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 footer{display:flex;justify-content:space-between;align-items:center;padding:48px 0 64px;font-size:14px;color:var(--muted)}
 
 /* Наверх: такая же стеклянная капсула, как навигация, на одной с ней линии. Без стрелки: при наведении слово уезжает вверх */
-.totop{position:fixed;right:var(--page-x);bottom:24px;z-index:55;height:52px;padding:0 22px;border-radius:999px;background:rgba(32,32,35,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);color:var(--text);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(calc(100% + 40px));pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
+.totop{position:fixed;right:var(--page-x);bottom:24px;z-index:55;height:52px;padding:0 22px;border-radius:999px;background:rgba(30,30,30,.86);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.45);color:var(--text);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(calc(100% + 40px));pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
 .totop .arr{display:none}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
@@ -420,12 +420,12 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:48p
 .cursor.on{opacity:1}
 .cursor.link{width:44px;height:44px;margin:-22px 0 0 -22px}
 /* На светлых макетах круг темный, иначе он сливается с фоном картинки */
-.cursor.view{width:112px;height:112px;margin:-56px 0 0 -56px;mix-blend-mode:normal;background:rgba(10,10,11,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cursor.view{width:112px;height:112px;margin:-56px 0 0 -56px;mix-blend-mode:normal;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .cursor span{font-size:14px;font-weight:600;color:var(--text);opacity:0;transition:opacity .2s;white-space:nowrap}
 .cursor.view span{opacity:1}
 @media (hover:hover) and (pointer:fine){ html.has-cursor,html.has-cursor *{cursor:none!important} }
 @media (hover:none),(pointer:coarse){.cursor{display:none}}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,10,.94);display:none;overflow:hidden;cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:none;overflow:hidden;cursor:zoom-in}
 .lb.on{display:block}
 .lb img{position:absolute;left:50%;top:50%;max-width:none;corner-shape:superellipse(1.5);transform-origin:0 0;user-select:none;-webkit-user-drag:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .lb.lilac img{background:#D3E9F8;padding:56px;box-sizing:content-box}
@@ -781,11 +781,11 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 /* Подробная версия: без круглой стрелки, чтобы не путать с переходом к следующему кейсу. Время рядом с заголовком */
 .xbtn b small{display:inline;margin-left:12px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--muted)}
 .xbtn .go{height:40px;padding:0 18px;border-radius:999px;background:var(--tile-2);border:1px solid var(--line-strong);color:var(--text);font-size:15px;font-weight:500;transition:background .25s,border-color .25s}
-.xbtn:hover .go{background:#2A2A2D;border-color:rgba(255,255,255,.3)}
+.xbtn:hover .go{background:#2A2A2A;border-color:rgba(255,255,255,.3)}
 
 /* ---------- Мобильная доводка ---------- */
 /* Касание на телефоне не залипает в hover: стрелки не дергаются при прокрутке */
-@media (hover:none){.next:hover .arr,.back:hover svg,.totop:hover .roll span{transform:none}.next:hover{border-color:var(--line)}.totop:hover{background:rgba(32,32,35,.86);color:var(--text);border-color:var(--line-strong)}}
+@media (hover:none){.next:hover .arr,.back:hover svg,.totop:hover .roll span{transform:none}.next:hover{border-color:var(--line)}.totop:hover{background:rgba(30,30,30,.86);color:var(--text);border-color:var(--line-strong)}}
 .totop svg :is(path){vector-effect:non-scaling-stroke;stroke-width:1.75px}
 /* Макет роли: высота задается и в Safari без aspect-ratio */
 .stack img{top:0;left:0;right:0;bottom:0}
