@@ -876,7 +876,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
           <div><dt>Timeline</dt><dd>≈5 weeks</dd></div>
           <div><dt>Status</dt><dd>Partly launched</dd></div>
         </dl>
-        <p class="nda"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>To comply with the company’s NDA and confidentiality requirements, some information has been withheld and selected metrics are presented in relative terms.</span></p>
+        <p class="nda"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>Some data is hidden under NDA or shown in relative terms.</span></p>
       </div>
     </div>
   </section>
@@ -958,8 +958,8 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   <section class="sec L" id="about">
     <div class="sec-side"><div class="stick"><h2>Project overview</h2></div></div>
     <div class="sec-body">
-      <div class="blk"><h3>Product</h3><div class="prose wide"><p>Tokeon is a PSB Group platform for issuing digital financial assets (DFAs), enabling businesses to raise funds directly from investors through smart contracts. Russia’s DFA market is still evolving, with few established UX conventions. Familiar <x-nw>stock-market</x-nw> interaction patterns do not always transfer directly, so designing the experience requires <x-nw>domain-specific</x-nw> decisions.</p></div></div>
-      <div class="blk"><h3>Users</h3><div class="prose"><p>Investors buying and selling digital assets on the secondary market through the order book. This case focuses on their trading flows. Most investors use the mobile version of the platform.</p></div></div>
+      <div class="blk"><h3>Product</h3><div class="prose wide"><p>Tokeon is a PSB Group platform for issuing digital financial assets (DFAs), enabling businesses to raise funds directly from investors through smart contracts. Russia’s DFA market is young, and <x-nw>stock-market</x-nw> patterns don’t always work here, so they can’t simply be copied.</p></div></div>
+      <div class="blk"><h3>Users</h3><div class="prose"><p>Investors who buy and sell digital assets through the order book on the secondary market. Most of them use mobile.</p></div></div>
       <div class="blk"><h3>My role</h3><div class="prose"><p>I owned the <x-nw>order-book</x-nw> user flows from discovery through release.</p></div></div>
       <div class="split">
         <div class="blk"><h3>Team</h3><div class="chips"><span>Product Designer (me)</span><span>Product Owner</span><span>Project Manager</span><span>Engineering</span><span>Business analysts</span><span>Stakeholders</span></div></div>
@@ -983,10 +983,10 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <div class="sec-side"><div class="stick"><h2>The problem</h2></div></div>
     <div class="sec-body">
       <p class="lead-l">Users struggled to understand the direction of a trade</p>
-      <div class="prose"><p>Users struggled to understand the direction of a trade when accepting orders, canceled some actions shortly afterward, and contacted support for clarification.</p></div>
+      <div class="prose"><p>When responding to an order, users couldn’t tell whether they were buying or selling, canceled actions, and contacted support.</p></div>
       <div class="blk">
         <h3>Business context</h3>
-        <div class="prose"><p>Secondary trading is a core part of the investment experience: beyond participating in primary offerings and holding assets to maturity, investors need to manage positions after purchase. The usability of the order book therefore directly affects trading workflows and the <x-nw>secondary-market</x-nw> experience.</p></div>
+        <div class="prose"><p>The secondary market lets investors manage positions after purchase instead of just holding to maturity. So the order book directly shapes trading and the growth of the market.</p></div>
       </div>
     </div>
   </section>
@@ -997,7 +997,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <div class="sec-body">
       <div class="blk">
         <h3>Hypothesis: automatic order matching</h3>
-        <div class="prose"><p><x-nw>Auto-matching</x-nw> was expected to speed up transactions and eliminate crossed orders, but it did not address users’ confusion about trade direction. The team approved the hypothesis during refinement. I identified risks specific to a <x-nw>low-liquidity</x-nw> market and initiated a review of the decision.</p></div>
+        <div class="prose"><p><x-nw>Auto-matching</x-nw> sped up trades and removed crossed orders, but did not solve the core problem: confusion about trade direction. The team approved the hypothesis during refinement; I identified the risks for a <x-nw>low-liquidity</x-nw> market and initiated a review.</p></div>
         <figure class="media cmp" style="--ar:31.93%"><img class="zoom" srcset="../assets/108b8e12203a0a.webp 420w, ../assets/45e27bc6ff8f47.webp 580w, ../assets/35d9bbcef2b8d9.webp 820w, ../assets/c301ddc382fe62.webp 1150w, ../assets/59c2f5cc37bdca.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="A price error executes instantly: selling 10 DFAs at ₽415 instead of ₽4,150"></figure>
         <div class="prose"><p>The market had low liquidity, wide <x-nw>bid-ask</x-nw> spreads, few <x-nw>opposite-side</x-nw> orders, and substantial gaps between price levels. With <x-nw>auto-execution</x-nw>, an order could execute immediately without a separate confirmation step.</p></div>
         <details class="more">
@@ -1047,7 +1047,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Diagnostic metrics</h3>
-        <div class="prose"><p>We used product analytics and support tickets to diagnose the problem. The table outlines baseline metrics and observations; exact values, reporting periods, and sample sizes are withheld under the NDA.</p></div>
+        <div class="prose"><p>We diagnosed the problem using analytics and support tickets. Exact values, periods, and sample sizes are hidden under NDA.</p></div>
         <table class="tbl t-met">
           <thead><tr><th>Metric</th><th>Definition</th><th>Baseline signal</th><th>Interpretation</th></tr></thead>
           <tbody>
@@ -1066,7 +1066,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <div class="sec-body">
       <div class="grid3 limits car">
         <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 12h16M4 18h6"/></svg></span><h4>Low <x-nw>secondary-market</x-nw> liquidity</h4><p>We assessed <x-nw>order-book</x-nw> depth, queued orders, and <x-nw>bid-ask</x-nw> spreads. On all three measures, the market was considerably thinner than the established exchanges on which the initial <x-nw>auto-matching</x-nw> hypothesis was based.</p></div>
-        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2.5 10 12 3.5 21.5 10z"/></svg></span><h4>Regulatory classification</h4><p>The company operates an information system rather than a DFA exchange. Transactions require explicit acceptance of an offer instead of <x-nw>exchange-style</x-nw> automatic matching, limiting the feasible solution space.</p></div>
+        <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2.5 10 12 3.5 21.5 10z"/></svg></span><h4>Regulatory classification</h4><p>A trade can only happen by accepting an offer, so <x-nw>auto-execution</x-nw> is ruled out.</p></div>
         <div class="card"><span class="lic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5"/></svg></span><h4>Changing an established interaction model</h4><p>Existing users were accustomed to the original, <x-nw>action-oriented</x-nw> order book. The new <x-nw>market-oriented</x-nw> model changed what selecting a column meant, making transitional guidance necessary.</p></div>
       </div>
     </div>
@@ -1076,14 +1076,14 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   <section class="sec L" id="direction">
     <div class="sec-side"><div class="stick"><h2>Reframing the solution</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p>Rejecting automatic matching avoided one set of risks but left another challenge: a crossed order book, where the best bid can equal or exceed the best ask. Row position alone can no longer identify the best available price.</p></div>
-      <p class="callout">When row position cannot reliably communicate the best price in a crossed book, users need a separate visual cue. We therefore explored displaying the best bid and ask independently of the ladder.</p>
-      <div class="prose"><p>Wide spreads increase the cost of mistakes. In this <x-nw>low-liquidity</x-nw> market, selecting the wrong price level could have a significant financial impact.</p></div>
+      <div class="prose"><p>Without <x-nw>auto-matching</x-nw>, the book can become crossed: the best bid can equal or exceed the best ask. Then row position no longer guarantees the best price.</p></div>
+      <p class="callout">So we highlighted the best price separately, independent of row position.</p>
+      <div class="prose"><p>With a wide spread, mistakes cost more: the gap between the best and a random price is noticeable, and without a cue users lose money.</p></div>
       <div class="blk">
         <h3>Design hypotheses</h3>
         <div class="hrows">
           <div class="hyp hrow"><div class="hq"><span class="lbl"><span class="st ok"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span>Hypothesis 1</span><h4><x-nw>Best-price</x-nw> visibility</h4><p class="stmt"><b>Hypothesis.</b> Showing the best bid and ask and highlighting their corresponding rows will help users identify the best available prices and locate the relevant orders.</p></div><div class="hn"><p><b>I designed two complementary mechanisms.</b> A price indicator shows the best bid and ask; row highlighting locates those orders in the ladder. Both were evaluated through usability testing.</p></div></div>
-          <div class="hyp hrow"><div class="hq"><span class="lbl"><span class="st ok"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span>Hypothesis 2</span><h4>Highlighting personal orders</h4><p class="stmt"><b>Hypothesis.</b> Visually distinguishing the user’s orders from others will help them locate their own positions in the shared order book.</p></div><div class="hn"><p>The new model corrected the way order sides were represented, but introduced a discoverability issue: users’ own orders looked like everyone else’s. Previously the book was read from the user’s own actions, so the question “which ones are mine?” was less pressing. I explored how to make personal orders recognizable within the shared book.</p></div></div>
+          <div class="hyp hrow"><div class="hq"><span class="lbl"><span class="st ok"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M8.5 13 11.5 16 17.5 10"/></svg></span>Hypothesis 2</span><h4>Highlighting personal orders</h4><p class="stmt"><b>Hypothesis.</b> Visually distinguishing the user’s orders from others will help them locate their own positions in the shared order book.</p></div><div class="hn"><p>The market model fixed how order sides were shown, but users’ own orders now looked like everyone else’s. Before, the book was read from the user’s own actions, so “which ones are mine?” was less pressing.</p></div></div>
         </div>
       </div>
     </div>
@@ -1109,7 +1109,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
           <div class="vs-row before"><span>Without highlighting</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span></span><b>3 of 8</b></div>
           <div class="vs-row after"><span>With highlighting</span><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></span></span><b>7 of 8</b></div>
         </div>
-        <div class="prose"><p>With highlighting, 7 of 8 participants located the relevant row on their first attempt, compared with 3 of 8 without it. Others compared adjacent rows, and four asked the moderator for clarification. The top indicator alone shows the price, but not its location in a mixed price ladder.</p></div>
+        <div class="prose"><p>With highlighting, 7 of 8 participants located the relevant row on their first attempt, compared with 3 of 8 without it. Others compared adjacent rows, and four asked the moderator for clarification. The indicator doesn’t solve this: it shows the price as a number, not where it is in the list.</p></div>
         <figure class="media cmp" style="--ar:48.20%"><img class="zoom" srcset="../assets/978f59b2ecc724.webp 420w, ../assets/ee09e2d9ebea8a.webp 580w, ../assets/48ad1bef27f3a5.webp 820w, ../assets/d2b3cedf4793ea.webp 1150w, ../assets/63a7a0128b9320.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Without and with row highlighting"></figure>
       </div>
       <div class="blk">
@@ -1122,7 +1122,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <figure class="media cmp" style="--ar:53.01%"><img class="zoom" srcset="../assets/e1710637c6e62f.webp 420w, ../assets/fa3e6c20a2b0c4.webp 580w, ../assets/d7dd29dfb0dc67.webp 820w, ../assets/01d54fc3942c64.webp 1150w, ../assets/528f8b6df12103.webp 1992w" sizes="(max-width:760px) 100vw, 50vw" alt="Without and with highlighting of personal orders"></figure>
       </div>
       <p class="callout"><b>Takeaway.</b> In usability testing, the price indicator helped users identify the best price, row highlighting helped them locate the relevant order, and <x-nw>personal-order</x-nw> highlighting distinguished their orders from others.</p>
-      <div class="prose"><p>Eight participants took part, and the enhanced variant was always presented second. Learning effects and differences between tasks may therefore have influenced the findings.</p></div>
+      <div class="prose"><p>Limitation: eight participants, and the improved variant always came second, so learning and task differences may have affected the results.</p></div>
     </div>
   </section>
 
@@ -1140,7 +1140,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Handling crossed prices</h3>
-        <div class="prose"><p>“Place order” opens a form where the user sets the side and limit price, with the current best price shown for reference. If an <x-nw>opposite-side</x-nw> order is already available at a crossing price, the platform cannot match them automatically, as that would accept an offer on the user’s behalf. Blocking the new order is not appropriate either: the available <x-nw>opposite-side</x-nw> volume may be insufficient, and the user should retain control over their limit price. Instead, the form highlights the opposing order and offers a direct response. This also surfaces potential <x-nw>price-entry</x-nw> mistakes, such as entering a sell price of ₽415 when a buy order exists at ₽4,130.</p></div>
+        <div class="prose"><p>In “Place order”, the user sets the side and price, with the best price shown as a hint. If an opposite order already exists at that price, the platform can’t match them automatically. It can’t block the order either: the opposite volume may not be enough, and the price is the user’s call. So the form shows the opposite order and offers to respond to it. This also catches typos: selling at ₽415 when a buyer is at ₽4,130 immediately surfaces the opposite order.</p></div>
         <figure class="media cmp" style="--ar:56.80%"><img class="zoom" srcset="../assets/4005174a7b4d76.webp 420w, ../assets/6836ba78207e0c.webp 580w, ../assets/540b497dc7ba0a.webp 820w, ../assets/f0e879b676f0a0.webp 1150w, ../assets/3509e119430d57.webp 2000w" sizes="(max-width:760px) 100vw, 50vw" alt="Crossed-price warning in the order-entry form"></figure>
         <p class="cap"><x-nw>Crossed-price</x-nw> warning in the <x-nw>order-entry</x-nw> form</p>
       </div>
