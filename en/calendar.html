@@ -840,7 +840,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
           <div><dt>Timeline</dt><dd>≈6 weeks</dd></div>
           <div><dt>Status</dt><dd>Launched</dd></div>
         </dl>
-        <p class="nda"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>To comply with the company’s NDA and confidentiality requirements, some information has been withheld and selected metrics are presented in relative terms.</span></p>
+        <p class="nda"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>Some data is hidden under NDA or shown in relative terms.</span></p>
       </div>
     </div>
   </section>
@@ -949,7 +949,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         </div>
         <figure class="media crop" style="--pbg:#F5F5F5"><img class="zoom" srcset="../assets/b6f9fbf9fb585e.webp 420w, ../assets/03838c2da7f7f8.webp 580w, ../assets/1c6393bb571ea1.webp 820w, ../assets/1e18f546276801.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/98793d7a65246d.webp" alt="Asset page: payments per unit of the asset by date"></figure>
       </div>
-      <div class="prose"><p><b>The cost of failure differs by role.</b> Investors struggle to forecast incoming cash flows, while an issuer missing a payment deadline risks overdue obligations and reputational damage. This is why obligations take priority in the interface.</p></div>
+      <div class="prose"><p><b>The cost of a mistake differs by role:</b> investors struggle to plan their cash, while an issuer who misses a payment risks default and reputation. So obligations come first in the interface.</p></div>
     </div>
   </section>
 
@@ -982,11 +982,11 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
                 <tr><td>Portfolio trackers</td><td>Snowball, Dividend.watch, Sharesight</td><td>Forecasts of portfolio income based on quantities held</td><td>Holdings must be entered manually or imported</td></tr>
               </tbody>
             </table>
-        <div class="prose"><p><b>Design implication.</b> I combined payment dates with projected amounts per issuance, calculated from the user’s holdings. This shows the payment for the user’s own position, not just the amount per unit.</p></div>
+        <div class="prose"><p><b>Design implication.</b> I combined dates and amounts per issuance, based on the user’s holdings. This shows the payment for their own position, not per unit.</p></div>
       </div>
       <div class="blk">
         <h3>3. <x-nw>In-depth</x-nw> interviews</h3>
-        <div class="prose"><p>Twelve <x-nw>45-minute</x-nw> interviews, four per user segment. Participants were recruited through account managers among clients with at least two issuances or investments.</p></div>
+        <div class="prose"><p>Twelve <x-nw>45-minute</x-nw> interviews, four per user segment. Participants with two or more issuances or investments were recruited through account managers.</p></div>
         <div class="grid3 qa-grid car">
           <div class="card role qa"><h4><i class="r-inv"></i>Investor</h4><dl><div><dt>How they track payments today</dt><dd>Opens each issuance and calculates the amounts manually</dd></div><div><dt>Pain points</dt><dd>Cannot readily predict monthly cash inflows</dd></div></dl></div>
           <div class="card role qa"><h4><i class="r-iss"></i>Issuer</h4><dl><div><dt>How they track payments today</dt><dd>Maintains an Excel spreadsheet for all issuances and <x-nw>cross-checks</x-nw> email reminders</dd></div><div><dt>Pain points</dt><dd>A missed email can lead to a missed payment deadline</dd></div></dl></div>
@@ -1029,7 +1029,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   <section class="sec L" id="design">
     <div class="sec-side"><div class="stick"><h2>Design process</h2></div></div>
     <div class="sec-body">
-      <div class="prose"><p><b><x-nw>First-release</x-nw> scope.</b> We prioritized the core calendar experience: payment dates and amounts per issuance, calculated from the user’s holdings. We deferred the total for a selected period to a later iteration, aiming to validate demand for the core calendar first.</p></div>
+      <div class="prose"><p><b><x-nw>First-release</x-nw> scope.</b> Payment dates and amounts per issuance, based on the user’s holdings. We deferred the period total to check demand for the core calendar first.</p></div>
       <div class="blk">
         <h3>Choosing the entry point</h3>
         <div class="prose"><p>Users need to review payment dates and amounts periodically, so a dedicated tab in the primary navigation was not essential.</p></div>
@@ -1045,7 +1045,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Validating discoverability: first&#8209;click test</h3>
-        <div class="prose"><p>The calendar card sits among promotional content on the home screen and is partially visible above the fold. We ran an unmoderated <x-nw>first-click</x-nw> test with over 100 participants to evaluate discoverability.</p><p><b>Task.</b> From the home screen, find where you can see the dates and amounts of upcoming payments for several assets over the next month.</p></div>
+        <div class="prose"><p>The calendar card sits among promotional content on the home screen. We checked whether people find it with an unmoderated <x-nw>first-click</x-nw> test with 100+ participants.</p><p><b>Task.</b> From the home screen, find where you can see the dates and amounts of upcoming payments for several assets over the next month.</p></div>
         <div class="aside fill">
           <div class="col stats3">
           <div class="stat"><b class="big" data-count="66" data-suf="%">66%</b><p>of participants selected the calendar on their first click</p></div>
@@ -1054,7 +1054,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
           </div>
           <figure class="media cmp" style="--ar:95%"><img class="zoom" srcset="../assets/ae8bff64598d4e.webp 420w, ../assets/5408ae40d8ae5b.webp 580w, ../assets/e8981298631a00.webp 820w, ../assets/ff8c91ea4ae1fa.webp 1300w" sizes="(max-width:760px) 100vw, 50vw" data-full="../assets/25b711a460a259.webp" alt="Click heatmap of the home screen and participant comments"></figure>
         </div>
-        <div class="prose"><p><b>Decision.</b> We kept a shared <x-nw>home-screen</x-nw> entry point for all three roles. However, 34% clicked elsewhere first, so alternative entry points remain a hypothesis worth testing.</p></div>
+        <div class="prose"><p><b>Decision.</b> We kept one entry point on the home screen for all roles. But 34% clicked elsewhere first, so extra entry points remain a hypothesis.</p></div>
       </div>
       <div class="blk">
         <h3>Segmented control instead of independent toggles</h3>
@@ -1089,9 +1089,9 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <div class="hyp"><div class="hyp-top"><span class="lbl"><span class="st bad"><svg class="si" viewBox="0 0 26 26" aria-hidden="true"><circle class="b" cx="13" cy="13" r="13"/><path class="g" d="M9.5 9.5 16.5 16.5M16.5 9.5 9.5 16.5"/></svg></span>Hypothesis 3</span><span class="dots" data-dots><span class="d"><s class="on"></s><s></s><s></s></span><em>1 of 3</em></span></div>
           <p><b>Hypothesis.</b> Separating payment directions with a segmented control will help <x-nw>dual-role</x-nw> users distinguish receivables from obligations without explanation.</p>
           <p><b>Task.</b> “Which payments will you receive, and which do you need to make?”</p>
-          <p><b>Finding.</b> Only one of three participants completed the task. Both views looked too similar; after switching, participants struggled to identify the current context and relied on asset names and amounts instead.</p></div>
+          <p><b>Finding.</b> One of three succeeded. Both views looked alike, so after switching participants got lost and relied on issuance names and amounts.</p></div>
       </div>
-      <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span><em>4 of 9</em></span><p><b>Additional observation.</b> Long payment lists were cumbersome for participants with larger portfolios: four of nine asked for search by issuance name.</p></div>
+      <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s><s></s><s></s><s></s></span><em>4 of 9</em></span><p><b>Also.</b> Long lists were hard to scan with a large portfolio: four of nine asked for search by issuance.</p></div>
       <p class="callout"><b>Takeaway.</b> Strengthen the visual distinction between incoming and outgoing payments and add search by issuance.</p>
     </div>
   </section>
@@ -1117,7 +1117,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <div class="prose"><p>I initially designed search to support selecting multiple issuances, but later removed that capability.</p></div>
         <div class="grid2">
           <div class="card"><h4>No validated use case</h4><p>Research revealed two recurring needs: viewing all payments or finding a specific issuance. We did not observe demand for arbitrary <x-nw>multi-issuance</x-nw> selections.</p></div>
-          <div class="card"><h4>Ambiguous empty states</h4><p>Combining <x-nw>multi-select</x-nw> with other filters made it difficult to tell whether no payments existed or results were hidden by filters.</p></div>
+          <div class="card"><h4>Ambiguous empty states</h4><p>Combined with other filters, <x-nw>multi-select</x-nw> made it hard to tell whether there were no payments or filters hid them.</p></div>
         </div>
         <div class="pair">
           <h4>Empty state</h4><h4><x-nw>Date-range</x-nw> selection</h4>
@@ -1128,7 +1128,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>Usability testing: round 2</h3>
-        <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span><em>5 of 5</em></span><p>Five new <x-nw>dual-role</x-nw> participants took part in round two. All correctly identified payment direction and found the requested issuance via search on the first attempt. The small sample supports a qualitative assessment of prototype usability, not an estimate of <x-nw>post-launch</x-nw> error rates.</p></div>
+        <div class="obs"><span class="dots lg" data-dots><span class="d"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span><em>5 of 5</em></span><p>Five new <x-nw>dual-role</x-nw> participants. All identified the payment direction correctly and found the issuance via search on the first try. The sample is small: it shows the prototype is clear, not the error rate after launch.</p></div>
       </div>
     </div>
   </section>
@@ -1157,7 +1157,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   <section class="sec" id="result">
     <div class="sec-side"><div class="stick"><h2><x-nw>Post-launch</x-nw> results</h2></div></div>
     <div class="sec-body">
-      <div class="prose L"><p>We tracked the first three months after launch and compared them with the period before release. We looked at the share of support tickets, not their number, so overall changes in support load do not skew the result. But payment questions also depend on the season and on how many payments fell in a given month, and there was no control group without the calendar. So the full effect cannot be credited to the calendar alone.</p></div>
+      <div class="prose L"><p>We compared the first three months after launch with the period before release. We tracked the share of tickets, not their number, so overall support load does not skew the result. But there was no control group, and payment questions also depend on the season and the number of payments in a month, so the full effect cannot be credited to the calendar.</p></div>
       <div class="ix" data-ix>
         <div class="ix-row before"><span>Before launch</span><div class="ix-bar"><i style="--w:100%"></i></div><b>100%</b></div>
         <div class="ix-row after"><span>After launch</span><div class="ix-bar"><i style="--w:47%"></i></div><b data-count="47" data-from="100" data-suf="%">47%</b></div>
@@ -1173,9 +1173,9 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       <details class="more">
         <summary><div>Measurement methodology<span>metric, reach, <x-nw>scenario-based</x-nw> estimate, limitations</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="more-in"><div class="more-grid">
-          <div class="card"><h4>Ticket share</h4><p><x-nw>Payment-related</x-nw> tickets divided by all support tickets in the period. The baseline index was set to 100; the <x-nw>post-launch</x-nw> value was 47, a relative change of (47&nbsp;/ 100 − 1)&nbsp;× 100%&nbsp;= −53%. This reflects a decrease in the share of tickets, not a proven reduction in absolute ticket counts or support handling time.</p></div>
+          <div class="card"><h4>Ticket share</h4><p>Share&nbsp;= payment tickets&nbsp;/ all tickets in the period. The baseline was set to 100; after launch it was 47, which is −53%. The share fell, not necessarily the number of tickets or the support workload.</p></div>
           <div class="card"><h4>Feature reach</h4><p>Share of active users who opened the calendar at least once during the same <x-nw>three-month</x-nw> period.</p></div>
-          <div class="card"><h4><x-nw>Scenario-based</x-nw> workload estimate</h4><p>If overall support volume increased by 10–⁠30%, an indexed <x-nw>payment-ticket</x-nw> share of 47 versus a baseline of 100 would imply 0.47&nbsp;× (1.1–⁠1.3)&nbsp;= 0.52–⁠0.61 times the baseline number of <x-nw>payment-related</x-nw> tickets, or a reduction of approximately 40–⁠50%. This assumes unchanged handling time and is not a measured reduction in workload. The cited data do not verify an actual increase in total support volume.</p></div>
+          <div class="card"><h4><x-nw>Scenario-based</x-nw> workload estimate</h4><p>Even if overall volume had grown by 10–⁠30%, payment tickets would still be 39–⁠48% lower (0.47&nbsp;× 1.1–⁠1.3&nbsp;= 0.52–⁠0.61 of the baseline). This is an estimate, not a measurement: growth in total volume is not confirmed by data.</p></div>
           <div class="card"><h4>Limitations</h4><p>There was no control group; the comparison periods may differ in scheduled payment counts and <x-nw>support-ticket</x-nw> composition.</p></div>
         </div></div>
       </details>
@@ -1208,7 +1208,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       <div class="grid3 car">
         <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui push"><span class="app" aria-hidden="true">T</span><div><div class="hd"><b>Tokeon</b><span>now</span></div><p>Payment on <x-nw>Semena-1</x-nw> due in 3 days: ₽16,450.00</p></div></div></div><div class="tx"><h4>Payment reminders</h4><p>Notifications about upcoming distributions and obligations could help issuers meet deadlines and investors plan reinvestments.</p></div></div>
         <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><div><b><x-nw>Semena-1</x-nw></b><span>₽16,450.00</span></div><i class="chip ok">Completed</i></div><div class="r"><div><b><x-nw>PFB-5</x-nw></b><span>₽3,000,000.00</span></div><i class="chip wait">Delayed</i></div><div class="r"><div><b><x-nw>Salyuty-4</x-nw></b><span>₽1,000,000.00</span></div><i class="chip no">Not paid</i></div></div></div><div class="tx"><h4>Payment status</h4><p>Add “Completed,” “Delayed,” and “Not paid” states, with a link to the issuer’s notice.</p></div></div>
-        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><span><x-nw>Semena-1</x-nw></span><b>₽16,450.00</b></div><div class="r"><span><x-nw>PFB-5</x-nw></span><b>₽3,000,000.00</b></div><div class="r"><span><x-nw>Salyuty-4</x-nw></span><b>₽1,000,000.00</b></div><div class="tot"><span>Total</span><b>₽4,016,450.00</b></div></div></div><div class="tx"><h4>Total for a selected period</h4><p>The first release shows amounts by issuance but no overall total. A <x-nw>follow-up</x-nw> hypothesis is to calculate total receivables or obligations for the selected period, eliminating manual addition.</p></div></div>
+        <div class="card idea"><div class="ui" aria-hidden="true"><div class="mui list"><div class="r"><span><x-nw>Semena-1</x-nw></span><b>₽16,450.00</b></div><div class="r"><span><x-nw>PFB-5</x-nw></span><b>₽3,000,000.00</b></div><div class="r"><span><x-nw>Salyuty-4</x-nw></span><b>₽1,000,000.00</b></div><div class="tot"><span>Total</span><b>₽4,016,450.00</b></div></div></div><div class="tx"><h4>Total for a selected period</h4><p>Amounts are shown per issuance, with no overall total. Hypothesis: show the total incoming or outgoing for the period, so users don’t add it up by hand.</p></div></div>
       </div>
       <div class="blk"><h3>Open questions</h3><div class="rows">
           <div class="row"><h4>Remaining support issues</h4><p>Ticket share decreased, but we have not yet analyzed how the composition of <x-nw>payment-related</x-nw> questions changed after launch.</p></div>
