@@ -7,9 +7,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
 <style>
 /* Шкала отступов: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 160.
    Между разделами 160 (мобилка 112), между блоками раздела 64 (мобилка 48), заголовок блока → текст 16,
@@ -815,12 +812,24 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
 }
 @media (max-width:760px){.aside:has(> .media, > .shot, > figure){row-gap:24px}}
 </style>
-<link rel="alternate" hreflang="ru" href="calendar.html">
-<link rel="alternate" hreflang="en" href="en/calendar.html">
+<link rel="alternate" hreflang="ru" href="https://eleonora-design.github.io/calendar.html">
+<link rel="alternate" hreflang="en" href="https://eleonora-design.github.io/en/calendar.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#121212">
+<meta name="description" content="Инвесторы считали выплаты вручную, эмитенты вели графики в Excel. Собрала все выплаты в один календарь с суммами по каждому выпуску.">
+<link rel="canonical" href="https://eleonora-design.github.io/calendar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Элеонора, Senior Product Designer">
+<meta property="og:title" content="Календарь выплат · Элеонора, Senior Product Designer">
+<meta property="og:description" content="Инвесторы считали выплаты вручную, эмитенты вели графики в Excel. Собрала все выплаты в один календарь с суммами по каждому выпуску.">
+<meta property="og:url" content="https://eleonora-design.github.io/calendar.html">
+<meta property="og:image" content="https://eleonora-design.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="short">
 <div class="wrap">
@@ -842,7 +851,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
           <div><dt>Год</dt><dd>2025</dd></div>
           <div><dt>Направление</dt><dd>B2B/B2C</dd></div>
           <div><dt>Срок</dt><dd>≈6 недель</dd></div>
-          <div><dt>Статус</dt><dd>Реализовано</dd></div>
+          <div><dt>Статус</dt><dd>В релизе</dd></div>
         </dl>
         <p class="nda"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>Часть данных скрыта по NDA или дана в относительных значениях.</span></p>
       </div>
@@ -888,7 +897,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
     <div class="sec-body">
       <div class="grid2">
         <div class="card key"><h3>Проблема</h3><p>Данные о выплатах были разбросаны по выпускам. Инвестор вручную рассчитывал поступления по своему портфелю, эмитент сводил обязательства в Excel.</p></div>
-        <div class="card key"><h3>Инсайт</h3><p>Большинство вопросов о выплатах касались будущих поступлений, а не истории начислений. Поэтому задачу решали как планирование денежного потока, а не как отчет о начислениях.</p></div>
+        <div class="card key"><h3>Инсайт</h3><p>Большинство вопросов о выплатах касались будущих поступлений, а не истории начислений. Поэтому задачу решали как планирование денежного потока, а не как отчет.</p></div>
         <div class="card key"><h3>Сложность</h3><p>Календарь объединяет сценарии инвестора, эмитента и пользователя с двумя ролями. Для последнего важно различать поступления и обязательства, поэтому они разделены, а обязательства показаны первыми.</p></div>
         <div class="card key"><h3>Решение</h3><p>Из рассмотренных концептов календарь лучше всего отвечал задачам планирования выплат. В первом раунде <x-nw>UX-тестов</x-nw> только 1 из 3 пользователей с двумя ролями различил поступления и обязательства. После доработки с этим справились 5 из 5, и в релиз вышел календарь выплат с разделением типов событий, поиском по выпуску и выбором периода.</p></div>
       </div>
@@ -976,7 +985,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
       </div>
       <div class="blk">
         <h3>2. Конкурентный анализ</h3>
-        <div class="prose"><p>Сравнила 4 класса продуктов: биржи, брокеров, агрегаторы и инвестиционные трекеры.</p></div>
+        <div class="prose"><p>Сравнила 4 класса продуктов: биржи, брокеры, агрегаторы и инвестиционные трекеры.</p></div>
         <table class="tbl t-comp">
               <thead><tr><th>Класс</th><th>Примеры</th><th>Возможности</th><th>Ограничения</th></tr></thead>
               <tbody>
@@ -992,9 +1001,9 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <h3>3. Глубинные интервью</h3>
         <div class="prose"><p>12 интервью по 45 минут, по 4 на каждую роль. Участников с 2 и более выпусками или размещениями нашли через клиентских менеджеров.</p></div>
         <div class="grid3 qa-grid car">
-          <div class="card role qa"><h4><i class="r-inv"></i>Инвестор</h4><dl><div><dt>Как контролируют выплаты сейчас</dt><dd>Заходит в каждый выпуск и считает сумму вручную</dd></div><div><dt>Где возникают ошибки</dt><dd>Не знает, сколько придет за месяц, не может планировать деньги</dd></div></dl></div>
-          <div class="card role qa"><h4><i class="r-iss"></i>Эмитент</h4><dl><div><dt>Как контролируют выплаты сейчас</dt><dd>Ведет Excel по всем выпускам, сверяется с письмами</dd></div><div><dt>Где возникают ошибки</dt><dd>Письмо легко пропустить, и тогда дату выплаты можно упустить</dd></div></dl></div>
-          <div class="card role qa"><h4><i class="r-mix"></i>Смешанный тип</h4><dl><div><dt>Как контролируют выплаты сейчас</dt><dd>Держит отдельно 2 картины, поступления и обязательства</dd></div><div><dt>Где возникают ошибки</dt><dd>Путает, где получает, а где платит</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-inv"></i>Инвестор</h4><dl><div><dt>Как контролирует выплаты сейчас</dt><dd>Заходит в каждый выпуск и считает сумму вручную</dd></div><div><dt>Где возникают ошибки</dt><dd>Не знает, сколько придет за месяц, не может планировать деньги</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-iss"></i>Эмитент</h4><dl><div><dt>Как контролирует выплаты сейчас</dt><dd>Ведет Excel по всем выпускам, сверяется с письмами</dd></div><div><dt>Где возникают ошибки</dt><dd>Письмо легко пропустить, и тогда дату выплаты можно упустить</dd></div></dl></div>
+          <div class="card role qa"><h4><i class="r-mix"></i>Смешанный тип</h4><dl><div><dt>Как контролирует выплаты сейчас</dt><dd>Держит отдельно две картины: поступления и обязательства</dd></div><div><dt>Где возникают ошибки</dt><dd>Путает, где получает, а где платит</dd></div></dl></div>
         </div>
       </div>
       <div class="blk">

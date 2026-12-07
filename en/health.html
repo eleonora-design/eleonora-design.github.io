@@ -7,9 +7,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/onest/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
 <style>
 /* Шкала отступов: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 160.
    Между разделами 160 (мобилка 112), между блоками раздела 64 (мобилка 48), заголовок блока → текст 16,
@@ -874,13 +871,28 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
   :is(.blk,.sec-body) > :not(h3,h4,.prose,p) + .cap{margin-top:-8px}
 }
 @media (max-width:760px){.aside:has(> .media, > .shot, > figure){row-gap:24px}}
+
+/* В сокращенном кейсе нет подробной версии, поэтому переключатель «Кратко / Подробно» не показываем */
+.mode{display:none!important}
 </style>
-<link rel="alternate" hreflang="ru" href="../health.html">
-<link rel="alternate" hreflang="en" href="health.html">
+<link rel="alternate" hreflang="ru" href="https://eleonora-design.github.io/health.html">
+<link rel="alternate" hreflang="en" href="https://eleonora-design.github.io/en/health.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#121212">
+<meta name="description" content="A consumer health app for the US market that helps people track their own health and their loved ones’, even if they live apart.">
+<link rel="canonical" href="https://eleonora-design.github.io/en/health.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eleonora, Senior Product Designer">
+<meta property="og:title" content="Family Health · Eleonora, Senior Product Designer">
+<meta property="og:description" content="A consumer health app for the US market that helps people track their own health and their loved ones’, even if they live apart.">
+<meta property="og:url" content="https://eleonora-design.github.io/en/health.html">
+<meta property="og:image" content="https://eleonora-design.github.io/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="short">
 <div class="wrap">
@@ -960,7 +972,7 @@ footer .fl a{color:var(--body);transition:color .2s}footer .fl a:hover{color:var
         <div><h4>Desk research</h4><p>Market and competitors, supported by Claude</p></div>
         <div><h4><x-nw>AI-assisted</x-nw> analysis</h4><p>User reviews and communities</p></div>
         <div><h4>Synthetic interviews</h4><p>Hypothesis generation</p></div>
-        <div><h4><x-nw>Five-second</x-nw> test</h4><p>Home screen</p></div>
+        <div><h4><x-nw>5-second</x-nw> test</h4><p>Home screen</p></div>
         <div><h4>User interviews</h4><p>Details withheld until launch</p></div>
         <div><h4>Accessibility audit</h4><p>People aged 50+, contrast and legibility in light mode</p></div>
       </div>
